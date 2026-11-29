@@ -202,7 +202,7 @@
           </div>
 
           <div id="gps-status" class="flex items-center space-x-3 bg-amber-50 text-amber-800 p-3.5 rounded-2xl border border-amber-100 text-xs font-medium">
-            <span class="animate-pulse flex h-2 w-2 relative">
+            <span id="gps-pulse-dot" class="animate-pulse flex h-2 w-2 relative shrink-0">
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
               <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
             </span>
@@ -565,13 +565,48 @@
       return Math.round(R * c);
     }
 
+    function renderTampilanStatusGPS() {
+      const msgGps = document.getElementById('gps-message');
+      const boxGps = document.getElementById('gps-status');
+      const pulseDot = document.getElementById('gps-pulse-dot');
+
+      // 1. Jika sedang memilih mode Izin / Sakit -> Tampilkan info bebas lokasi (bukan merah)
+      if (isModeIzin) {
+        if (pulseDot) pulseDot.classList.add('hidden');
+        boxGps.className = "flex items-center space-x-3 bg-sky-50 text-sky-800 p-3.5 rounded-2xl border border-sky-100 text-xs font-medium";
+        msgGps.innerHTML = `📍 <b>Mode Izin/Sakit:</b> Pengajuan dapat dilakukan dari mana saja (bebas radius).`;
+        return;
+      }
+
+      // 2. Jika mode Masuk / Pulang -> Tampilkan status validasi radius sekolah
+      const maxRadius = parseFloat(localStorage.getItem(CONFIG_KEYS.RADIUS)) || 50;
+
+      if (jarakDariSekolahMeter === null) {
+        if (pulseDot) pulseDot.classList.remove('hidden');
+        boxGps.className = "flex items-center space-x-3 bg-amber-50 text-amber-800 p-3.5 rounded-2xl border border-amber-100 text-xs font-medium";
+        msgGps.innerText = "Menghubungkan satelit GPS untuk verifikasi wilayah sekolah...";
+      } else if (isDalamRadiusSekolah) {
+        if (pulseDot) pulseDot.classList.add('hidden');
+        boxGps.className = "flex items-center space-x-3 bg-emerald-50 text-emerald-800 p-3.5 rounded-2xl border border-emerald-100 text-xs font-medium";
+        msgGps.innerHTML = `✅ Dalam Area Sekolah (<b>${jarakDariSekolahMeter}m</b> dari titik pusat)`;
+      } else {
+        if (pulseDot) pulseDot.classList.add('hidden');
+        boxGps.className = "flex items-center space-x-3 bg-rose-50 text-rose-800 p-3.5 rounded-2xl border border-rose-100 text-xs font-medium";
+        msgGps.innerHTML = `⚠️ Di Luar Radius! Jarak Anda <b>${jarakDariSekolahMeter}m</b> (Maksimal ${maxRadius}m).`;
+      }
+    }
+
     function initiateGPSChecking() {
       const msgGps = document.getElementById('gps-message');
       const boxGps = document.getElementById('gps-status');
+      const pulseDot = document.getElementById('gps-pulse-dot');
       
       if(!navigator.geolocation) {
-        boxGps.className = "flex items-center space-x-3 bg-rose-50 text-rose-800 p-3.5 rounded-2xl border border-rose-100 text-xs font-medium";
-        msgGps.innerText = "Perangkat Anda tidak mendukung fitur lokasi GPS.";
+        if (!isModeIzin) {
+          if (pulseDot) pulseDot.classList.add('hidden');
+          boxGps.className = "flex items-center space-x-3 bg-rose-50 text-rose-800 p-3.5 rounded-2xl border border-rose-100 text-xs font-medium";
+          msgGps.innerText = "Perangkat Anda tidak mendukung fitur lokasi GPS.";
+        }
         return;
       }
       
@@ -590,22 +625,21 @@
             isDalamRadiusSekolah = true;
             payload.lat = userLat;
             payload.lng = userLng;
-
-            boxGps.className = "flex items-center space-x-3 bg-emerald-50 text-emerald-800 p-3.5 rounded-2xl border border-emerald-100 text-xs font-medium";
-            msgGps.innerHTML = `✅ Dalam Area Sekolah (<b>${jarakDariSekolahMeter}m</b> dari titik pusat)`;
           } else {
             isDalamRadiusSekolah = false;
             payload.lat = `LUAR (${jarakDariSekolahMeter}m) | ${userLat}`;
             payload.lng = userLng;
-
-            boxGps.className = "flex items-center space-x-3 bg-rose-50 text-rose-800 p-3.5 rounded-2xl border border-rose-100 text-xs font-medium";
-            msgGps.innerHTML = `⚠️ Di Luar Radius! Jarak Anda <b>${jarakDariSekolahMeter}m</b> (Maksimal ${maxRadius}m).`;
           }
+
+          renderTampilanStatusGPS();
         },
         (err) => {
           isDalamRadiusSekolah = false;
-          boxGps.className = "flex items-center space-x-3 bg-rose-50 text-rose-800 p-3.5 rounded-2xl border border-rose-100 text-xs font-medium";
-          msgGps.innerText = "Gagal mengunci GPS. Aktifkan izin lokasi di browser Anda.";
+          if (!isModeIzin) {
+            if (pulseDot) pulseDot.classList.add('hidden');
+            boxGps.className = "flex items-center space-x-3 bg-rose-50 text-rose-800 p-3.5 rounded-2xl border border-rose-100 text-xs font-medium";
+            msgGps.innerText = "Gagal mengunci GPS. Aktifkan izin lokasi di browser Anda.";
+          }
         },
         { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
       );
@@ -841,7 +875,7 @@
         
         const recGpsEl = document.getElementById('rec-gps');
         if (isModeIzin) {
-          recGpsEl.className = "font-bold text-amber-600";
+          recGpsEl.className = "font-bold text-sky-600";
           recGpsEl.innerText = "IZIN MANDIRI (BEBAS LOKASI)";
         } else if (isDalamRadiusSekolah) {
           recGpsEl.className = "font-bold text-emerald-600";
@@ -962,6 +996,8 @@
         lblIzin.querySelector('span:first-of-type').className = "text-xs font-bold text-brand-950";
         lblIzin.querySelector('span:last-of-type').className = "text-[9px] text-brand-600 font-medium mt-0.5";
       }
+
+      renderTampilanStatusGPS();
     }
 
     function retryQRScanner() {
