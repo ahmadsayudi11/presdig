@@ -122,7 +122,7 @@
       </div>
       <div id="step-lbl-2" class="flex items-center space-x-2 text-slate-400 font-semibold transition-all duration-300">
         <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-[10px]">2</span>
-        <span>Wajah</span>
+        <span id="step-lbl-2-text">Wajah</span>
       </div>
       <div class="flex-1 h-[2px] bg-slate-200 mx-3 rounded">
         <div id="progress-bar-2" class="h-full bg-brand-800 w-0 transition-all duration-500"></div>
@@ -161,22 +161,43 @@
 
           <div class="space-y-2">
             <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Kategori Presensi</label>
-            <div class="grid grid-cols-2 gap-3">
-              <label class="border-2 border-brand-800 bg-brand-50/50 rounded-2xl p-3 flex items-center space-x-3 cursor-pointer transition-all duration-200 select-none hover:bg-brand-50" id="lbl-masuk">
-                <input type="radio" name="kategori" value="Masuk" checked class="text-brand-800 focus:ring-brand-500 h-4 w-4" onchange="updateKategoriStyle('Masuk')">
-                <div class="flex flex-col">
-                  <span class="text-xs font-bold text-brand-950">Masuk</span>
-                  <span class="text-[10px] text-brand-600 font-medium">Datang Mengajar</span>
-                </div>
+            <div class="grid grid-cols-3 gap-2.5">
+              <!-- OPSI MASUK -->
+              <label class="border-2 border-brand-800 bg-brand-50/50 rounded-2xl p-2.5 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-200 select-none hover:bg-brand-50" id="lbl-masuk">
+                <input type="radio" name="kategori" value="Masuk" checked class="sr-only" onchange="updateKategoriStyle('Masuk')">
+                <span class="text-xs font-bold text-brand-950">Masuk</span>
+                <span class="text-[9px] text-brand-600 font-medium mt-0.5">Datang</span>
               </label>
 
-              <label class="border-2 border-slate-200 rounded-2xl p-3 flex items-center space-x-3 cursor-pointer transition-all duration-200 select-none hover:bg-slate-50" id="lbl-pulang">
-                <input type="radio" name="kategori" value="Pulang" class="text-brand-800 focus:ring-brand-500 h-4 w-4" onchange="updateKategoriStyle('Pulang')">
-                <div class="flex flex-col">
-                  <span class="text-xs font-bold text-slate-700">Pulang</span>
-                  <span class="text-[10px] text-slate-400 font-medium">Selesai Tugas</span>
-                </div>
+              <!-- OPSI PULANG -->
+              <label class="border-2 border-slate-200 rounded-2xl p-2.5 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-200 select-none hover:bg-slate-50" id="lbl-pulang">
+                <input type="radio" name="kategori" value="Pulang" class="sr-only" onchange="updateKategoriStyle('Pulang')">
+                <span class="text-xs font-bold text-slate-700">Pulang</span>
+                <span class="text-[9px] text-slate-400 font-medium mt-0.5">Selesai</span>
               </label>
+
+              <!-- OPSI IZIN / SAKIT (BARU) -->
+              <label class="border-2 border-slate-200 rounded-2xl p-2.5 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-200 select-none hover:bg-slate-50" id="lbl-izin">
+                <input type="radio" name="kategori" value="Izin" class="sr-only" onchange="updateKategoriStyle('Izin')">
+                <span class="text-xs font-bold text-slate-700">Izin / Sakit</span>
+                <span class="text-[9px] text-slate-400 font-medium mt-0.5">Berhalangan</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- FORM TAMBAHAN KHUSUS IZIN / SAKIT -->
+          <div id="form-khusus-izin" class="hidden space-y-3 bg-brand-50/60 p-4 rounded-2xl border border-brand-100 transition-all">
+            <div class="space-y-1.5">
+              <label for="jenis-izin" class="block text-[11px] font-bold text-brand-900 uppercase tracking-wider">Jenis Ketidakhadiran</label>
+              <select id="jenis-izin" class="w-full px-3 py-2.5 bg-white border border-brand-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-xs font-bold text-slate-800">
+                <option value="Izin">Izin (Keperluan Dinas / Keluarga)</option>
+                <option value="Sakit">Sakit (Istirahat / Perawatan)</option>
+              </select>
+            </div>
+            <div class="space-y-1.5">
+              <label for="alasan-izin" class="block text-[11px] font-bold text-brand-900 uppercase tracking-wider">Alasan / Keterangan</label>
+              <textarea id="alasan-izin" rows="2" placeholder="Tuliskan alasan izin atau sakit secara singkat..." 
+                class="w-full px-3 py-2 bg-white border border-brand-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-xs font-medium text-slate-800 placeholder-slate-400"></textarea>
             </div>
           </div>
 
@@ -189,7 +210,7 @@
           </div>
 
           <button onclick="nextToCamera()" class="shimmer w-full bg-brand-800 hover:bg-brand-900 active:scale-[0.98] text-white font-bold py-3.5 px-4 rounded-2xl transition-all shadow-lg shadow-brand-200 flex items-center justify-center space-x-2 text-sm">
-            <span>Mulai Verifikasi</span>
+            <span id="btn-next-text">Mulai Verifikasi</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
             </svg>
@@ -210,13 +231,13 @@
           </div>
         </div>
 
-        <!-- PANE CAMERA (Kamera Depan) -->
+        <!-- PANE CAMERA (Kamera Wajah / Kamera Bukti Surat Izin) -->
         <div id="pane-camera" class="space-y-4 hidden">
           <div class="relative bg-slate-950 rounded-2xl overflow-hidden aspect-[4/3] flex items-center justify-center border border-slate-800">
             <video id="webcam" autoplay playsinline class="w-full h-full object-cover scale-x-[-1]"></video>
             <canvas id="canvas" class="hidden"></canvas>
             
-            <div class="absolute inset-0 pointer-events-none flex items-center justify-center">
+            <div id="face-oval-mask" class="absolute inset-0 pointer-events-none flex items-center justify-center">
               <svg class="w-full h-full text-brand-600/30" fill="currentColor" viewBox="0 0 400 300">
                 <defs>
                   <mask id="mask">
@@ -235,14 +256,14 @@
             </div>
 
             <div id="camera-fallback-control" class="hidden absolute inset-0 bg-slate-900/95 flex flex-col items-center justify-center p-4 text-center space-y-3">
-              <p class="text-xs text-slate-300 font-medium">Akses kamera murni terhambat. Klik di bawah untuk simulasi pemindaian wajah.</p>
+              <p class="text-xs text-slate-300 font-medium">Akses kamera murni terhambat. Klik di bawah untuk simulasi pengambilan gambar.</p>
               <button onclick="useMockFaceImage()" class="bg-brand-800 hover:bg-brand-900 text-white text-xs font-bold py-2 px-4 rounded-xl transition">
                 Gunakan Snapshot Cadangan
               </button>
             </div>
           </div>
 
-          <p class="text-center text-xs text-slate-500 leading-relaxed font-medium">
+          <p id="camera-instruction-text" class="text-center text-xs text-slate-500 leading-relaxed font-medium">
             Posisikan wajah Anda tepat di dalam area oval dan pastikan pencahayaan ruangan mencukupi.
           </p>
 
@@ -251,13 +272,12 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 011.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0118.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
             </svg>
-            <span>Verifikasi Wajah & Lanjut</span>
+            <span id="btn-capture-text">Verifikasi Wajah & Lanjut</span>
           </button>
         </div>
 
         <!-- PANE SCANNER (Kamera Belakang QR) -->
         <div id="pane-scanner" class="space-y-4 hidden">
-          <!-- PERBAIKAN: Melepas max-width kaku agar engine scanner mendapat rasio bidang render yang tepat -->
           <div class="relative bg-slate-950 rounded-2xl overflow-hidden aspect-square border border-slate-800 w-full mx-auto">
             <div id="reader" class="w-full h-full bg-slate-950"></div>
             <div class="absolute inset-x-0 h-[2px] bg-brand-500 shadow-lg shadow-brand-500 scanner-line pointer-events-none"></div>
@@ -293,7 +313,7 @@
               <div class="w-16 h-16 rounded-full border-4 border-brand-100 border-t-brand-800 animate-spin"></div>
             </div>
             <div>
-              <h3 class="text-md font-bold text-slate-800">Mendaftarkan Absensi</h3>
+              <h3 class="text-md font-bold text-slate-800">Mendaftarkan Laporan</h3>
               <p class="text-xs text-slate-400 mt-1">Mengunggah data dan memvalidasi log...</p>
             </div>
           </div>
@@ -305,8 +325,8 @@
               </svg>
             </div>
             <div class="space-y-1">
-              <h3 class="text-lg font-bold text-slate-800">Presensi Berhasil!</h3>
-              <p class="text-xs text-slate-400">Log kehadiran harian Anda telah tersinkronisasi.</p>
+              <h3 class="text-lg font-bold text-slate-800">Laporan Berhasil!</h3>
+              <p class="text-xs text-slate-400">Log kehadiran/ketidakhadiran Anda telah tersinkronisasi.</p>
             </div>
             <div class="bg-slate-50 border border-slate-100 rounded-2xl p-4 text-left space-y-2 text-xs">
               <div class="flex justify-between border-b border-slate-200 pb-1.5">
@@ -338,11 +358,11 @@
               </svg>
             </div>
             <div>
-              <h3 class="text-md font-bold text-slate-800">Gagal Mencatat Presensi</h3>
+              <h3 class="text-md font-bold text-slate-800">Gagal Mencatat Laporan</h3>
               <p id="error-message" class="text-xs text-rose-600 mt-1">Konfigurasi bermasalah.</p>
             </div>
             <button onclick="retryQRScanner()" class="w-full bg-brand-800 hover:bg-brand-900 text-white font-bold py-3 px-4 rounded-2xl transition text-xs shadow-md shadow-brand-100">
-              Coba Lagi (Scan Ulang)
+              Coba Lagi
             </button>
           </div>
         </div>
@@ -420,9 +440,11 @@
       lat: null,
       lng: null,
       qr_content: "",
-      kategori: "Masuk"
+      kategori: "Masuk",
+      alasan: ""
     };
 
+    let isModeIzin = false;
     let activeStream = null;
     let qrScannerInstance = null;
 
@@ -526,35 +548,67 @@
     }
 
     // ==========================================
-    // ALUR LOGIKA UTAMA KAMERA & QR SCANNER (REVISI TOTAL)
+    // ALUR LOGIKA KAMERA & IZIN / SAKIT
     // ==========================================
 
     function nextToCamera() {
       const nipInput = document.getElementById('nip').value.trim();
       if(!nipInput) {
-        showToast("NIP wajib diisi sebelum verifikasi!", "error");
+        showToast("NIP wajib diisi sebelum melanjutkan!", "error");
         return;
       }
       payload.nip = nipInput;
 
+      const webcamEl = document.getElementById('webcam');
+      const ovalMask = document.getElementById('face-oval-mask');
+
+      if (isModeIzin) {
+        const jenisIzin = document.getElementById('jenis-izin').value;
+        const alasanTeks = document.getElementById('alasan-izin').value.trim();
+
+        if (!alasanTeks) {
+          showToast("Alasan / keterangan izin wajib diisi!", "error");
+          return;
+        }
+
+        payload.kategori = jenisIzin; // "Izin" atau "Sakit"
+        payload.alasan = alasanTeks;
+
+        // Sesuaikan UI Kamera untuk pengambilan foto dokumen/surat
+        document.getElementById('card-title').innerText = "Foto Bukti " + jenisIzin;
+        document.getElementById('card-desc').innerText = "Foto surat keterangan dokter, surat tugas, atau bukti pendukung.";
+        document.getElementById('camera-instruction-text').innerText = "Arahkan kamera ke Surat Dokter / Surat Keterangan agar terbaca dengan jelas.";
+        document.getElementById('btn-capture-text').innerText = "Ambil Foto & Kirim " + jenisIzin;
+        ovalMask.classList.add('hidden');
+        webcamEl.classList.remove('scale-x-[-1]'); // Nonaktifkan efek cermin agar teks surat terbaca normal
+      } else {
+        payload.alasan = "";
+        document.getElementById('card-title').innerText = "Verifikasi Wajah";
+        document.getElementById('card-desc').innerText = "Posisikan wajah Anda pada kamera depan.";
+        document.getElementById('camera-instruction-text').innerText = "Posisikan wajah Anda tepat di dalam area oval dan pastikan pencahayaan ruangan mencukupi.";
+        document.getElementById('btn-capture-text').innerText = "Verifikasi Wajah & Lanjut";
+        ovalMask.classList.remove('hidden');
+        webcamEl.classList.add('scale-x-[-1]');
+      }
+
       document.getElementById('pane-identity').classList.add('hidden');
       document.getElementById('pane-camera').classList.remove('hidden');
-      document.getElementById('card-title').innerText = "Verifikasi Wajah";
-      document.getElementById('card-desc').innerText = "Posisikan wajah Anda pada kamera depan.";
       document.getElementById('progress-bar-1').className = "h-full bg-brand-800 w-full transition-all duration-500";
       
-      // Nyalakan kamera depan
+      // Gunakan kamera belakang jika mode Izin (memudahkan foto surat), kamera depan jika Masuk/Pulang
+      const kameraMode = isModeIzin ? { ideal: "environment" } : "user";
+
       navigator.mediaDevices.getUserMedia({
-        video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } }
+        video: { facingMode: kameraMode, width: { ideal: 640 }, height: { ideal: 480 } }
       })
       .then(stream => {
         activeStream = stream;
-        document.getElementById('webcam').srcObject = stream;
+        webcamEl.srcObject = stream;
       })
       .catch(err => {
         console.error(err);
         document.getElementById('camera-fallback-control').classList.remove('hidden');
-        showToast("Kamera depan terhambat. Anda bisa gunakan snapshot cadangan.", "warning");
+        showToast("Kamera terhambat. Anda bisa gunakan snapshot cadangan.", "warning");
       });
     }
 
@@ -568,7 +622,7 @@
         canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
         payload.image = canvas.toDataURL('image/jpeg', 0.7);
         
-        // Matikan total kamera depan & hapus object video stream
+        // Matikan kamera & lepaskan resource
         activeStream.getTracks().forEach(track => track.stop());
         video.srcObject = null; 
         activeStream = null;
@@ -576,15 +630,23 @@
         useMockFaceImage();
         return;
       }
+
+      // KHUSUS IZIN/SAKIT: Langsung kirim tanpa perlu scan QR monitor sekolah
+      if (isModeIzin) {
+        payload.qr_content = "PENGAJUAN_IZIN_MANDIRI";
+        document.getElementById('progress-bar-2').className = "h-full bg-brand-800 w-full transition-all duration-500";
+        document.getElementById('pane-camera').classList.add('hidden');
+        processPresensiFinal();
+        return;
+      }
       
-      // Pindahkan Tampilan UI ke Panel Scanner QR
+      // Pindahkan Tampilan UI ke Panel Scanner QR untuk Masuk / Pulang
       document.getElementById('card-title').innerText = "Pindai QR Monitor";
       document.getElementById('card-desc').innerText = "Gunakan kamera belakang untuk memindai kode QR.";
       document.getElementById('progress-bar-2').className = "h-full bg-brand-800 w-full transition-all duration-500";
       document.getElementById('pane-camera').classList.add('hidden');
       document.getElementById('pane-scanner').classList.remove('hidden');
 
-      // BERI JEDA AMAN: Menunggu 600ms agar Android tuntas melepaskan resource kamera depan
       setTimeout(() => {
         startQRScanner();
       }, 600);
@@ -597,7 +659,6 @@
 
       Html5Qrcode.getCameras().then(devices => {
         if (devices && devices.length > 0) {
-          // Cari kamera belakang secara komprehensif
           let backCamera = devices.find(device => 
             device.label.toLowerCase().includes('back') || 
             device.label.toLowerCase().includes('environment') ||
@@ -613,7 +674,6 @@
             { 
               fps: 15, 
               qrbox: function(viewfinderWidth, viewfinderHeight) {
-                // Menghitung ukuran kotak scan adaptif agar pas di layar HP
                 const minEdge = Math.min(viewfinderWidth, viewfinderHeight);
                 return { width: Math.floor(minEdge * 0.7), height: Math.floor(minEdge * 0.7) };
               }
@@ -645,6 +705,14 @@
       payload.image = "DATA_IMAGE_MOCK_FALLBACK";
       showToast("Menggunakan snapshot cadangan.", "success");
       
+      if (isModeIzin) {
+        payload.qr_content = "PENGAJUAN_IZIN_MANDIRI";
+        document.getElementById('progress-bar-2').className = "h-full bg-brand-800 w-full transition-all duration-500";
+        document.getElementById('pane-camera').classList.add('hidden');
+        processPresensiFinal();
+        return;
+      }
+
       document.getElementById('card-title').innerText = "Pindai QR Monitor";
       document.getElementById('pane-camera').classList.add('hidden');
       document.getElementById('pane-scanner').classList.remove('hidden');
@@ -654,28 +722,26 @@
       }, 600);
     }
 
- function simulateQRDecode() {
-  // Ambil PIN yang terdaftar di localStorage (default: 123456)
-  const pinTerdaftar = localStorage.getItem(CONFIG_KEYS.ADMIN_PIN) || "123456";
-  
-  // Minta verifikasi PIN ke pengguna
-  const pinInput = prompt("Masukkan PIN Keamanan Admin untuk Bypass QR:");
-  
-  if (pinInput === pinTerdaftar) {
-    payload.qr_content = "BYPASS_MOCK_QR_CODE_SMK_2026";
-    showToast("Bypass QR disetujui oleh Admin.", "success");
-    
-    if (qrScannerInstance) {
-      qrScannerInstance.stop()
-        .then(() => { processPresensiFinal(); })
-        .catch(() => { processPresensiFinal(); });
-    } else {
-      processPresensiFinal();
+    function simulateQRDecode() {
+      const pinTerdaftar = localStorage.getItem(CONFIG_KEYS.ADMIN_PIN) || "123456";
+      const pinInput = prompt("Masukkan PIN Keamanan Admin untuk Bypass QR:");
+      
+      if (pinInput === pinTerdaftar) {
+        payload.qr_content = "BYPASS_MOCK_QR_CODE_SMK_2026";
+        showToast("Bypass QR disetujui oleh Admin.", "success");
+        
+        if (qrScannerInstance) {
+          qrScannerInstance.stop()
+            .then(() => { processPresensiFinal(); })
+            .catch(() => { processPresensiFinal(); });
+        } else {
+          processPresensiFinal();
+        }
+      } else if (pinInput !== null) {
+        showToast("Bypass Ditolak! PIN salah.", "error");
+      }
     }
-  } else if (pinInput !== null) {
-    showToast("Bypass Ditolak! PIN salah.", "error");
-  }
-}
+
     // ==========================================
     // FUNGSI PENDUKUNG LAINNYA
     // ==========================================
@@ -727,8 +793,10 @@
         document.getElementById('rec-nip').innerText = payload.nip;
         document.getElementById('rec-time').innerText = new Date().toLocaleTimeString('id-ID') + " WIB";
         document.getElementById('rec-gps').innerText = payload.lat ? "VALID (TERKUNCI)" : "OFFLINE/MOCK";
-        document.getElementById('rec-kategori').innerText = payload.kategori.toUpperCase();
-        showToast("Data presensi sukses terkirim ke server!", "success");
+        document.getElementById('rec-kategori').innerText = isModeIzin 
+          ? `${payload.kategori.toUpperCase()} (${payload.alasan})` 
+          : payload.kategori.toUpperCase();
+        showToast("Data berhasil terkirim ke server!", "success");
       })
       .catch((err) => {
         document.getElementById('status-loading').classList.add('hidden');
@@ -755,7 +823,7 @@
     function ubahPinAdmin() {
       const pinLama = localStorage.getItem(CONFIG_KEYS.ADMIN_PIN) || "123456";
       const konfirmasiPinLama = prompt("Masukkan PIN Admin saat ini untuk verifikasi:");
-      if (confirmasiPinLama !== pinLama) return showToast("Verifikasi Gagal!", "error");
+      if (konfirmasiPinLama !== pinLama) return showToast("Verifikasi Gagal!", "error");
       
       const pinBaru = prompt("Masukkan PIN Baru:");
       if (!pinBaru) return;
@@ -774,37 +842,75 @@
     }
 
     function updateKategoriStyle(pilihan) {
-  const lblMasuk = document.getElementById('lbl-masuk');
-  const lblPulang = document.getElementById('lbl-pulang');
-  
-  // --- VALIDASI JAM PULANG HARI JUMAT ---
-  if (pilihan === 'Pulang') {
-    const sekarang = new Date();
-    const hariIni = sekarang.getDay(); // 0 = Minggu, 5 = Jumat, 6 = Sabtu
-    const jamSekarang = sekarang.getHours();
-    
-    // Cek jika hari ini hari Jumat (5) dan belum jam 11 pagi
-    if (hariIni === 5 && jamSekarang < 11) {
-      showToast("Presensi Pulang Ditolak! Khusus hari Jumat, tombol pulang baru aktif mulai jam 11:00 WIB.", "error");
+      const lblMasuk = document.getElementById('lbl-masuk');
+      const lblPulang = document.getElementById('lbl-pulang');
+      const lblIzin = document.getElementById('lbl-izin');
+      const formIzin = document.getElementById('form-khusus-izin');
+      const step2Text = document.getElementById('step-lbl-2-text');
+      const btnNextText = document.getElementById('btn-next-text');
       
-      // Kembalikan paksa radio button ke pilihan 'Masuk'
-      document.getElementsByName('kategori')[0].checked = true; 
-      return;
-    }
-  }
-  // --------------------------------------
+      // --- VALIDASI JAM PULANG HARI JUMAT ---
+      if (pilihan === 'Pulang') {
+        const sekarang = new Date();
+        const hariIni = sekarang.getDay(); // 5 = Jumat
+        const jamSekarang = sekarang.getHours();
+        
+        if (hariIni === 5 && jamSekarang < 11) {
+          showToast("Presensi Pulang Ditolak! Khusus hari Jumat, tombol pulang baru aktif mulai jam 11:00 WIB.", "error");
+          document.getElementsByName('kategori')[0].checked = true; 
+          return;
+        }
+      }
 
-  payload.kategori = pilihan;
-  if (pilihan === 'Masuk') {
-    lblMasuk.className = "border-2 border-brand-800 bg-brand-50/50 rounded-2xl p-3 flex items-center space-x-3 cursor-pointer transition-all duration-200";
-    lblPulang.className = "border-2 border-slate-200 rounded-2xl p-3 flex items-center space-x-3 cursor-pointer transition-all duration-200";
-  } else {
-    lblPulang.className = "border-2 border-brand-800 bg-brand-50/50 rounded-2xl p-3 flex items-center space-x-3 cursor-pointer transition-all duration-200";
-    lblMasuk.className = "border-2 border-slate-200 rounded-2xl p-3 flex items-center space-x-3 cursor-pointer transition-all duration-200";
-  }
-}
+      const defaultBox = "border-2 border-slate-200 rounded-2xl p-2.5 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-200 select-none hover:bg-slate-50";
+      const activeBox = "border-2 border-brand-800 bg-brand-50/50 rounded-2xl p-2.5 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-200 select-none hover:bg-brand-50";
+
+      lblMasuk.className = defaultBox;
+      lblPulang.className = defaultBox;
+      lblIzin.className = defaultBox;
+
+      lblMasuk.querySelector('span:first-of-type').className = "text-xs font-bold text-slate-700";
+      lblMasuk.querySelector('span:last-of-type').className = "text-[9px] text-slate-400 font-medium mt-0.5";
+      lblPulang.querySelector('span:first-of-type').className = "text-xs font-bold text-slate-700";
+      lblPulang.querySelector('span:last-of-type').className = "text-[9px] text-slate-400 font-medium mt-0.5";
+      lblIzin.querySelector('span:first-of-type').className = "text-xs font-bold text-slate-700";
+      lblIzin.querySelector('span:last-of-type').className = "text-[9px] text-slate-400 font-medium mt-0.5";
+
+      if (pilihan === 'Masuk') {
+        isModeIzin = false;
+        payload.kategori = 'Masuk';
+        formIzin.classList.add('hidden');
+        step2Text.innerText = "Wajah";
+        btnNextText.innerText = "Mulai Verifikasi";
+        lblMasuk.className = activeBox;
+        lblMasuk.querySelector('span:first-of-type').className = "text-xs font-bold text-brand-950";
+        lblMasuk.querySelector('span:last-of-type').className = "text-[9px] text-brand-600 font-medium mt-0.5";
+      } else if (pilihan === 'Pulang') {
+        isModeIzin = false;
+        payload.kategori = 'Pulang';
+        formIzin.classList.add('hidden');
+        step2Text.innerText = "Wajah";
+        btnNextText.innerText = "Mulai Verifikasi";
+        lblPulang.className = activeBox;
+        lblPulang.querySelector('span:first-of-type').className = "text-xs font-bold text-brand-950";
+        lblPulang.querySelector('span:last-of-type').className = "text-[9px] text-brand-600 font-medium mt-0.5";
+      } else if (pilihan === 'Izin') {
+        isModeIzin = true;
+        payload.kategori = 'Izin';
+        formIzin.classList.remove('hidden');
+        step2Text.innerText = "Bukti";
+        btnNextText.innerText = "Lanjut Foto Bukti";
+        lblIzin.className = activeBox;
+        lblIzin.querySelector('span:first-of-type').className = "text-xs font-bold text-brand-950";
+        lblIzin.querySelector('span:last-of-type').className = "text-[9px] text-brand-600 font-medium mt-0.5";
+      }
+    }
 
     function retryQRScanner() {
+      if (isModeIzin) {
+        resetFlow();
+        return;
+      }
       document.getElementById('pane-status').classList.add('hidden');
       document.getElementById('pane-scanner').classList.remove('hidden');
       startQRScanner();
