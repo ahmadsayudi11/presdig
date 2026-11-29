@@ -147,15 +147,24 @@
         <!-- PANE IDENTITY -->
         <div id="pane-identity" class="space-y-5">
           <div class="space-y-2">
-            <label for="nip" class="block text-xs font-bold text-slate-500 uppercase tracking-wider">NIP / Kode Pendidik</label>
+            <div class="flex justify-between items-center">
+              <label for="nip" class="block text-xs font-bold text-slate-500 uppercase tracking-wider">NIP / Kode Pendidik</label>
+              <button type="button" id="btn-hapus-nip" onclick="hapusNipTersimpan()" class="hidden text-[10px] font-bold text-brand-700 hover:underline">
+                Ganti NIP
+              </button>
+            </div>
             <div class="relative">
               <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
                 </svg>
               </span>
-              <input type="text" id="nip" placeholder="Contoh: 69896808..." 
+              <input type="text" id="nip" placeholder="Contoh: 69896808..." oninput="cekStatusHarianLokal()"
                 class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all text-sm font-semibold text-slate-800 placeholder-slate-400">
+            </div>
+            <!-- INFO STATUS ABSEN HARI INI DI PERANGKAT -->
+            <div id="badge-status-harian" class="hidden text-[11px] font-semibold px-3 py-2 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-between">
+              <span id="text-status-harian"></span>
             </div>
           </div>
 
@@ -267,7 +276,7 @@
             Posisikan wajah Anda tepat di dalam area oval dan pastikan pencahayaan ruangan mencukupi.
           </p>
 
-          <button onclick="captureImage()" class="w-full bg-brand-800 hover:bg-brand-900 active:scale-[0.98] text-white font-bold py-3.5 px-4 rounded-2xl transition-all shadow-lg shadow-brand-200 flex items-center justify-center space-x-2 text-sm">
+          <button id="btn-capture-submit" onclick="captureImage()" class="w-full bg-brand-800 hover:bg-brand-900 active:scale-[0.98] text-white font-bold py-3.5 px-4 rounded-2xl transition-all shadow-lg shadow-brand-200 flex items-center justify-center space-x-2 text-sm">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 011.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0118.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
@@ -431,7 +440,9 @@
       LAT: 'smk_lat',
       LNG: 'smk_lng',
       RADIUS: 'smk_radius',
-      ADMIN_PIN: 'smk_admin_pin'
+      ADMIN_PIN: 'smk_admin_pin',
+      SAVED_NIP: 'smk_saved_nip',
+      DAILY_LOGS: 'smk_daily_logs'
     };
 
     let payload = {
@@ -447,8 +458,17 @@
     let isModeIzin = false;
     let isDalamRadiusSekolah = false;
     let jarakDariSekolahMeter = null;
+    let isSubmitting = false; // Kunci anti-double submit
     let activeStream = null;
     let qrScannerInstance = null;
+
+    function getTanggalHariIniKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
 
     function showToast(message, type = 'warning') {
       const toast = document.getElementById('toast-notif');
@@ -483,9 +503,96 @@
       document.getElementById('cfg-lng').value = localStorage.getItem(CONFIG_KEYS.LNG);
       document.getElementById('cfg-radius').value = localStorage.getItem(CONFIG_KEYS.RADIUS);
 
+      // AUTO-FILL NIP TERSIMPAN
+      const savedNip = localStorage.getItem(CONFIG_KEYS.SAVED_NIP);
+      if (savedNip) {
+        document.getElementById('nip').value = savedNip;
+        document.getElementById('btn-hapus-nip').classList.remove('hidden');
+        cekStatusHarianLokal();
+      }
+
       setTimeout(muatJadwalMengajarHarian, 50);
       setTimeout(initiateGPSChecking, 200);
     });
+
+    // ==========================================
+    // MANAJEMEN NIP TERSIMPAN & RIWAYAT HARIAN LOKAL
+    // ==========================================
+
+    function hapusNipTersimpan() {
+      localStorage.removeItem(CONFIG_KEYS.SAVED_NIP);
+      const nipEl = document.getElementById('nip');
+      nipEl.value = "";
+      nipEl.focus();
+      document.getElementById('btn-hapus-nip').classList.add('hidden');
+      document.getElementById('badge-status-harian').classList.add('hidden');
+      showToast("NIP tersimpan dibersihkan. Silakan ketik NIP baru.", "warning");
+    }
+
+    function getLogHarianPerangkat(nip) {
+      try {
+        const raw = localStorage.getItem(CONFIG_KEYS.DAILY_LOGS);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        const todayKey = getTanggalHariIniKey();
+        if (parsed.date !== todayKey) {
+          // Reset otomatis jika sudah berganti hari
+          localStorage.removeItem(CONFIG_KEYS.DAILY_LOGS);
+          return [];
+        }
+        return parsed.records[nip] || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function simpanLogHarianPerangkat(nip, kategori) {
+      try {
+        const todayKey = getTanggalHariIniKey();
+        let parsed = { date: todayKey, records: {} };
+        const raw = localStorage.getItem(CONFIG_KEYS.DAILY_LOGS);
+        if (raw) {
+          const existing = JSON.parse(raw);
+          if (existing.date === todayKey) {
+            parsed = existing;
+          }
+        }
+        if (!parsed.records[nip]) parsed.records[nip] = [];
+        if (!parsed.records[nip].includes(kategori)) {
+          parsed.records[nip].push(kategori);
+        }
+        localStorage.setItem(CONFIG_KEYS.DAILY_LOGS, JSON.stringify(parsed));
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function cekStatusHarianLokal() {
+      const nip = document.getElementById('nip').value.trim();
+      const badge = document.getElementById('badge-status-harian');
+      const text = document.getElementById('text-status-harian');
+
+      if (!nip) {
+        badge.classList.add('hidden');
+        return;
+      }
+
+      const logs = getLogHarianPerangkat(nip);
+      if (logs.length > 0) {
+        badge.classList.remove('hidden');
+        text.innerHTML = `📌 Tercatat di HP hari ini: <b>${logs.join(", ")}</b>`;
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function sudahAbsenKategoriIniLokal(nip, kategori) {
+      const logs = getLogHarianPerangkat(nip);
+      if (kategori === 'Izin' || kategori === 'Sakit') {
+        return logs.includes('Izin') || logs.includes('Sakit');
+      }
+      return logs.includes(kategori);
+    }
   
     function muatJadwalMengajarHarian() {
       const listContainer = document.getElementById("list-guru-hari-ini");
@@ -554,7 +661,7 @@
     // ==========================================
 
     function hitungJarakHaversine(lat1, lon1, lat2, lon2) {
-      const R = 6371e3; // Radius bumi dalam meter
+      const R = 6371e3;
       const rad = Math.PI / 180;
       const dLat = (lat2 - lat1) * rad;
       const dLon = (lon2 - lon1) * rad;
@@ -570,7 +677,6 @@
       const boxGps = document.getElementById('gps-status');
       const pulseDot = document.getElementById('gps-pulse-dot');
 
-      // 1. Jika sedang memilih mode Izin / Sakit -> Tampilkan info bebas lokasi (bukan merah)
       if (isModeIzin) {
         if (pulseDot) pulseDot.classList.add('hidden');
         boxGps.className = "flex items-center space-x-3 bg-sky-50 text-sky-800 p-3.5 rounded-2xl border border-sky-100 text-xs font-medium";
@@ -578,7 +684,6 @@
         return;
       }
 
-      // 2. Jika mode Masuk / Pulang -> Tampilkan status validasi radius sekolah
       const maxRadius = parseFloat(localStorage.getItem(CONFIG_KEYS.RADIUS)) || 50;
 
       if (jarakDariSekolahMeter === null) {
@@ -656,7 +761,14 @@
         return;
       }
 
-      // VALIDASI RADIUS KHUSUS MASUK & PULANG (Izin / Sakit dikecualikan)
+      // CEK ANTI-DOUBLE ABSEN DI PERANGKAT
+      const kategoriCek = isModeIzin ? document.getElementById('jenis-izin').value : payload.kategori;
+      if (sudahAbsenKategoriIniLokal(nipInput, kategoriCek)) {
+        showToast(`NIP ${nipInput} sudah tercatat melakukan ${kategoriCek} hari ini!`, "error");
+        return;
+      }
+
+      // VALIDASI RADIUS KHUSUS MASUK & PULANG
       if (!isModeIzin) {
         if (jarakDariSekolahMeter === null) {
           showToast("Menunggu kunci lokasi GPS. Pastikan izin lokasi HP aktif!", "warning");
@@ -724,6 +836,8 @@
     }
 
     function captureImage() {
+      if (isSubmitting) return;
+
       const video = document.getElementById('webcam');
       const canvas = document.getElementById('canvas');
       
@@ -787,6 +901,7 @@
               }
             },
             (decodedText) => {
+              if (isSubmitting) return;
               payload.qr_content = decodedText;
               if (qrScannerInstance) {
                 qrScannerInstance.stop()
@@ -810,6 +925,7 @@
     }
 
     function useMockFaceImage() {
+      if (isSubmitting) return;
       payload.image = "DATA_IMAGE_MOCK_FALLBACK";
       showToast("Menggunakan snapshot cadangan.", "success");
       
@@ -831,6 +947,7 @@
     }
 
     function simulateQRDecode() {
+      if (isSubmitting) return;
       const pinTerdaftar = localStorage.getItem(CONFIG_KEYS.ADMIN_PIN) || "123456";
       const pinInput = prompt("Masukkan PIN Keamanan Admin untuk Bypass QR:");
       
@@ -851,6 +968,9 @@
     }
 
     function processPresensiFinal() {
+      if (isSubmitting) return;
+      isSubmitting = true;
+
       document.getElementById('pane-scanner').classList.add('hidden');
       document.getElementById('pane-status').classList.remove('hidden');
       document.getElementById('status-loading').classList.remove('hidden');
@@ -867,6 +987,12 @@
         body: JSON.stringify(payload)
       })
       .then(() => {
+        isSubmitting = false;
+
+        // Simpan NIP ke perangkat & catat log harian agar tidak double-submit
+        localStorage.setItem(CONFIG_KEYS.SAVED_NIP, payload.nip);
+        simpanLogHarianPerangkat(payload.nip, payload.kategori);
+
         document.getElementById('status-loading').classList.add('hidden');
         document.getElementById('status-success').classList.remove('hidden');
         
@@ -891,6 +1017,7 @@
         showToast("Data berhasil terkirim ke server!", "success");
       })
       .catch((err) => {
+        isSubmitting = false;
         document.getElementById('status-loading').classList.add('hidden');
         document.getElementById('status-error').classList.remove('hidden');
         document.getElementById('error-message').innerText = err.message || "Gangguan jaringan internet.";
