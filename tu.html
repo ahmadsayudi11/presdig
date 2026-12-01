@@ -305,6 +305,61 @@
     </nav>
   </div>
 
+  <!-- ===================================================================== -->
+  <!-- MODAL PREVIEW FOTO PRESENSI (TANPA MEMBUKA GOOGLE DRIVE)              -->
+  <!-- ===================================================================== -->
+  <div id="modalPreviewFoto" onclick="if(event.target===this) tutupModalFoto()"
+    class="no-print fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 flex flex-col max-h-[90vh]">
+      <!-- Header Modal -->
+      <div class="bg-purple-950 text-white px-4 py-3.5 flex items-center justify-between shrink-0">
+        <div class="min-w-0 pr-2">
+          <h3 id="fotoModalNama" class="text-xs font-extrabold truncate">-</h3>
+          <p id="fotoModalSub" class="text-[10px] text-purple-200 truncate mt-0.5">-</p>
+        </div>
+        <button onclick="tutupModalFoto()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-sm font-bold shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <!-- Area Foto -->
+      <div class="bg-slate-900 relative flex items-center justify-center min-h-[260px] max-h-[58vh] overflow-hidden">
+        <div id="fotoModalLoader" class="flex flex-col items-center gap-2 text-slate-300 text-xs py-12">
+          <div class="w-8 h-8 rounded-full border-3 border-purple-400 border-t-transparent animate-spin"></div>
+          <span>Memuat foto bukti...</span>
+        </div>
+
+        <img id="fotoModalImg" src="" alt="Bukti Presensi" class="hidden w-full h-full max-h-[58vh] object-contain" />
+
+        <div id="fotoModalError" class="hidden p-6 text-center space-y-2.5 text-slate-200">
+          <p class="text-2xl">🔒</p>
+          <p class="text-xs font-bold">Pratinjau langsung tidak tersedia</p>
+          <p class="text-[11px] text-slate-400">Izin akses file di Google Drive masih dikunci privat oleh pemilik folder.</p>
+          <a id="fotoModalFallbackLink" href="#" target="_blank"
+            class="inline-block px-3.5 py-2 rounded-xl bg-purple-700 hover:bg-purple-600 text-white text-xs font-bold">
+            Buka Tautan Asli
+          </a>
+        </div>
+      </div>
+
+      <!-- Footer Info Verifikasi -->
+      <div class="p-4 bg-slate-50 border-t border-slate-200 text-xs space-y-1.5 shrink-0">
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-400 font-medium">Status:</span>
+          <span id="fotoModalStatus" class="font-bold text-slate-800 text-right">-</span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-400 font-medium">Lokasi GPS:</span>
+          <span id="fotoModalKoordinat" class="font-semibold text-slate-600 text-right truncate">-</span>
+        </div>
+        <button onclick="tutupModalFoto()"
+          class="w-full mt-2 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs transition">
+          Tutup Pratinjau
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // KONFIGURASI URL WEB APP APPS SCRIPT
@@ -346,6 +401,63 @@
         body: JSON.stringify(payloadObj)
       });
       return await res.json();
+    }
+
+    // =========================================================================
+    // EKSTRAKSI ID GOOGLE DRIVE & MODAL PREVIEW FOTO
+    // =========================================================================
+    function ekstrakDriveFileId(url) {
+      if (!url) return null;
+      const matchPath = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (matchPath && matchPath[1]) return matchPath[1];
+      const matchQuery = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (matchQuery && matchQuery[1]) return matchQuery[1];
+      return null;
+    }
+
+    function bukaPreviewFoto(idxFiltered) {
+      const item = window._filteredLogsCache ? window._filteredLogsCache[idxFiltered] : null;
+      if (!item || !item.foto) return;
+
+      const modal = document.getElementById("modalPreviewFoto");
+      const loader = document.getElementById("fotoModalLoader");
+      const imgEl = document.getElementById("fotoModalImg");
+      const errBox = document.getElementById("fotoModalError");
+
+      document.getElementById("fotoModalNama").textContent = item.nama;
+      document.getElementById("fotoModalSub").textContent = `NIP: ${item.nip} • ${item.kategori} (${item.jam} WIB)`;
+      document.getElementById("fotoModalStatus").textContent = item.status || "-";
+      document.getElementById("fotoModalKoordinat").textContent = item.koordinat || "-";
+      document.getElementById("fotoModalFallbackLink").href = item.foto;
+
+      loader.classList.remove("hidden");
+      imgEl.classList.add("hidden");
+      errBox.classList.add("hidden");
+      modal.classList.remove("hidden");
+
+      const fileId = ekstrakDriveFileId(item.foto);
+      const imageUrl = fileId
+        ? `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000`
+        : item.foto;
+
+      imgEl.onload = () => {
+        loader.classList.add("hidden");
+        imgEl.classList.remove("hidden");
+      };
+
+      imgEl.onerror = () => {
+        loader.classList.add("hidden");
+        errBox.classList.remove("hidden");
+      };
+
+      imgEl.src = imageUrl;
+    }
+
+    function tutupModalFoto() {
+      const modal = document.getElementById("modalPreviewFoto");
+      const imgEl = document.getElementById("fotoModalImg");
+      modal.classList.add("hidden");
+      imgEl.src = "";
     }
 
     // =========================================================================
@@ -504,13 +616,14 @@
         const filtered = (dataHarianCache.logs || []).filter(item =>
           item.nama.toLowerCase().includes(query) || item.nip.toLowerCase().includes(query)
         );
+        window._filteredLogsCache = filtered;
 
         if (filtered.length === 0) {
           container.innerHTML = '<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-400 border border-slate-200">Belum ada catatan presensi pada tanggal ini.</div>';
           return;
         }
 
-        container.innerHTML = filtered.map(item => {
+        container.innerHTML = filtered.map((item, idx) => {
           let badgeColor = "bg-emerald-100 text-emerald-800";
           if (item.kategori === "Pulang") badgeColor = "bg-slate-100 text-slate-700";
           if (item.kategori === "Izin" || item.kategori === "Sakit") badgeColor = "bg-sky-100 text-sky-800";
@@ -519,7 +632,7 @@
           }
 
           const tombolFoto = (item.foto && item.foto.startsWith("http"))
-            ? `<a href="${item.foto}" target="_blank" class="inline-block mt-2 px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 border border-purple-200 text-[11px] font-bold">📷 Lihat Foto</a>`
+            ? `<button type="button" onclick="bukaPreviewFoto(${idx})" class="inline-flex items-center gap-1 mt-2 px-3 py-1.5 rounded-lg bg-purple-50 hover:bg-purple-100 active:scale-95 text-purple-800 border border-purple-200 text-[11px] font-bold transition">📷 Lihat Foto</button>`
             : "";
 
           return `
@@ -798,7 +911,6 @@
 
       const ws = XLSX.utils.aoa_to_sheet(aoaData);
 
-      // Definisi gaya (border, warna, font, alignment)
       const borderTipis = {
         top: { style: "thin", color: { rgb: "334155" } },
         bottom: { style: "thin", color: { rgb: "334155" } },
@@ -830,17 +942,14 @@
         alignment: { vertical: "center", horizontal: "center" }
       };
 
-      // Terapkan style ke Judul & Subjudul
       if (ws["A1"]) ws["A1"].s = styleJudul;
       if (ws["A2"]) ws["A2"].s = styleSubjudul;
 
-      // Terapkan style ke Baris Header Tabel (Baris index 3 / Excel baris 4)
       for (let c = 0; c < 12; c++) {
         const ref = XLSX.utils.encode_cell({ r: 3, c: c });
         if (ws[ref]) ws[ref].s = styleHeader;
       }
 
-      // Terapkan style ke Seluruh Baris Data Guru
       const startDataRow = 4;
       const endDataRow = startDataRow + dataBulananCache.length - 1;
 
@@ -852,13 +961,13 @@
           const ref = XLSX.utils.encode_cell({ r: r, c: c });
           if (!ws[ref]) continue;
 
-          if (c === 1) ws[ref].t = "s"; // Kunci NIP sebagai teks
+          if (c === 1) ws[ref].t = "s";
 
           let textColor = "0F172A";
-          if (c === 5) textColor = "065F46"; // Hijau Tepat Waktu
-          if (c === 6 || c === 7) textColor = "B45309"; // Oranye Terlambat
-          if (c === 10) textColor = "0369A1"; // Biru Izin
-          if (c === 11) textColor = "BE123C"; // Merah Sakit
+          if (c === 5) textColor = "065F46";
+          if (c === 6 || c === 7) textColor = "B45309";
+          if (c === 10) textColor = "0369A1";
+          if (c === 11) textColor = "BE123C";
 
           ws[ref].s = {
             font: {
@@ -877,7 +986,6 @@
         }
       }
 
-      // Terapkan style ke Baris Total Keseluruhan di paling bawah
       const totalRowIdx = endDataRow + 1;
       for (let c = 0; c < 12; c++) {
         const ref = XLSX.utils.encode_cell({ r: totalRowIdx, c: c });
@@ -887,14 +995,12 @@
           : styleTotal;
       }
 
-      // Gabungkan sel judul & label total
       ws["!merges"] = [
         { s: { r: 0, c: 0 }, e: { r: 0, c: 11 } },
         { s: { r: 1, c: 0 }, e: { r: 1, c: 11 } },
         { s: { r: totalRowIdx, c: 0 }, e: { r: totalRowIdx, c: 3 } }
       ];
 
-      // Tinggi baris agar judul & header lega
       ws["!rows"] = [
         { hpt: 24 },
         { hpt: 18 },
@@ -902,7 +1008,6 @@
         { hpt: 32 }
       ];
 
-      // Lebar kolom proporsional
       ws["!cols"] = [
         { wch: 5 },
         { wch: 16 },
