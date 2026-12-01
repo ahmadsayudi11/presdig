@@ -52,6 +52,12 @@
             Masuk ke Dashboard TU
           </button>
         </form>
+
+        <div class="mt-4 pt-3 border-t border-slate-100 text-center">
+          <a href="index.html" class="text-xs font-bold text-purple-700 hover:underline">
+            &larr; Kembali ke Halaman Presensi Guru
+          </a>
+        </div>
       </div>
 
       <p class="text-center text-[11px] text-purple-300/80 mt-6">
@@ -74,9 +80,14 @@
         </div>
         <p id="headerOperatorInfo" class="text-[11px] text-purple-200 mt-0.5 truncate max-w-[230px]">Memuat...</p>
       </div>
-      <button onclick="logoutTU()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-purple-100">
-        Keluar
-      </button>
+      <div class="flex items-center gap-2">
+        <a href="index.html" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-purple-100">
+          Absen Guru
+        </a>
+        <button onclick="logoutTU()" class="px-3 py-1.5 rounded-lg bg-rose-600/80 hover:bg-rose-600 text-xs font-semibold text-white">
+          Keluar
+        </button>
+      </div>
     </header>
 
     <!-- Toast Notifikasi Global -->
@@ -86,17 +97,21 @@
     <!-- TAB 1: PANTAU HARIAN & PIKET                                        -->
     <!-- =================================================================== -->
     <section id="tabHarian" class="p-4 space-y-4">
-      <!-- Kontrol Cepat Piket Discord -->
-      <div class="bg-gradient-to-r from-amber-500 to-orange-500 rounded-2xl p-4 text-white shadow-md">
-        <div class="flex items-start justify-between gap-3">
-          <div>
-            <p class="text-[11px] font-bold uppercase tracking-wider text-amber-100">Kontrol Piket Pagi</p>
-            <h3 class="text-sm font-extrabold mt-0.5">Pengingat Guru Jam Ke-1</h3>
-            <p class="text-[11px] text-amber-50 mt-1">Kirim daftar guru jam ke-1 yang belum absen/izin ke Discord.</p>
-          </div>
-          <button id="btnKirimPengingat" onclick="kirimPengingatJamPertama()"
-            class="shrink-0 px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs font-bold shadow">
-            🔔 Kirim
+      <!-- Kontrol Cepat Piket Discord (2 Mode) -->
+      <div class="bg-gradient-to-r from-amber-500 to-orange-500 rounded-2xl p-4 text-white shadow-md space-y-3">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-amber-100">Kontrol Piket Discord</p>
+          <h3 class="text-sm font-extrabold mt-0.5">Kirim Pengingat Guru Belum Absen</h3>
+          <p class="text-[11px] text-amber-50 mt-0.5">Pilih cakupan guru yang akan dicek dan dilaporkan ke Discord saat ini:</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btnKirimJam1" onclick="kirimPengingatPiket('jam1')"
+            class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs font-bold shadow flex items-center justify-center gap-1.5">
+            🔔 Khusus Jam Ke-1
+          </button>
+          <button id="btnKirimSemua" onclick="kirimPengingatPiket('semua')"
+            class="py-2.5 px-3 rounded-xl bg-white hover:bg-amber-50 active:scale-95 text-amber-950 text-xs font-extrabold shadow flex items-center justify-center gap-1.5">
+            📣 Semua Guru Hari Ini
           </button>
         </div>
       </div>
@@ -242,7 +257,7 @@
         <div class="grid grid-cols-2 gap-2 pt-1">
           <button onclick="unduhExcelCSV()"
             class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm">
-            📥 Unduh Excel (.csv)
+            📥 Unduh Excel (.xls)
           </button>
           <button onclick="window.print()"
             class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm">
@@ -291,16 +306,16 @@
 
   <script>
     // =========================================================================
-    // KONFIGURASI URL WEB APP APPS SCRIPT
+    // KONFIGURASI URL WEB APP APPS SCRIPT (OTOMATIS SINKRON DENGAN index.html)
     // =========================================================================
-    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyHaNmpOkuqxgjfmF0x5dwG0ge0TXdc0jRWlEqWhggPAriW2fsNEx0sX7mrg-kVEWjK/exec";
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbyHaNmpOkuqxgjfmF0x5dwG0ge0TXdc0jRWlEqWhggPAriW2fsNEx0sX7mrg-kVEWjK/exec";
+    const GAS_WEB_APP_URL = localStorage.getItem("smk_gas_url") || DEFAULT_GAS_URL;
 
     let sesiOperator = null;
     let dataHarianCache = { logs: [], belumAbsen: [], hari: "-", tanggal: "" };
     let modeSubHarian = "log";
     let dataBulananCache = [];
 
-    // Inisialisasi Tanggal & Bulan Default (WIB)
     function setDefaultTanggalBulan() {
       const now = new Date();
       const yyyy = now.getFullYear();
@@ -427,7 +442,7 @@
     }
 
     // =========================================================================
-    // TAB 1: PANTAU HARIAN & PIKET
+    // TAB 1: PANTAU HARIAN & PIKET (2 MODE)
     // =========================================================================
     async function muatDataHarian() {
       const tgl = document.getElementById("filterTanggalHarian").value;
@@ -540,13 +555,27 @@
       }
     }
 
-    async function kirimPengingatJamPertama() {
-      const btn = document.getElementById("btnKirimPengingat");
-      btn.disabled = true;
-      btn.textContent = "⏳...";
+    async function kirimPengingatPiket(mode) {
+      const isSemua = (mode === "semua");
+      const labelKonfirmasi = isSemua
+        ? "Kirim daftar SELURUH guru terjadwal hari ini yang belum absen ke Discord?"
+        : "Kirim daftar guru JAM KE-1 yang belum absen ke Discord?";
+
+      if (!confirm(labelKonfirmasi)) return;
+
+      const btnJam1 = document.getElementById("btnKirimJam1");
+      const btnSemua = document.getElementById("btnKirimSemua");
+      const targetBtn = isSemua ? btnSemua : btnJam1;
+      const teksAsli = targetBtn.innerHTML;
+
+      btnJam1.disabled = true;
+      btnSemua.disabled = true;
+      targetBtn.innerHTML = "⏳ Mengirim...";
+
       try {
         const res = await panggilBackendTU({
           action: "tu_kirim_pengingat",
+          mode: mode,
           nip_operator: sesiOperator.nip,
           pin_operator: sesiOperator.pin
         });
@@ -554,8 +583,9 @@
       } catch (err) {
         tampilkanToast("Gagal mengirim: " + err.message, "error");
       } finally {
-        btn.disabled = false;
-        btn.textContent = "🔔 Kirim";
+        btnJam1.disabled = false;
+        btnSemua.disabled = false;
+        targetBtn.innerHTML = teksAsli;
       }
     }
 
@@ -598,7 +628,7 @@
     });
 
     // =========================================================================
-    // TAB 3: REKAP BULANAN & EXPORT CSV
+    // TAB 3: REKAP BULANAN & EXPORT EXCEL (.XLS RAPI)
     // =========================================================================
     async function muatDataBulanan() {
       const bulan = document.getElementById("filterBulanRekap").value;
@@ -670,7 +700,7 @@
       `).join("");
     }
 
-   function unduhExcelCSV() {
+    function unduhExcelCSV() {
       if (!dataBulananCache || dataBulananCache.length === 0) {
         tampilkanToast("Data rekap belum tersedia untuk diunduh.", "error");
         return;
@@ -679,7 +709,6 @@
       const bulan = document.getElementById("filterBulanRekap").value;
       const waktuCetak = new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" });
 
-      // Hitung akumulasi total bawah
       let sumHadir = 0, sumTepat = 0, sumTelatKali = 0, sumTelatMenit = 0;
       let sumPulangKali = 0, sumPulangMenit = 0, sumIzin = 0, sumSakit = 0;
 
@@ -788,13 +817,11 @@
       URL.revokeObjectURL(url);
     }
 
-    // Cek sesi tersimpan di tab browser saat halaman dimuat
     window.addEventListener("DOMContentLoaded", async () => {
       const saved = sessionStorage.getItem("presdig_tu_sesi");
       if (saved) {
         sesiOperator = JSON.parse(saved);
         bukaDashboard();
-        // Muat daftar staf untuk dropdown Tab 2
         const res = await panggilBackendTU({
           action: "tu_login",
           nip_operator: sesiOperator.nip,
