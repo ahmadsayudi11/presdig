@@ -306,7 +306,7 @@
 
   <script>
     // =========================================================================
-    // KONFIGURASI URL WEB APP APPS SCRIPT (OTOMATIS SINKRON DENGAN index.html)
+    // KONFIGURASI URL WEB APP APPS SCRIPT
     // =========================================================================
     const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbyHaNmpOkuqxgjfmF0x5dwG0ge0TXdc0jRWlEqWhggPAriW2fsNEx0sX7mrg-kVEWjK/exec";
     const GAS_WEB_APP_URL = localStorage.getItem("smk_gas_url") || DEFAULT_GAS_URL;
@@ -419,7 +419,7 @@
     }
 
     // =========================================================================
-    // NAVIGASI TAB BAWAH
+    // NAVIGASI TAB BAWAH & PINTASAN INPUT KETERANGAN
     // =========================================================================
     function pindahTab(namaTab) {
       ["tabHarian", "tabInput", "tabBulanan"].forEach(id => document.getElementById(id).classList.add("hidden"));
@@ -439,6 +439,13 @@
         document.getElementById("navBulanan").className = "py-2.5 flex flex-col items-center justify-center text-purple-800 font-extrabold border-t-2 border-purple-800";
         if (dataBulananCache.length === 0) muatDataBulanan();
       }
+    }
+
+    function bukaPintasanInputKet(nipGuru) {
+      pindahTab("input");
+      const sel = document.getElementById("selectGuruKet");
+      sel.value = nipGuru;
+      setTimeout(() => document.getElementById("inputAlasanKet").focus(), 120);
     }
 
     // =========================================================================
@@ -542,14 +549,15 @@
         }
 
         container.innerHTML = filteredBelum.map(item => `
-          <div class="bg-white rounded-2xl p-3.5 border border-rose-200 shadow-sm flex items-center justify-between">
-            <div>
-              <h4 class="text-xs font-extrabold text-slate-800">${item.nama}</h4>
-              <p class="text-[10px] text-slate-500 mt-0.5">NIP: ${item.nip}</p>
+          <div class="bg-white rounded-2xl p-3.5 border border-rose-200 shadow-sm flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <h4 class="text-xs font-extrabold text-slate-800 truncate">${item.nama}</h4>
+              <p class="text-[10px] text-slate-500 mt-0.5">NIP: ${item.nip} • <span class="text-rose-700 font-bold">Jam ke-${item.jamKe}</span></p>
             </div>
-            <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-[10px] font-extrabold">
-              Mulai Jam ke-${item.jamKe}
-            </span>
+            <button type="button" onclick="bukaPintasanInputKet('${item.nip}')"
+              class="shrink-0 px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 active:scale-95 text-purple-800 border border-purple-200 text-[11px] font-extrabold transition">
+              📝 Input Ket.
+            </button>
           </div>
         `).join("");
       }
