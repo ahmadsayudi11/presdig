@@ -1,4 +1,4 @@
-const CACHE_NAME = 'presdig-smk-v2026-12-01';
+const CACHE_NAME = 'presdig-smk-v2026-12-02';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -26,7 +26,6 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Strategi Network-First: Selalu ambil versi terbaru dari internet, fallback ke cache jika offline
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   if (event.request.url.includes('script.google.com')) return;
