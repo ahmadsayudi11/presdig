@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>PresDig SMK MIFTAHUL HIKMAH</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#581c87">
@@ -82,7 +85,7 @@
 <body class="bg-slate-50 min-h-screen text-slate-800 font-sans flex flex-col antialiased selection:bg-brand-200 overflow-x-hidden pb-safe">
 
   <!-- TOAST SYSTEM -->
-  <div id="toast-notif" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl transition-all duration-300 transform -translate-y-24 opacity-0 flex items-center space-x-2 border">
+  <div id="toast-notif" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl transition-all duration-300 transform -translate-y-24 opacity-0 flex items-center space-x-2 border max-w-[90vw]">
     <span id="toast-icon">⚠️</span>
     <span id="toast-text">Pemberitahuan</span>
   </div>
@@ -102,12 +105,18 @@
           <p class="text-[10px] text-slate-400 font-semibold tracking-wider uppercase">Portal Staf & Guru</p>
         </div>
       </div>
-      <button onclick="toggleConfigModal()" class="p-2 text-slate-400 hover:text-brand-800 rounded-lg transition-colors" title="Konfigurasi Sistem">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-        </svg>
-      </button>
+      <div class="flex items-center space-x-1">
+        <button onclick="bukaModalRiwayat()" class="px-2.5 py-1.5 text-[11px] font-bold text-brand-800 bg-brand-50 hover:bg-brand-100 rounded-xl transition-colors flex items-center space-x-1" title="Riwayat Kehadiran Pribadi">
+          <span>📊</span>
+          <span>Riwayat</span>
+        </button>
+        <button onclick="toggleConfigModal()" class="p-2 text-slate-400 hover:text-brand-800 rounded-lg transition-colors" title="Konfigurasi Sistem">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -165,6 +174,7 @@
             <!-- INFO STATUS ABSEN HARI INI DI PERANGKAT -->
             <div id="badge-status-harian" class="hidden text-[11px] font-semibold px-3 py-2 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-between">
               <span id="text-status-harian"></span>
+              <button type="button" onclick="bukaModalRiwayat()" class="text-brand-700 font-bold hover:underline ml-2 shrink-0">Detail</button>
             </div>
           </div>
 
@@ -323,7 +333,7 @@
             </div>
             <div>
               <h3 class="text-md font-bold text-slate-800">Mendaftarkan Laporan</h3>
-              <p class="text-xs text-slate-400 mt-1">Mengunggah data dan memvalidasi log...</p>
+              <p class="text-xs text-slate-400 mt-1">Mengunggah data dan memvalidasi ke server...</p>
             </div>
           </div>
 
@@ -335,7 +345,7 @@
             </div>
             <div class="space-y-1">
               <h3 class="text-lg font-bold text-slate-800">Laporan Berhasil!</h3>
-              <p class="text-xs text-slate-400">Log kehadiran/ketidakhadiran Anda telah tersinkronisasi.</p>
+              <p id="rec-nama-guru" class="text-xs font-semibold text-brand-700">Log kehadiran/ketidakhadiran Anda telah tersinkronisasi.</p>
             </div>
             <div class="bg-slate-50 border border-slate-100 rounded-2xl p-4 text-left space-y-2 text-xs">
               <div class="flex justify-between border-b border-slate-200 pb-1.5">
@@ -343,8 +353,12 @@
                 <span id="rec-nip" class="font-bold text-slate-800">-</span>
               </div>
               <div class="flex justify-between border-b border-slate-200 pb-1.5">
-                <span class="text-slate-400 font-medium">Waktu Kirim</span>
+                <span class="text-slate-400 font-medium">Waktu Server</span>
                 <span id="rec-time" class="font-bold text-slate-800">-</span>
+              </div>
+              <div class="flex justify-between border-b border-slate-200 pb-1.5">
+                <span class="text-slate-400 font-medium">Status Kehadiran</span>
+                <span id="rec-status-server" class="font-bold text-emerald-700">-</span>
               </div>
               <div class="flex justify-between border-b border-slate-200 pb-1.5">
                 <span class="text-slate-400 font-medium">Sinyal GPS</span>
@@ -366,19 +380,93 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path>
               </svg>
             </div>
-            <div>
-              <h3 class="text-md font-bold text-slate-800">Gagal Mencatat Laporan</h3>
-              <p id="error-message" class="text-xs text-rose-600 mt-1">Konfigurasi bermasalah.</p>
+            <div class="space-y-1.5">
+              <h3 class="text-md font-bold text-slate-800">Presensi Ditolak Server</h3>
+              <p id="error-message" class="text-xs text-rose-700 bg-rose-50 border border-rose-100 p-3 rounded-xl font-medium">Konfigurasi bermasalah.</p>
             </div>
-            <button onclick="retryQRScanner()" class="w-full bg-brand-800 hover:bg-brand-900 text-white font-bold py-3 px-4 rounded-2xl transition text-xs shadow-md shadow-brand-100">
-              Coba Lagi
-            </button>
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <button onclick="resetFlow()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 px-4 rounded-2xl transition text-xs">
+                Kembali Awal
+              </button>
+              <button onclick="retryQRScanner()" class="w-full bg-brand-800 hover:bg-brand-900 text-white font-bold py-3 px-4 rounded-2xl transition text-xs shadow-md shadow-brand-100">
+                Coba Lagi
+              </button>
+            </div>
           </div>
         </div>
 
       </div>
     </div>
   </main>
+
+  <!-- MODAL RIWAYAT KEHADIRAN PRIBADI -->
+  <div id="riwayat-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-md w-full border border-slate-100 shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+      <div class="bg-gradient-to-r from-brand-900 to-brand-700 p-5 text-white flex justify-between items-center shrink-0">
+        <div>
+          <h3 class="font-bold text-sm tracking-wide">Riwayat Kehadiran Pribadi</h3>
+          <p id="riwayat-subtitle" class="text-[10px] text-brand-100">Data langsung dari server Google Sheets</p>
+        </div>
+        <button onclick="tutupModalRiwayat()" class="text-brand-200 hover:text-white transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      
+      <div class="p-5 overflow-y-auto space-y-4 text-xs">
+        <div id="riwayat-loading" class="text-center py-8 space-y-3">
+          <div class="w-10 h-10 rounded-full border-4 border-brand-100 border-t-brand-800 animate-spin mx-auto"></div>
+          <p class="text-slate-400 font-medium">Mengambil rekap kehadiran dari server...</p>
+        </div>
+
+        <div id="riwayat-content" class="hidden space-y-4">
+          <!-- IDENTITAS GURU -->
+          <div class="bg-slate-50 border border-slate-100 rounded-2xl p-3.5 flex items-center justify-between">
+            <div>
+              <p id="riwayat-nama" class="font-bold text-slate-900 text-sm">-</p>
+              <p id="riwayat-nip-jabatan" class="text-[10px] text-slate-500 font-medium mt-0.5">-</p>
+            </div>
+            <span id="riwayat-bulan-label" class="px-2.5 py-1 rounded-full bg-brand-100 text-brand-800 font-bold text-[10px]">Bulan Ini</span>
+          </div>
+
+          <!-- RINGKASAN BULAN INI -->
+          <div class="grid grid-cols-4 gap-2 text-center">
+            <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-2.5">
+              <p id="stat-hadir" class="text-base font-extrabold text-emerald-700">0</p>
+              <p class="text-[9px] font-bold text-emerald-600 uppercase mt-0.5">Hadir</p>
+            </div>
+            <div class="bg-amber-50 border border-amber-100 rounded-2xl p-2.5">
+              <p id="stat-telat" class="text-base font-extrabold text-amber-700">0</p>
+              <p class="text-[9px] font-bold text-amber-600 uppercase mt-0.5">Telat</p>
+            </div>
+            <div class="bg-sky-50 border border-sky-100 rounded-2xl p-2.5">
+              <p id="stat-izin" class="text-base font-extrabold text-sky-700">0</p>
+              <p class="text-[9px] font-bold text-sky-600 uppercase mt-0.5">Izin</p>
+            </div>
+            <div class="bg-rose-50 border border-rose-100 rounded-2xl p-2.5">
+              <p id="stat-sakit" class="text-base font-extrabold text-rose-700">0</p>
+              <p class="text-[9px] font-bold text-rose-600 uppercase mt-0.5">Sakit</p>
+            </div>
+          </div>
+
+          <!-- LOG HARI INI -->
+          <div class="space-y-1.5">
+            <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Status Hari Ini</h4>
+            <div id="riwayat-hari-ini-list" class="space-y-1.5"></div>
+          </div>
+
+          <!-- 10 AKTIVITAS TERAKHIR BULAN INI -->
+          <div class="space-y-1.5">
+            <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Log Terbaru Bulan Ini</h4>
+            <div class="border border-slate-100 rounded-2xl overflow-hidden">
+              <ul id="riwayat-bulan-list" class="divide-y divide-slate-100 max-h-48 overflow-y-auto"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- CONFIG MODAL -->
   <div id="config-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
@@ -445,7 +533,6 @@
       DAILY_LOGS: 'smk_daily_logs'
     };
 
-    // Salt harus identik 100% dengan layar monitor QR sekolah & Kode.gs
     const QR_SALT_SECRET = "KunciRahasiaSMK123";
 
     let payload = {
@@ -465,6 +552,27 @@
     let lastInvalidQrAlertTime = 0;
     let activeStream = null;
     let qrScannerInstance = null;
+
+    // ==========================================
+    // AUTO-UPDATE SERVICE WORKER (PWA CACHE)
+    // ==========================================
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js?v=20261201')
+          .then((registration) => {
+            registration.update();
+          })
+          .catch((err) => console.log('SW skip:', err));
+
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (!refreshing) {
+            refreshing = true;
+            window.location.reload();
+          }
+        });
+      });
+    }
 
     function getTanggalHariIniKey() {
       const now = new Date();
@@ -490,7 +598,6 @@
       const bersih = scannedText.trim();
       const sekarang = new Date();
 
-      // Cek toleransi -1 menit, menit saat ini, dan +1 menit (antisipasi selisih detik jam perangkat)
       const offsetMenit = [-1, 0, 1];
       for (let i = 0; i < offsetMenit.length; i++) {
         const waktuUji = new Date(sekarang.getTime() + (offsetMenit[i] * 60000));
@@ -515,11 +622,11 @@
         ? 'bg-emerald-900 border-emerald-800' 
         : (type === 'error' ? 'bg-rose-900 border-rose-800' : 'bg-amber-900 border-amber-800');
         
-      toast.className = `fixed top-5 left-1/2 -translate-x-1/2 z-50 text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl transition-all duration-300 transform translate-y-0 opacity-100 flex items-center space-x-2 ${bgClasses}`;
+      toast.className = `fixed top-5 left-1/2 -translate-x-1/2 z-50 text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl transition-all duration-300 transform translate-y-0 opacity-100 flex items-center space-x-2 max-w-[90vw] ${bgClasses}`;
       
       setTimeout(() => {
-        toast.className = `fixed top-5 left-1/2 -translate-x-1/2 z-50 text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl transition-all duration-300 transform -translate-y-24 opacity-0 flex items-center space-x-2`;
-      }, 3500);
+        toast.className = `fixed top-5 left-1/2 -translate-x-1/2 z-50 text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl transition-all duration-300 transform -translate-y-24 opacity-0 flex items-center space-x-2 max-w-[90vw]`;
+      }, 3800);
     }
 
     document.addEventListener("DOMContentLoaded", function() {
@@ -546,6 +653,96 @@
       setTimeout(muatJadwalMengajarHarian, 50);
       setTimeout(initiateGPSChecking, 200);
     });
+
+    // ==========================================
+    // RIWAYAT KEHADIRAN PRIBADI DARI SERVER
+    // ==========================================
+    function bukaModalRiwayat() {
+      const nip = document.getElementById('nip').value.trim();
+      if (!nip) {
+        showToast("Masukkan NIP terlebih dahulu untuk melihat riwayat kehadiran.", "warning");
+        document.getElementById('nip').focus();
+        return;
+      }
+
+      const urlGas = localStorage.getItem(CONFIG_KEYS.GAS_URL);
+      if (!urlGas) {
+        showToast("URL Web App belum diatur.", "error");
+        return;
+      }
+
+      const modal = document.getElementById('riwayat-modal');
+      const loadingEl = document.getElementById('riwayat-loading');
+      const contentEl = document.getElementById('riwayat-content');
+
+      modal.classList.remove('hidden');
+      loadingEl.classList.remove('hidden');
+      contentEl.classList.add('hidden');
+
+      fetch(`${urlGas}?action=riwayat&nip=${encodeURIComponent(nip)}&t=${Date.now()}`, {
+        method: 'GET'
+      })
+      .then(res => res.json())
+      .then(data => {
+        loadingEl.classList.add('hidden');
+        if (data.status === 'error') {
+          tutupModalRiwayat();
+          showToast(data.message || "NIP tidak ditemukan.", "error");
+          return;
+        }
+
+        contentEl.classList.remove('hidden');
+        document.getElementById('riwayat-nama').innerText = data.nama || nip;
+        document.getElementById('riwayat-nip-jabatan').innerText = `NIP: ${data.nip} • ${data.jabatan || 'Guru/Staf'}`;
+        document.getElementById('riwayat-bulan-label').innerText = data.bulanLabel || 'Bulan Ini';
+
+        document.getElementById('stat-hadir').innerText = data.ringkasan.hadir || 0;
+        document.getElementById('stat-telat').innerText = data.ringkasan.terlambat || 0;
+        document.getElementById('stat-izin').innerText = data.ringkasan.izin || 0;
+        document.getElementById('stat-sakit').innerText = data.ringkasan.sakit || 0;
+
+        // Render log hari ini
+        const hariIniBox = document.getElementById('riwayat-hari-ini-list');
+        if (!data.hariIni || data.hariIni.length === 0) {
+          hariIniBox.innerHTML = `<div class="p-3 rounded-xl bg-amber-50 border border-amber-100 text-amber-800 text-[11px] font-medium">Belum ada catatan presensi pada hari ini.</div>`;
+        } else {
+          hariIniBox.innerHTML = data.hariIni.map(item => `
+            <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-100 flex justify-between items-center">
+              <div>
+                <span class="font-bold text-slate-800">${item.kategori}</span>
+                <span class="text-[10px] text-slate-500 block">${item.status}</span>
+              </div>
+              <span class="font-bold text-emerald-700 text-[11px]">${item.jam} WIB</span>
+            </div>
+          `).join('');
+        }
+
+        // Render log terbaru bulan ini
+        const bulanList = document.getElementById('riwayat-bulan-list');
+        if (!data.riwayatBulan || data.riwayatBulan.length === 0) {
+          bulanList.innerHTML = `<li class="p-4 text-center text-slate-400">Belum ada riwayat bulan ini.</li>`;
+        } else {
+          bulanList.innerHTML = data.riwayatBulan.map(row => `
+            <li class="px-3.5 py-2.5 flex justify-between items-center hover:bg-slate-50">
+              <div class="min-w-0 pr-2">
+                <p class="font-bold text-slate-800 truncate">${row.kategori} <span class="font-normal text-slate-400">• ${row.tanggal}</span></p>
+                <p class="text-[10px] text-slate-500 truncate">${row.status}</p>
+              </div>
+              <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${row.jam}</span>
+            </li>
+          `).join('');
+        }
+      })
+      .catch(err => {
+        loadingEl.classList.add('hidden');
+        tutupModalRiwayat();
+        showToast("Gagal memuat riwayat dari server. Periksa koneksi internet.", "error");
+      });
+    }
+
+    function tutupModalRiwayat() {
+      document.getElementById('riwayat-modal').classList.add('hidden');
+    }
 
     // ==========================================
     // MANAJEMEN NIP TERSIMPAN & RIWAYAT HARIAN LOKAL
@@ -611,7 +808,7 @@
       const logs = getLogHarianPerangkat(nip);
       if (logs.length > 0) {
         badge.classList.remove('hidden');
-        text.innerHTML = `📌 Tercatat di HP hari ini: <b>${logs.join(", ")}</b>`;
+        text.innerHTML = `📌 Tercatat hari ini: <b>${logs.join(", ")}</b>`;
       } else {
         badge.classList.add('hidden');
       }
@@ -792,14 +989,12 @@
         return;
       }
 
-      // CEK ANTI-DOUBLE ABSEN DI PERANGKAT
       const kategoriCek = isModeIzin ? document.getElementById('jenis-izin').value : payload.kategori;
       if (sudahAbsenKategoriIniLokal(nipInput, kategoriCek)) {
         showToast(`NIP ${nipInput} sudah tercatat melakukan ${kategoriCek} hari ini!`, "error");
         return;
       }
 
-      // VALIDASI RADIUS KHUSUS MASUK & PULANG
       if (!isModeIzin) {
         if (jarakDariSekolahMeter === null) {
           showToast("Menunggu kunci lokasi GPS. Pastikan izin lokasi HP aktif!", "warning");
@@ -934,7 +1129,6 @@
             (decodedText) => {
               if (isSubmitting) return;
 
-              // VALIDASI TOKEN DINAMIS SHA256 MONITOR SEKOLAH
               if (!verifikasiTokenQRMonitor(decodedText)) {
                 const now = Date.now();
                 if (now - lastInvalidQrAlertTime > 3000) {
@@ -1009,6 +1203,9 @@
       }
     }
 
+    // ==========================================
+    // PENGIRIMAN DENGAN FEEDBACK NYATA SERVER
+    // ==========================================
     function processPresensiFinal() {
       if (isSubmitting) return;
       isSubmitting = true;
@@ -1018,50 +1215,74 @@
       document.getElementById('status-loading').classList.remove('hidden');
       document.getElementById('status-success').classList.add('hidden');
       document.getElementById('status-error').classList.add('hidden');
-      document.getElementById('card-title').innerText = "Status Pengiriman";
+      document.getElementById('card-title').innerText = "Memverifikasi Server";
 
       const urlGas = localStorage.getItem(CONFIG_KEYS.GAS_URL);
       
+      // Menggunakan text/plain tanpa no-cors agar tidak memicu CORS preflight dan respons JSON terbaca nyata
       fetch(urlGas, {
         method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       })
-      .then(() => {
+      .then(response => {
+        if (!response.ok) throw new Error("Server tidak merespons (" + response.status + ")");
+        return response.json();
+      })
+      .then(resData => {
         isSubmitting = false;
-
-        localStorage.setItem(CONFIG_KEYS.SAVED_NIP, payload.nip);
-        simpanLogHarianPerangkat(payload.nip, payload.kategori);
-
         document.getElementById('status-loading').classList.add('hidden');
-        document.getElementById('status-success').classList.remove('hidden');
-        
-        document.getElementById('rec-nip').innerText = payload.nip;
-        document.getElementById('rec-time').innerText = new Date().toLocaleTimeString('id-ID') + " WIB";
-        
-        const recGpsEl = document.getElementById('rec-gps');
-        if (isModeIzin) {
-          recGpsEl.className = "font-bold text-sky-600";
-          recGpsEl.innerText = "IZIN MANDIRI (BEBAS LOKASI)";
-        } else if (isDalamRadiusSekolah) {
-          recGpsEl.className = "font-bold text-emerald-600";
-          recGpsEl.innerText = `VALID (${jarakDariSekolahMeter}m)`;
-        } else {
-          recGpsEl.className = "font-bold text-rose-600";
-          recGpsEl.innerText = "DI LUAR RADIUS";
-        }
 
-        document.getElementById('rec-kategori').innerText = isModeIzin 
-          ? `${payload.kategori.toUpperCase()} (${payload.alasan})` 
-          : payload.kategori.toUpperCase();
-        showToast("Data berhasil terkirim ke server!", "success");
+        if (resData.status === 'success') {
+          localStorage.setItem(CONFIG_KEYS.SAVED_NIP, payload.nip);
+          simpanLogHarianPerangkat(payload.nip, payload.kategori);
+
+          document.getElementById('card-title').innerText = "Presensi Tercatat";
+          document.getElementById('status-success').classList.remove('hidden');
+          
+          document.getElementById('rec-nama-guru').innerText = resData.nama 
+            ? `Terima kasih, ${resData.nama}` 
+            : "Log kehadiran/ketidakhadiran Anda telah tersinkronisasi.";
+          document.getElementById('rec-nip').innerText = payload.nip;
+          document.getElementById('rec-time').innerText = (resData.waktu || new Date().toLocaleTimeString('id-ID')) + " WIB";
+          document.getElementById('rec-status-server').innerText = resData.statusKehadiran || "Tercatat";
+          
+          const recGpsEl = document.getElementById('rec-gps');
+          if (isModeIzin) {
+            recGpsEl.className = "font-bold text-sky-600";
+            recGpsEl.innerText = "IZIN MANDIRI (BEBAS LOKASI)";
+          } else if (isDalamRadiusSekolah) {
+            recGpsEl.className = "font-bold text-emerald-600";
+            recGpsEl.innerText = `VALID (${jarakDariSekolahMeter}m)`;
+          } else {
+            recGpsEl.className = "font-bold text-rose-600";
+            recGpsEl.innerText = "DI LUAR RADIUS";
+          }
+
+          document.getElementById('rec-kategori').innerText = isModeIzin 
+            ? `${payload.kategori.toUpperCase()} (${payload.alasan})` 
+            : payload.kategori.toUpperCase();
+          showToast("Presensi terverifikasi & tercatat di server!", "success");
+        } else {
+          // Jika server menolak (duplicate / NIP tidak terdaftar / QR invalid)
+          if (resData.status === 'duplicate') {
+            localStorage.setItem(CONFIG_KEYS.SAVED_NIP, payload.nip);
+            simpanLogHarianPerangkat(payload.nip, payload.kategori);
+          }
+
+          document.getElementById('card-title').innerText = "Presensi Ditolak";
+          document.getElementById('status-error').classList.remove('hidden');
+          document.getElementById('error-message').innerText = resData.message || "Data ditolak oleh server.";
+          showToast(resData.message || "Presensi ditolak server.", "error");
+        }
       })
       .catch((err) => {
         isSubmitting = false;
+        document.getElementById('card-title').innerText = "Gagal Terhubung";
         document.getElementById('status-loading').classList.add('hidden');
         document.getElementById('status-error').classList.remove('hidden');
-        document.getElementById('error-message').innerText = err.message || "Gangguan jaringan internet.";
+        document.getElementById('error-message').innerText = err.message || "Gangguan jaringan internet. Silakan coba lagi.";
+        showToast("Gangguan koneksi ke server.", "error");
       });
     }
 
@@ -1109,10 +1330,9 @@
       const step2Text = document.getElementById('step-lbl-2-text');
       const btnNextText = document.getElementById('btn-next-text');
       
-      // --- VALIDASI JAM PULANG HARI JUMAT ---
       if (pilihan === 'Pulang') {
         const sekarang = new Date();
-        const hariIni = sekarang.getDay(); // 5 = Jumat
+        const hariIni = sekarang.getDay();
         const jamSekarang = sekarang.getHours();
         
         if (hariIni === 5 && jamSekarang < 11) {
