@@ -17,7 +17,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/html5-qrcode"></script>
@@ -110,12 +110,13 @@
           <span>📊</span>
           <span>Riwayat</span>
         </button>
-        <button onclick="toggleConfigModal()" class="p-2 text-slate-400 hover:text-brand-800 rounded-lg transition-colors" title="Konfigurasi Sistem">
+        <!-- Ikon Gear langsung mengarah ke Panel Operator / TU (tu.html) -->
+        <a href="tu.html" class="p-2 text-slate-400 hover:text-brand-800 rounded-lg transition-colors" title="Panel Operator & TU">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
           </svg>
-        </button>
+        </a>
       </div>
     </div>
   </header>
@@ -168,7 +169,7 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
                 </svg>
               </span>
-              <input type="text" id="nip" placeholder="Contoh: 69896808..." oninput="cekStatusHarianLokal()"
+              <input type="text" id="nip" placeholder="Contoh: 69896808..." oninput="cekStatusHarianLokal(true)"
                 class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all text-sm font-semibold text-slate-800 placeholder-slate-400">
             </div>
             <div id="badge-status-harian" class="hidden text-[11px] font-semibold px-3 py-2 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-between">
@@ -183,19 +184,19 @@
               <label class="border-2 border-brand-800 bg-brand-50/50 rounded-2xl p-2.5 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-200 select-none hover:bg-brand-50" id="lbl-masuk">
                 <input type="radio" name="kategori" value="Masuk" checked class="sr-only" onchange="updateKategoriStyle('Masuk')">
                 <span class="text-xs font-bold text-brand-950">Masuk</span>
-                <span class="text-[9px] text-brand-600 font-medium mt-0.5">Datang</span>
+                <span id="sub-masuk" class="text-[9px] text-brand-600 font-medium mt-0.5">Datang</span>
               </label>
 
               <label class="border-2 border-slate-200 rounded-2xl p-2.5 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-200 select-none hover:bg-slate-50" id="lbl-pulang">
                 <input type="radio" name="kategori" value="Pulang" class="sr-only" onchange="updateKategoriStyle('Pulang')">
                 <span class="text-xs font-bold text-slate-700">Pulang</span>
-                <span class="text-[9px] text-slate-400 font-medium mt-0.5">Selesai</span>
+                <span id="sub-pulang" class="text-[9px] text-slate-400 font-medium mt-0.5">Selesai</span>
               </label>
 
               <label class="border-2 border-slate-200 rounded-2xl p-2.5 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-200 select-none hover:bg-slate-50" id="lbl-izin">
                 <input type="radio" name="kategori" value="Izin" class="sr-only" onchange="updateKategoriStyle('Izin')">
                 <span class="text-xs font-bold text-slate-700">Izin / Sakit</span>
-                <span class="text-[9px] text-slate-400 font-medium mt-0.5">Berhalangan</span>
+                <span id="sub-izin" class="text-[9px] text-slate-400 font-medium mt-0.5">Berhalangan</span>
               </label>
             </div>
           </div>
@@ -240,7 +241,7 @@
             </div>
             <div class="max-h-36 overflow-y-auto pr-1">
               <ul id="list-guru-hari-ini" class="divide-y divide-slate-200/60 text-xs font-medium">
-                <li class="text-center py-4 text-slate-400 animate-pulse">Memuat data 'master_jadwal'...</li>
+                <li class="text-center py-4 text-slate-400 animate-pulse">Memuat data jadwal...</li>
               </ul>
             </div>
           </div>
@@ -270,10 +271,13 @@
               <span>Kamera Aktif</span>
             </div>
 
-            <div id="camera-fallback-control" class="hidden absolute inset-0 bg-slate-900/95 flex flex-col items-center justify-center p-4 text-center space-y-3">
-              <p class="text-xs text-slate-300 font-medium">Akses kamera murni terhambat. Klik di bawah untuk simulasi pengambilan gambar.</p>
-              <button onclick="useMockFaceImage()" class="bg-brand-800 hover:bg-brand-900 text-white text-xs font-bold py-2 px-4 rounded-xl transition">
-                Gunakan Snapshot Cadangan
+            <!-- Peringatan Wajib Izin Kamera (Tanpa Snapshot Cadangan) -->
+            <div id="camera-fallback-control" class="hidden absolute inset-0 bg-slate-900/95 flex flex-col items-center justify-center p-5 text-center space-y-3">
+              <span class="text-2xl">📷</span>
+              <p class="text-xs text-slate-200 font-bold">Akses Kamera Diblokir / Sibuk</p>
+              <p class="text-[11px] text-slate-400 leading-relaxed">Presensi mewajibkan foto bukti langsung. Izinkan akses kamera pada pengaturan browser Anda lalu muat ulang.</p>
+              <button onclick="resetFlow()" class="bg-brand-800 hover:bg-brand-900 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition">
+                Kembali &amp; Ulangi
               </button>
             </div>
           </div>
@@ -315,7 +319,7 @@
           </div>
 
           <div class="pt-2 border-t border-slate-100 flex justify-center">
-            <button id="btn-bypass-qr" onclick="simulateQRDecode()" class="text-[11px] font-semibold text-brand-600 hover:text-brand-900 hover:underline bg-brand-50 px-3 py-1.5 rounded-lg transition-all">
+            <button id="btn-bypass-qr" onclick="bukaModalBypass()" class="text-[11px] font-semibold text-brand-600 hover:text-brand-900 hover:underline bg-brand-50 px-3 py-1.5 rounded-lg transition-all">
               Bypass QR Code PresDig
             </button>
           </div>
@@ -395,6 +399,38 @@
     </div>
   </main>
 
+  <!-- MODAL KUSTOM BYPASS QR DARURAT (AMAN UNTUK PWA LAYAR PENUH) -->
+  <div id="bypass-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-xs w-full border border-slate-100 shadow-2xl overflow-hidden">
+      <div class="bg-gradient-to-r from-brand-900 to-brand-700 p-4 text-white flex justify-between items-center">
+        <div>
+          <h3 class="font-bold text-sm">Bypass QR Darurat</h3>
+          <p class="text-[10px] text-brand-100">Gunakan kode khusus dari SuperAdmin</p>
+        </div>
+        <button onclick="tutupModalBypass()" class="text-brand-200 hover:text-white transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <form onsubmit="submitModalBypass(event)" class="p-4 space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-slate-600 uppercase tracking-wider text-[10px] mb-1">Kode Bypass Darurat</label>
+          <input type="password" id="input-kode-bypass" required autocomplete="off" placeholder="Masukkan kode darurat..."
+            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-brand-500 outline-none font-bold text-slate-800" />
+        </div>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="tutupModalBypass()" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">
+            Batal
+          </button>
+          <button type="submit" class="py-2.5 rounded-xl bg-brand-800 hover:bg-brand-900 text-white font-bold shadow">
+            Kirim Bypass
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL RIWAYAT KEHADIRAN PRIBADI -->
   <div id="riwayat-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
     <div class="bg-white rounded-3xl max-w-md w-full border border-slate-100 shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
@@ -460,77 +496,17 @@
     </div>
   </div>
 
-  <!-- CONFIG MODAL -->
-  <div id="config-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-    <div class="bg-white rounded-3xl max-w-sm w-full border border-slate-100 shadow-2xl overflow-hidden">
-      <div class="bg-gradient-to-r from-slate-900 to-slate-800 p-5 text-white flex justify-between items-center">
-        <div>
-          <h3 class="font-bold text-sm tracking-wide">Pengaturan Sistem</h3>
-          <p class="text-[10px] text-slate-400">Koordinat otomatis sinkron dari Google Sheets</p>
-        </div>
-        <button onclick="toggleConfigModal()" class="text-slate-400 hover:text-white transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
-        </button>
-      </div>
-      <div class="p-5 space-y-4 text-xs">
-        <div class="space-y-1">
-          <label class="font-bold text-slate-500 uppercase tracking-wider text-[10px]">Google Web App URL</label>
-          <input type="text" id="cfg-gas-url" placeholder="https://script.google.com/macros/s/.../exec"
-            class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-1 focus:ring-brand-500 outline-none font-semibold">
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div class="space-y-1">
-            <label class="font-bold text-slate-500 uppercase tracking-wider text-[10px]">Latitude SMK</label>
-            <input type="number" step="any" id="cfg-lat" placeholder="-7.0554952"
-              class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-1 focus:ring-brand-500 outline-none font-semibold">
-          </div>
-          <div class="space-y-1">
-            <label class="font-bold text-slate-500 uppercase tracking-wider text-[10px]">Longitude SMK</label>
-            <input type="number" step="any" id="cfg-lng" placeholder="111.7952576"
-              class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-1 focus:ring-brand-500 outline-none font-semibold">
-          </div>
-        </div>
-        <div class="space-y-1">
-          <label class="font-bold text-slate-500 uppercase tracking-wider text-[10px]">Radius Sekolah (Meter)</label>
-          <input type="number" id="cfg-radius" placeholder="50"
-            class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-1 focus:ring-brand-500 outline-none font-semibold">
-        </div>
-      <div class="pt-3 border-t border-slate-100 flex justify-between items-center">
-          <span class="text-slate-500 font-medium">Kredensial Akses</span>
-          <button type="button" onclick="ubahPinAdmin()" class="text-brand-700 hover:text-brand-900 font-bold hover:underline bg-brand-50 px-3 py-1.5 rounded-xl transition">
-            Ganti PIN Akses
-          </button>
-        </div>
-
-        <!-- PINTU MASUK KHUSUS OPERATOR / TU -->
-        <a href="tu.html" class="w-full bg-purple-950 hover:bg-purple-900 text-white font-bold py-2.5 px-4 rounded-xl transition flex items-center justify-between shadow-sm">
-          <span class="flex items-center space-x-2">
-            <span>🛡️</span>
-            <span>Dashboard Operator &amp; TU</span>
-          </span>
-          <span>&rarr;</span>
-        </a>
-
-        <button onclick="saveConfiguration()" class="w-full bg-brand-800 hover:bg-brand-900 text-white font-bold py-2.5 rounded-xl transition shadow-md shadow-brand-100">
-          Simpan Seluruh Pengaturan
-        </button>
-      </div>
-    </div>
-  </div>
-
   <footer class="bg-white border-t border-slate-100 py-3 text-center mt-auto">
     <p class="text-[10px] text-slate-400 font-bold tracking-wider uppercase">&copy; 2026 Tim IT SMK - PresDig SMK MIFTAHUL HIKMAH</p>
   </footer>
 
   <script>
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbyHaNmpOkuqxgjfmF0x5dwG0ge0TXdc0jRWlEqWhggPAriW2fsNEx0sX7mrg-kVEWjK/exec";
     const CONFIG_KEYS = {
       GAS_URL: 'smk_gas_url',
       LAT: 'smk_lat',
       LNG: 'smk_lng',
       RADIUS: 'smk_radius',
-      ADMIN_PIN: 'smk_admin_pin',
       SAVED_NIP: 'smk_saved_nip',
       DAILY_LOGS: 'smk_daily_logs'
     };
@@ -561,7 +537,7 @@
     // ==========================================
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=20261202')
+        navigator.serviceWorker.register('./sw.js?v=20261203')
           .then((registration) => {
             registration.update();
           })
@@ -633,24 +609,18 @@
     }
 
     document.addEventListener("DOMContentLoaded", function() {
-      if(!localStorage.getItem(CONFIG_KEYS.GAS_URL)) {
-        localStorage.setItem(CONFIG_KEYS.GAS_URL, "https://script.google.com/macros/s/AKfycbyHaNmpOkuqxgjfmF0x5dwG0ge0TXdc0jRWlEqWhggPAriW2fsNEx0sX7mrg-kVEWjK/exec");
+      localStorage.setItem(CONFIG_KEYS.GAS_URL, DEFAULT_GAS_URL);
+      if (!localStorage.getItem(CONFIG_KEYS.LAT)) {
         localStorage.setItem(CONFIG_KEYS.LAT, "-7.0554952");
         localStorage.setItem(CONFIG_KEYS.LNG, "111.7952576");
         localStorage.setItem(CONFIG_KEYS.RADIUS, "50");
-        localStorage.setItem(CONFIG_KEYS.ADMIN_PIN, "123456");
       }
-      
-      document.getElementById('cfg-gas-url').value = localStorage.getItem(CONFIG_KEYS.GAS_URL);
-      document.getElementById('cfg-lat').value = localStorage.getItem(CONFIG_KEYS.LAT);
-      document.getElementById('cfg-lng').value = localStorage.getItem(CONFIG_KEYS.LNG);
-      document.getElementById('cfg-radius').value = localStorage.getItem(CONFIG_KEYS.RADIUS);
 
       const savedNip = localStorage.getItem(CONFIG_KEYS.SAVED_NIP);
       if (savedNip) {
         document.getElementById('nip').value = savedNip;
         document.getElementById('btn-hapus-nip').classList.remove('hidden');
-        cekStatusHarianLokal();
+        cekStatusHarianLokal(true);
       }
 
       setTimeout(muatJadwalMengajarHarian, 50);
@@ -668,12 +638,6 @@
         return;
       }
 
-      const urlGas = localStorage.getItem(CONFIG_KEYS.GAS_URL);
-      if (!urlGas) {
-        showToast("URL Web App belum diatur.", "error");
-        return;
-      }
-
       const modal = document.getElementById('riwayat-modal');
       const loadingEl = document.getElementById('riwayat-loading');
       const contentEl = document.getElementById('riwayat-content');
@@ -682,7 +646,7 @@
       loadingEl.classList.remove('hidden');
       contentEl.classList.add('hidden');
 
-      fetch(`${urlGas}?action=riwayat&nip=${encodeURIComponent(nip)}&t=${Date.now()}`, {
+      fetch(`${DEFAULT_GAS_URL}?action=riwayat&nip=${encodeURIComponent(nip)}&t=${Date.now()}`, {
         method: 'GET'
       })
       .then(res => res.json())
@@ -746,9 +710,8 @@
     }
 
     // ==========================================
-    // MANAJEMEN NIP TERSIMPAN & RIWAYAT HARIAN LOKAL
+    // MANAJEMEN NIP TERSIMPAN & AUTO-SWITCH KATEGORI HARIAN
     // ==========================================
-
     function hapusNipTersimpan() {
       localStorage.removeItem(CONFIG_KEYS.SAVED_NIP);
       const nipEl = document.getElementById('nip');
@@ -756,6 +719,9 @@
       nipEl.focus();
       document.getElementById('btn-hapus-nip').classList.add('hidden');
       document.getElementById('badge-status-harian').classList.add('hidden');
+      document.getElementById('sub-masuk').innerText = "Datang";
+      document.getElementById('sub-pulang').innerText = "Selesai";
+      document.getElementById('sub-izin').innerText = "Berhalangan";
       showToast("NIP tersimpan dibersihkan. Silakan ketik NIP baru.", "warning");
     }
 
@@ -796,10 +762,17 @@
       }
     }
 
-    function cekStatusHarianLokal() {
+    function cekStatusHarianLokal(autoSwitch = false) {
       const nip = document.getElementById('nip').value.trim();
       const badge = document.getElementById('badge-status-harian');
       const text = document.getElementById('text-status-harian');
+      const subMasuk = document.getElementById('sub-masuk');
+      const subPulang = document.getElementById('sub-pulang');
+      const subIzin = document.getElementById('sub-izin');
+
+      subMasuk.innerText = "Datang";
+      subPulang.innerText = "Selesai";
+      subIzin.innerText = "Berhalangan";
 
       if (!nip) {
         badge.classList.add('hidden');
@@ -810,6 +783,24 @@
       if (logs.length > 0) {
         badge.classList.remove('hidden');
         text.innerHTML = `📌 Tercatat hari ini: <b>${logs.join(", ")}</b>`;
+
+        if (logs.includes("Masuk")) {
+          subMasuk.innerText = "✓ Sudah Masuk";
+          // Otomatis pindahkan pilihan ke Pulang jika sudah Masuk tapi belum Pulang
+          if (autoSwitch && !logs.includes("Pulang")) {
+            const radioPulang = document.querySelector('input[name="kategori"][value="Pulang"]');
+            if (radioPulang) {
+              radioPulang.checked = true;
+              updateKategoriStyle('Pulang');
+            }
+          }
+        }
+        if (logs.includes("Pulang")) {
+          subPulang.innerText = "✓ Sudah Pulang";
+        }
+        if (logs.includes("Izin") || logs.includes("Sakit")) {
+          subIzin.innerText = "✓ Tercatat";
+        }
       } else {
         badge.classList.add('hidden');
       }
@@ -825,16 +816,9 @@
   
     function muatJadwalMengajarHarian() {
       const listContainer = document.getElementById("list-guru-hari-ini");
-      const urlGas = localStorage.getItem(CONFIG_KEYS.GAS_URL);
-
-      if (!urlGas) {
-        listContainer.innerHTML = "<li class='text-center py-4 text-amber-500'>URL Web App belum diatur di Pengaturan.</li>";
-        return;
-      }
-
       listContainer.innerHTML = "<li class='text-center py-4 text-slate-400 animate-pulse'>Menghubungkan ke server Google Sheets...</li>";
 
-      fetch(`${urlGas}?t=${new Date().getTime()}`, {
+      fetch(`${DEFAULT_GAS_URL}?t=${new Date().getTime()}`, {
         method: "GET"
       })
       .then(response => {
@@ -842,21 +826,10 @@
         return response.json();
       })
       .then(data => {
-        // SINKRONISASI OTOMATIS KOORDINAT & RADIUS TERPUSAT DARI SYSTEM_CONFIG
         if (data.lokasiConfig) {
-          if (data.lokasiConfig.lat) {
-            localStorage.setItem(CONFIG_KEYS.LAT, data.lokasiConfig.lat);
-            document.getElementById('cfg-lat').value = data.lokasiConfig.lat;
-          }
-          if (data.lokasiConfig.lng) {
-            localStorage.setItem(CONFIG_KEYS.LNG, data.lokasiConfig.lng);
-            document.getElementById('cfg-lng').value = data.lokasiConfig.lng;
-          }
-          if (data.lokasiConfig.radius) {
-            localStorage.setItem(CONFIG_KEYS.RADIUS, data.lokasiConfig.radius);
-            document.getElementById('cfg-radius').value = data.lokasiConfig.radius;
-          }
-          // Hitung ulang jarak jika GPS sudah terkunci lebih dulu
+          if (data.lokasiConfig.lat) localStorage.setItem(CONFIG_KEYS.LAT, data.lokasiConfig.lat);
+          if (data.lokasiConfig.lng) localStorage.setItem(CONFIG_KEYS.LNG, data.lokasiConfig.lng);
+          if (data.lokasiConfig.radius) localStorage.setItem(CONFIG_KEYS.RADIUS, data.lokasiConfig.radius);
           if (lastUserCoords) {
             evaluasiJarakSekolah(lastUserCoords.lat, lastUserCoords.lng);
           }
@@ -866,15 +839,15 @@
       })
       .catch(error => {
         console.error("Detail Error:", error);
-        tampilkanJadwalKeBeranda({
-          hari: "Kamis (Offline)",
-          guru: [
-            { nama: "AHMAD AGUS SYAIFFUDIN", nip: "69896808001", jamKe: "4" },
-            { nama: "AHMAD SAYUDI", nip: "69896808002", jamKe: "5" },
-            { nama: "MUHTADIN", nip: "69896808013", jamKe: "5" }
-          ]
-        });
-        showToast("Gagal mengambil jadwal terbaru, menampilkan data offline.", "warning");
+        document.getElementById("nama-hari-ini").innerText = "Offline";
+        listContainer.innerHTML = `
+          <li class="text-center py-4 space-y-2">
+            <p class="text-rose-600 font-semibold">Gagal memuat jadwal dari server.</p>
+            <button type="button" onclick="muatJadwalMengajarHarian()" class="px-3 py-1.5 rounded-xl bg-brand-100 text-brand-800 font-bold text-[11px]">
+              🔄 Muat Ulang Jadwal
+            </button>
+          </li>
+        `;
       });
     }
 
@@ -908,7 +881,6 @@
     // ==========================================
     // VALIDASI RADIUS GEOLOCATION (HAVERSINE)
     // ==========================================
-
     function hitungJarakHaversine(lat1, lon1, lat2, lon2) {
       const R = 6371e3;
       const rad = Math.PI / 180;
@@ -1004,7 +976,6 @@
     // ==========================================
     // ALUR LOGIKA KAMERA, KOMPRESI FOTO, QR & IZIN
     // ==========================================
-
     function nextToCamera() {
       const nipInput = document.getElementById('nip').value.trim();
       if(!nipInput) {
@@ -1080,7 +1051,8 @@
       .catch(err => {
         console.error(err);
         document.getElementById('camera-fallback-control').classList.remove('hidden');
-        showToast("Kamera terhambat. Anda bisa gunakan snapshot cadangan.", "warning");
+        document.getElementById('btn-capture-submit').classList.add('hidden');
+        showToast("Izin kamera ditolak/sibuk. Aktifkan kamera browser Anda.", "error");
       });
     }
 
@@ -1091,7 +1063,6 @@
       const canvas = document.getElementById('canvas');
       
       if (activeStream && video.readyState === video.HAVE_ENOUGH_DATA) {
-        // KOMPRESI OTOMATIS KE LEBAR MAKSIMAL 480PX (~40 KB) AGAR UNGGAH SUPER CEPAT
         const MAX_WIDTH = 480;
         const scale = Math.min(1, MAX_WIDTH / (video.videoWidth || 480));
         canvas.width = Math.round((video.videoWidth || 480) * scale);
@@ -1099,7 +1070,6 @@
 
         const ctx = canvas.getContext('2d');
         if (!isModeIzin) {
-          // Mirror agar hasil foto wajah sama seperti tampilan preview kamera depan
           ctx.translate(canvas.width, 0);
           ctx.scale(-1, 1);
         }
@@ -1110,7 +1080,7 @@
         video.srcObject = null; 
         activeStream = null;
       } else {
-        useMockFaceImage();
+        showToast("Kamera belum siap. Tunggu sebentar atau muat ulang halaman.", "warning");
         return;
       }
 
@@ -1182,7 +1152,7 @@
             }
           ).catch((err) => {
             console.error("Gagal inisialisasi modul kamera belakang:", err);
-            showToast("Kamera belakang sibuk. Klik 'Bypass QR' jika tetap macet.", "error");
+            showToast("Kamera belakang sibuk. Gunakan 'Bypass QR' jika diperlukan.", "error");
           });
         } else {
           showToast("Tidak ada modul kamera belakang terdeteksi.", "error");
@@ -1193,49 +1163,39 @@
       });
     }
 
-    function useMockFaceImage() {
+    // ==========================================
+    // MODAL BYPASS QR DARURAT (PWA SAFE)
+    // ==========================================
+    function bukaModalBypass() {
       if (isSubmitting) return;
-      payload.image = "DATA_IMAGE_MOCK_FALLBACK";
-      showToast("Menggunakan snapshot cadangan.", "success");
-      
-      if (isModeIzin) {
-        payload.qr_content = "PENGAJUAN_IZIN_MANDIRI";
-        document.getElementById('progress-bar-2').className = "h-full bg-brand-800 w-full transition-all duration-500";
-        document.getElementById('pane-camera').classList.add('hidden');
-        processPresensiFinal();
+      document.getElementById('input-kode-bypass').value = "";
+      document.getElementById('bypass-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('input-kode-bypass').focus(), 100);
+    }
+
+    function tutupModalBypass() {
+      document.getElementById('bypass-modal').classList.add('hidden');
+    }
+
+    function submitModalBypass(e) {
+      e.preventDefault();
+      if (isSubmitting) return;
+      const kodeInput = document.getElementById('input-kode-bypass').value.trim();
+      if (!kodeInput) {
+        showToast("Kode Bypass tidak boleh kosong!", "error");
         return;
       }
 
-      document.getElementById('card-title').innerText = "Pindai QR Monitor";
-      document.getElementById('pane-camera').classList.add('hidden');
-      document.getElementById('pane-scanner').classList.remove('hidden');
-      
-      setTimeout(() => {
-        startQRScanner();
-      }, 600);
-    }
+      tutupModalBypass();
+      payload.qr_content = kodeInput;
+      showToast("Memverifikasi Kode Bypass Darurat ke server...", "warning");
 
-  function simulateQRDecode() {
-      if (isSubmitting) return;
-      const kodeBypassInput = prompt("Masukkan Kode Bypass Darurat dari SuperAdmin:");
-      
-      if (kodeBypassInput !== null) {
-        const bersih = kodeBypassInput.trim();
-        if (!bersih) {
-          showToast("Kode Bypass tidak boleh kosong!", "error");
-          return;
-        }
-
-        payload.qr_content = bersih;
-        showToast("Memverifikasi Kode Bypass Darurat ke server...", "warning");
-        
-        if (qrScannerInstance) {
-          qrScannerInstance.stop()
-            .then(() => { processPresensiFinal(); })
-            .catch(() => { processPresensiFinal(); });
-        } else {
-          processPresensiFinal();
-        }
+      if (qrScannerInstance) {
+        qrScannerInstance.stop()
+          .then(() => { processPresensiFinal(); })
+          .catch(() => { processPresensiFinal(); });
+      } else {
+        processPresensiFinal();
       }
     }
 
@@ -1253,9 +1213,7 @@
       document.getElementById('status-error').classList.add('hidden');
       document.getElementById('card-title').innerText = "Memverifikasi Server";
 
-      const urlGas = localStorage.getItem(CONFIG_KEYS.GAS_URL);
-      
-      fetch(urlGas, {
+      fetch(DEFAULT_GAS_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
@@ -1318,42 +1276,6 @@
         document.getElementById('error-message').innerText = err.message || "Gangguan jaringan internet. Silakan coba lagi.";
         showToast("Gangguan koneksi ke server.", "error");
       });
-    }
-
-    function toggleConfigModal() {
-      const modal = document.getElementById('config-modal');
-      if (modal.classList.contains('hidden')) {
-        const pinTerdaftar = localStorage.getItem(CONFIG_KEYS.ADMIN_PIN) || "123456";
-        const pinInput = prompt("Masukkan PIN Keamanan IT Admin SMK:");
-        if (pinInput === pinTerdaftar) {
-          modal.classList.remove('hidden');
-        } else if (pinInput !== null) {
-          showToast("Akses Ditolak! PIN salah.", "error");
-        }
-      } else {
-        modal.classList.add('hidden');
-      }
-    }
-
-    function ubahPinAdmin() {
-      const pinLama = localStorage.getItem(CONFIG_KEYS.ADMIN_PIN) || "123456";
-      const konfirmasiPinLama = prompt("Masukkan PIN Admin saat ini untuk verifikasi:");
-      if (konfirmasiPinLama !== pinLama) return showToast("Verifikasi Gagal!", "error");
-      
-      const pinBaru = prompt("Masukkan PIN Baru:");
-      if (!pinBaru) return;
-      localStorage.setItem(CONFIG_KEYS.ADMIN_PIN, pinBaru.trim());
-      showToast("PIN Keamanan Admin berhasil diperbarui!", "success");
-    }
-
-    function saveConfiguration() {
-      localStorage.setItem(CONFIG_KEYS.GAS_URL, document.getElementById('cfg-gas-url').value);
-      localStorage.setItem(CONFIG_KEYS.LAT, document.getElementById('cfg-lat').value);
-      localStorage.setItem(CONFIG_KEYS.LNG, document.getElementById('cfg-lng').value);
-      localStorage.setItem(CONFIG_KEYS.RADIUS, document.getElementById('cfg-radius').value);
-      showToast('Seluruh konfigurasi berhasil disimpan!', "success");
-      toggleConfigModal();
-      initiateGPSChecking();
     }
 
     function updateKategoriStyle(pilihan) {
