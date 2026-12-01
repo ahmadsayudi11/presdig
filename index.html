@@ -497,12 +497,22 @@
           <input type="number" id="cfg-radius" placeholder="50"
             class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-1 focus:ring-brand-500 outline-none font-semibold">
         </div>
-        <div class="pt-3 border-t border-slate-100 flex justify-between items-center">
+      <div class="pt-3 border-t border-slate-100 flex justify-between items-center">
           <span class="text-slate-500 font-medium">Kredensial Akses</span>
           <button type="button" onclick="ubahPinAdmin()" class="text-brand-700 hover:text-brand-900 font-bold hover:underline bg-brand-50 px-3 py-1.5 rounded-xl transition">
             Ganti PIN Akses
           </button>
         </div>
+
+        <!-- PINTU MASUK KHUSUS OPERATOR / TU -->
+        <a href="tu.html" class="w-full bg-purple-950 hover:bg-purple-900 text-white font-bold py-2.5 px-4 rounded-xl transition flex items-center justify-between shadow-sm">
+          <span class="flex items-center space-x-2">
+            <span>🛡️</span>
+            <span>Dashboard Operator &amp; TU</span>
+          </span>
+          <span>&rarr;</span>
+        </a>
+
         <button onclick="saveConfiguration()" class="w-full bg-brand-800 hover:bg-brand-900 text-white font-bold py-2.5 rounded-xl transition shadow-md shadow-brand-100">
           Simpan Seluruh Pengaturan
         </button>
@@ -1205,14 +1215,19 @@
       }, 600);
     }
 
-    function simulateQRDecode() {
+  function simulateQRDecode() {
       if (isSubmitting) return;
-      const pinTerdaftar = localStorage.getItem(CONFIG_KEYS.ADMIN_PIN) || "123456";
-      const pinInput = prompt("Masukkan PIN Keamanan Admin untuk Bypass QR:");
+      const kodeBypassInput = prompt("Masukkan Kode Bypass Darurat dari SuperAdmin:");
       
-      if (pinInput === pinTerdaftar) {
-        payload.qr_content = "BYPASS_MOCK_QR_CODE_SMK_2026";
-        showToast("Bypass QR disetujui oleh Admin.", "success");
+      if (kodeBypassInput !== null) {
+        const bersih = kodeBypassInput.trim();
+        if (!bersih) {
+          showToast("Kode Bypass tidak boleh kosong!", "error");
+          return;
+        }
+
+        payload.qr_content = bersih;
+        showToast("Memverifikasi Kode Bypass Darurat ke server...", "warning");
         
         if (qrScannerInstance) {
           qrScannerInstance.stop()
@@ -1221,8 +1236,6 @@
         } else {
           processPresensiFinal();
         }
-      } else if (pinInput !== null) {
-        showToast("Bypass Ditolak! PIN salah.", "error");
       }
     }
 
