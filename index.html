@@ -171,7 +171,6 @@
               <input type="text" id="nip" placeholder="Contoh: 69896808..." oninput="cekStatusHarianLokal()"
                 class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all text-sm font-semibold text-slate-800 placeholder-slate-400">
             </div>
-            <!-- INFO STATUS ABSEN HARI INI DI PERANGKAT -->
             <div id="badge-status-harian" class="hidden text-[11px] font-semibold px-3 py-2 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-between">
               <span id="text-status-harian"></span>
               <button type="button" onclick="bukaModalRiwayat()" class="text-brand-700 font-bold hover:underline ml-2 shrink-0">Detail</button>
@@ -181,21 +180,18 @@
           <div class="space-y-2">
             <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Kategori Presensi</label>
             <div class="grid grid-cols-3 gap-2.5">
-              <!-- OPSI MASUK -->
               <label class="border-2 border-brand-800 bg-brand-50/50 rounded-2xl p-2.5 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-200 select-none hover:bg-brand-50" id="lbl-masuk">
                 <input type="radio" name="kategori" value="Masuk" checked class="sr-only" onchange="updateKategoriStyle('Masuk')">
                 <span class="text-xs font-bold text-brand-950">Masuk</span>
                 <span class="text-[9px] text-brand-600 font-medium mt-0.5">Datang</span>
               </label>
 
-              <!-- OPSI PULANG -->
               <label class="border-2 border-slate-200 rounded-2xl p-2.5 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-200 select-none hover:bg-slate-50" id="lbl-pulang">
                 <input type="radio" name="kategori" value="Pulang" class="sr-only" onchange="updateKategoriStyle('Pulang')">
                 <span class="text-xs font-bold text-slate-700">Pulang</span>
                 <span class="text-[9px] text-slate-400 font-medium mt-0.5">Selesai</span>
               </label>
 
-              <!-- OPSI IZIN / SAKIT -->
               <label class="border-2 border-slate-200 rounded-2xl p-2.5 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-200 select-none hover:bg-slate-50" id="lbl-izin">
                 <input type="radio" name="kategori" value="Izin" class="sr-only" onchange="updateKategoriStyle('Izin')">
                 <span class="text-xs font-bold text-slate-700">Izin / Sakit</span>
@@ -333,7 +329,7 @@
             </div>
             <div>
               <h3 class="text-md font-bold text-slate-800">Mendaftarkan Laporan</h3>
-              <p class="text-xs text-slate-400 mt-1">Mengunggah data dan memvalidasi ke server...</p>
+              <p class="text-xs text-slate-400 mt-1">Mengunggah foto terkompresi dan memvalidasi server...</p>
             </div>
           </div>
 
@@ -421,7 +417,6 @@
         </div>
 
         <div id="riwayat-content" class="hidden space-y-4">
-          <!-- IDENTITAS GURU -->
           <div class="bg-slate-50 border border-slate-100 rounded-2xl p-3.5 flex items-center justify-between">
             <div>
               <p id="riwayat-nama" class="font-bold text-slate-900 text-sm">-</p>
@@ -430,7 +425,6 @@
             <span id="riwayat-bulan-label" class="px-2.5 py-1 rounded-full bg-brand-100 text-brand-800 font-bold text-[10px]">Bulan Ini</span>
           </div>
 
-          <!-- RINGKASAN BULAN INI -->
           <div class="grid grid-cols-4 gap-2 text-center">
             <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-2.5">
               <p id="stat-hadir" class="text-base font-extrabold text-emerald-700">0</p>
@@ -450,13 +444,11 @@
             </div>
           </div>
 
-          <!-- LOG HARI INI -->
           <div class="space-y-1.5">
             <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Status Hari Ini</h4>
             <div id="riwayat-hari-ini-list" class="space-y-1.5"></div>
           </div>
 
-          <!-- 10 AKTIVITAS TERAKHIR BULAN INI -->
           <div class="space-y-1.5">
             <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Log Terbaru Bulan Ini</h4>
             <div class="border border-slate-100 rounded-2xl overflow-hidden">
@@ -474,7 +466,7 @@
       <div class="bg-gradient-to-r from-slate-900 to-slate-800 p-5 text-white flex justify-between items-center">
         <div>
           <h3 class="font-bold text-sm tracking-wide">Pengaturan Sistem</h3>
-          <p class="text-[10px] text-slate-400">Konfigurasi koordinat & server</p>
+          <p class="text-[10px] text-slate-400">Koordinat otomatis sinkron dari Google Sheets</p>
         </div>
         <button onclick="toggleConfigModal()" class="text-slate-400 hover:text-white transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -491,12 +483,12 @@
         <div class="grid grid-cols-2 gap-3">
           <div class="space-y-1">
             <label class="font-bold text-slate-500 uppercase tracking-wider text-[10px]">Latitude SMK</label>
-            <input type="number" step="any" id="cfg-lat" placeholder="-6.200000"
+            <input type="number" step="any" id="cfg-lat" placeholder="-7.0554952"
               class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-1 focus:ring-brand-500 outline-none font-semibold">
           </div>
           <div class="space-y-1">
             <label class="font-bold text-slate-500 uppercase tracking-wider text-[10px]">Longitude SMK</label>
-            <input type="number" step="any" id="cfg-lng" placeholder="106.816000"
+            <input type="number" step="any" id="cfg-lng" placeholder="111.7952576"
               class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-1 focus:ring-brand-500 outline-none font-semibold">
           </div>
         </div>
@@ -548,6 +540,7 @@
     let isModeIzin = false;
     let isDalamRadiusSekolah = false;
     let jarakDariSekolahMeter = null;
+    let lastUserCoords = null;
     let isSubmitting = false;
     let lastInvalidQrAlertTime = 0;
     let activeStream = null;
@@ -558,7 +551,7 @@
     // ==========================================
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=20261201')
+        navigator.serviceWorker.register('./sw.js?v=20261202')
           .then((registration) => {
             registration.update();
           })
@@ -701,7 +694,6 @@
         document.getElementById('stat-izin').innerText = data.ringkasan.izin || 0;
         document.getElementById('stat-sakit').innerText = data.ringkasan.sakit || 0;
 
-        // Render log hari ini
         const hariIniBox = document.getElementById('riwayat-hari-ini-list');
         if (!data.hariIni || data.hariIni.length === 0) {
           hariIniBox.innerHTML = `<div class="p-3 rounded-xl bg-amber-50 border border-amber-100 text-amber-800 text-[11px] font-medium">Belum ada catatan presensi pada hari ini.</div>`;
@@ -717,7 +709,6 @@
           `).join('');
         }
 
-        // Render log terbaru bulan ini
         const bulanList = document.getElementById('riwayat-bulan-list');
         if (!data.riwayatBulan || data.riwayatBulan.length === 0) {
           bulanList.innerHTML = `<li class="p-4 text-center text-slate-400">Belum ada riwayat bulan ini.</li>`;
@@ -841,6 +832,26 @@
         return response.json();
       })
       .then(data => {
+        // SINKRONISASI OTOMATIS KOORDINAT & RADIUS TERPUSAT DARI SYSTEM_CONFIG
+        if (data.lokasiConfig) {
+          if (data.lokasiConfig.lat) {
+            localStorage.setItem(CONFIG_KEYS.LAT, data.lokasiConfig.lat);
+            document.getElementById('cfg-lat').value = data.lokasiConfig.lat;
+          }
+          if (data.lokasiConfig.lng) {
+            localStorage.setItem(CONFIG_KEYS.LNG, data.lokasiConfig.lng);
+            document.getElementById('cfg-lng').value = data.lokasiConfig.lng;
+          }
+          if (data.lokasiConfig.radius) {
+            localStorage.setItem(CONFIG_KEYS.RADIUS, data.lokasiConfig.radius);
+            document.getElementById('cfg-radius').value = data.lokasiConfig.radius;
+          }
+          // Hitung ulang jarak jika GPS sudah terkunci lebih dulu
+          if (lastUserCoords) {
+            evaluasiJarakSekolah(lastUserCoords.lat, lastUserCoords.lng);
+          }
+        }
+
         tampilkanJadwalKeBeranda(data);
       })
       .catch(error => {
@@ -900,6 +911,26 @@
       return Math.round(R * c);
     }
 
+    function evaluasiJarakSekolah(userLat, userLng) {
+      const sekolahLat = parseFloat(localStorage.getItem(CONFIG_KEYS.LAT)) || -7.0554952;
+      const sekolahLng = parseFloat(localStorage.getItem(CONFIG_KEYS.LNG)) || 111.7952576;
+      const maxRadius = parseFloat(localStorage.getItem(CONFIG_KEYS.RADIUS)) || 50;
+
+      jarakDariSekolahMeter = hitungJarakHaversine(userLat, userLng, sekolahLat, sekolahLng);
+
+      if (jarakDariSekolahMeter <= maxRadius) {
+        isDalamRadiusSekolah = true;
+        payload.lat = userLat;
+        payload.lng = userLng;
+      } else {
+        isDalamRadiusSekolah = false;
+        payload.lat = `LUAR (${jarakDariSekolahMeter}m) | ${userLat}`;
+        payload.lng = userLng;
+      }
+
+      renderTampilanStatusGPS();
+    }
+
     function renderTampilanStatusGPS() {
       const msgGps = document.getElementById('gps-message');
       const boxGps = document.getElementById('gps-status');
@@ -945,26 +976,8 @@
       
       navigator.geolocation.getCurrentPosition(
         (pos) => {
-          const userLat = pos.coords.latitude;
-          const userLng = pos.coords.longitude;
-
-          const sekolahLat = parseFloat(localStorage.getItem(CONFIG_KEYS.LAT)) || -7.0554952;
-          const sekolahLng = parseFloat(localStorage.getItem(CONFIG_KEYS.LNG)) || 111.7952576;
-          const maxRadius = parseFloat(localStorage.getItem(CONFIG_KEYS.RADIUS)) || 50;
-
-          jarakDariSekolahMeter = hitungJarakHaversine(userLat, userLng, sekolahLat, sekolahLng);
-
-          if (jarakDariSekolahMeter <= maxRadius) {
-            isDalamRadiusSekolah = true;
-            payload.lat = userLat;
-            payload.lng = userLng;
-          } else {
-            isDalamRadiusSekolah = false;
-            payload.lat = `LUAR (${jarakDariSekolahMeter}m) | ${userLat}`;
-            payload.lng = userLng;
-          }
-
-          renderTampilanStatusGPS();
+          lastUserCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          evaluasiJarakSekolah(pos.coords.latitude, pos.coords.longitude);
         },
         (err) => {
           isDalamRadiusSekolah = false;
@@ -979,7 +992,7 @@
     }
 
     // ==========================================
-    // ALUR LOGIKA KAMERA, QR & IZIN / SAKIT
+    // ALUR LOGIKA KAMERA, KOMPRESI FOTO, QR & IZIN
     // ==========================================
 
     function nextToCamera() {
@@ -1068,10 +1081,20 @@
       const canvas = document.getElementById('canvas');
       
       if (activeStream && video.readyState === video.HAVE_ENOUGH_DATA) {
-        canvas.width = video.videoWidth;
-        canvas.height = video.videoHeight;
-        canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
-        payload.image = canvas.toDataURL('image/jpeg', 0.7);
+        // KOMPRESI OTOMATIS KE LEBAR MAKSIMAL 480PX (~40 KB) AGAR UNGGAH SUPER CEPAT
+        const MAX_WIDTH = 480;
+        const scale = Math.min(1, MAX_WIDTH / (video.videoWidth || 480));
+        canvas.width = Math.round((video.videoWidth || 480) * scale);
+        canvas.height = Math.round((video.videoHeight || 360) * scale);
+
+        const ctx = canvas.getContext('2d');
+        if (!isModeIzin) {
+          // Mirror agar hasil foto wajah sama seperti tampilan preview kamera depan
+          ctx.translate(canvas.width, 0);
+          ctx.scale(-1, 1);
+        }
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        payload.image = canvas.toDataURL('image/jpeg', 0.6);
         
         activeStream.getTracks().forEach(track => track.stop());
         video.srcObject = null; 
@@ -1219,7 +1242,6 @@
 
       const urlGas = localStorage.getItem(CONFIG_KEYS.GAS_URL);
       
-      // Menggunakan text/plain tanpa no-cors agar tidak memicu CORS preflight dan respons JSON terbaca nyata
       fetch(urlGas, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -1264,7 +1286,6 @@
             : payload.kategori.toUpperCase();
           showToast("Presensi terverifikasi & tercatat di server!", "success");
         } else {
-          // Jika server menolak (duplicate / NIP tidak terdaftar / QR invalid)
           if (resData.status === 'duplicate') {
             localStorage.setItem(CONFIG_KEYS.SAVED_NIP, payload.nip);
             simpanLogHarianPerangkat(payload.nip, payload.kategori);
