@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#3b0764" />
   <title>Panel Operator TU - PresDig SMK</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; -webkit-tap-highlight-color: transparent; }
@@ -258,7 +258,7 @@
         <div class="grid grid-cols-2 gap-2 pt-1">
           <button onclick="unduhExcelCSV()"
             class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm">
-            📥 Unduh Excel (.xls)
+            📥 Unduh Excel (.xlsx)
           </button>
           <button onclick="window.print()"
             class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm">
@@ -637,7 +637,7 @@
     });
 
     // =========================================================================
-    // TAB 3: REKAP BULANAN & EXPORT EXCEL (.XLS RAPI)
+    // TAB 3: REKAP BULANAN & EXPORT EXCEL (.XLSX ASLI BER-STYLING RAPI)
     // =========================================================================
     async function muatDataBulanan() {
       const bulan = document.getElementById("filterBulanRekap").value;
@@ -709,14 +709,14 @@
       `).join("");
     }
 
-  function unduhExcelCSV() {
+    function unduhExcelCSV() {
       if (!dataBulananCache || dataBulananCache.length === 0) {
         tampilkanToast("Data rekap belum tersedia untuk diunduh.", "error");
         return;
       }
 
       if (typeof XLSX === "undefined") {
-        tampilkanToast("Pustaka Excel sedang dimuat, silakan coba beberapa detik lagi.", "error");
+        tampilkanToast("Pustaka Excel sedang dimuat, coba beberapa detik lagi.", "error");
         return;
       }
 
@@ -728,7 +728,7 @@
 
       const aoaData = [
         ["REKAPITULASI KEHADIRAN GURU & STAF - SMK MIFTAHUL HIKMAH"],
-        [`Periode Bulan: ${bulan} | Diunduh: ${waktuCetak} WIB`],
+        [`Periode Bulan: ${bulan}  |  Diunduh: ${waktuCetak} WIB`],
         [],
         [
           "No",
@@ -782,9 +782,9 @@
       });
 
       aoaData.push([
-        "",
-        "",
         "TOTAL KESELURUHAN",
+        "",
+        "",
         "",
         sumHadir,
         sumTepat,
@@ -798,30 +798,124 @@
 
       const ws = XLSX.utils.aoa_to_sheet(aoaData);
 
-      // Paksa kolom NIP tetap bertipe String agar tidak berubah menjadi notasi ilmiah (E+)
-      for (let r = 4; r < 4 + dataBulananCache.length; r++) {
-        const cellRef = XLSX.utils.encode_cell({ r: r, c: 1 });
-        if (ws[cellRef]) ws[cellRef].t = "s";
+      // Definisi gaya (border, warna, font, alignment)
+      const borderTipis = {
+        top: { style: "thin", color: { rgb: "334155" } },
+        bottom: { style: "thin", color: { rgb: "334155" } },
+        left: { style: "thin", color: { rgb: "334155" } },
+        right: { style: "thin", color: { rgb: "334155" } }
+      };
+
+      const styleJudul = {
+        font: { name: "Calibri", sz: 14, bold: true, color: { rgb: "1E1B4B" } },
+        alignment: { vertical: "center", horizontal: "left" }
+      };
+
+      const styleSubjudul = {
+        font: { name: "Calibri", sz: 10, italic: true, color: { rgb: "475569" } },
+        alignment: { vertical: "center", horizontal: "left" }
+      };
+
+      const styleHeader = {
+        font: { name: "Calibri", sz: 11, bold: true, color: { rgb: "FFFFFF" } },
+        fill: { fgColor: { rgb: "4C1D95" } },
+        border: borderTipis,
+        alignment: { vertical: "center", horizontal: "center", wrapText: true }
+      };
+
+      const styleTotal = {
+        font: { name: "Calibri", sz: 11, bold: true, color: { rgb: "1E1B4B" } },
+        fill: { fgColor: { rgb: "EDE9FE" } },
+        border: borderTipis,
+        alignment: { vertical: "center", horizontal: "center" }
+      };
+
+      // Terapkan style ke Judul & Subjudul
+      if (ws["A1"]) ws["A1"].s = styleJudul;
+      if (ws["A2"]) ws["A2"].s = styleSubjudul;
+
+      // Terapkan style ke Baris Header Tabel (Baris index 3 / Excel baris 4)
+      for (let c = 0; c < 12; c++) {
+        const ref = XLSX.utils.encode_cell({ r: 3, c: c });
+        if (ws[ref]) ws[ref].s = styleHeader;
       }
 
-      // Gabungkan sel judul & atur lebar tiap kolom agar rapi di HP dan Laptop
+      // Terapkan style ke Seluruh Baris Data Guru
+      const startDataRow = 4;
+      const endDataRow = startDataRow + dataBulananCache.length - 1;
+
+      for (let r = startDataRow; r <= endDataRow; r++) {
+        const isZebra = (r - startDataRow) % 2 === 1;
+        const rowFill = isZebra ? { fgColor: { rgb: "F8FAFC" } } : { fgColor: { rgb: "FFFFFF" } };
+
+        for (let c = 0; c < 12; c++) {
+          const ref = XLSX.utils.encode_cell({ r: r, c: c });
+          if (!ws[ref]) continue;
+
+          if (c === 1) ws[ref].t = "s"; // Kunci NIP sebagai teks
+
+          let textColor = "0F172A";
+          if (c === 5) textColor = "065F46"; // Hijau Tepat Waktu
+          if (c === 6 || c === 7) textColor = "B45309"; // Oranye Terlambat
+          if (c === 10) textColor = "0369A1"; // Biru Izin
+          if (c === 11) textColor = "BE123C"; // Merah Sakit
+
+          ws[ref].s = {
+            font: {
+              name: "Calibri",
+              sz: 11,
+              bold: (c === 2 || c === 4),
+              color: { rgb: textColor }
+            },
+            fill: rowFill,
+            border: borderTipis,
+            alignment: {
+              vertical: "center",
+              horizontal: (c === 2 || c === 3) ? "left" : "center"
+            }
+          };
+        }
+      }
+
+      // Terapkan style ke Baris Total Keseluruhan di paling bawah
+      const totalRowIdx = endDataRow + 1;
+      for (let c = 0; c < 12; c++) {
+        const ref = XLSX.utils.encode_cell({ r: totalRowIdx, c: c });
+        if (!ws[ref]) ws[ref] = { t: "s", v: "" };
+        ws[ref].s = (c <= 3)
+          ? { ...styleTotal, alignment: { vertical: "center", horizontal: "right" } }
+          : styleTotal;
+      }
+
+      // Gabungkan sel judul & label total
       ws["!merges"] = [
         { s: { r: 0, c: 0 }, e: { r: 0, c: 11 } },
-        { s: { r: 1, c: 0 }, e: { r: 1, c: 11 } }
+        { s: { r: 1, c: 0 }, e: { r: 1, c: 11 } },
+        { s: { r: totalRowIdx, c: 0 }, e: { r: totalRowIdx, c: 3 } }
       ];
+
+      // Tinggi baris agar judul & header lega
+      ws["!rows"] = [
+        { hpt: 24 },
+        { hpt: 18 },
+        { hpt: 10 },
+        { hpt: 32 }
+      ];
+
+      // Lebar kolom proporsional
       ws["!cols"] = [
         { wch: 5 },
-        { wch: 20 },
-        { wch: 28 },
-        { wch: 20 },
         { wch: 16 },
+        { wch: 28 },
+        { wch: 21 },
+        { wch: 14 },
+        { wch: 13 },
+        { wch: 14 },
+        { wch: 17 },
         { wch: 14 },
         { wch: 16 },
-        { wch: 20 },
-        { wch: 16 },
-        { wch: 18 },
-        { wch: 15 },
-        { wch: 13 }
+        { wch: 13 },
+        { wch: 12 }
       ];
 
       const wb = XLSX.utils.book_new();
