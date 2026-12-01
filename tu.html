@@ -670,27 +670,122 @@
       `).join("");
     }
 
-    function unduhExcelCSV() {
+   function unduhExcelCSV() {
       if (!dataBulananCache || dataBulananCache.length === 0) {
         tampilkanToast("Data rekap belum tersedia untuk diunduh.", "error");
         return;
       }
-      const bulan = document.getElementById("filterBulanRekap").value;
-      const headers = ["No", "NIP", "Nama Guru/Staf", "Jabatan", "Total Hadir", "Tepat Waktu", "Terlambat (Kali)", "Menit Telat", "Pulang Cepat (Kali)", "Menit Pulang Cepat", "Izin/DL", "Sakit"];
-      const rows = dataBulananCache.map((d, i) => [
-        i + 1, `"${d.nip}"`, `"${d.nama}"`, `"${d.jabatan}"`,
-        d.totalHadir, d.tepatWaktu, d.jmlTerlambat, d.menitTerlambat,
-        d.jmlPulangCepat, d.menitPulangCepat, d.jmlIzin, d.jmlSakit
-      ]);
 
-      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(r => r.join(","))].join("\n");
-      const encodedUri = encodeURI(csvContent);
+      const bulan = document.getElementById("filterBulanRekap").value;
+      const waktuCetak = new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" });
+
+      // Hitung akumulasi total bawah
+      let sumHadir = 0, sumTepat = 0, sumTelatKali = 0, sumTelatMenit = 0;
+      let sumPulangKali = 0, sumPulangMenit = 0, sumIzin = 0, sumSakit = 0;
+
+      const barisDataHTML = dataBulananCache.map((d, i) => {
+        sumHadir += Number(d.totalHadir || 0);
+        sumTepat += Number(d.tepatWaktu || 0);
+        sumTelatKali += Number(d.jmlTerlambat || 0);
+        sumTelatMenit += Number(d.menitTerlambat || 0);
+        sumPulangKali += Number(d.jmlPulangCepat || 0);
+        sumPulangMenit += Number(d.menitPulangCepat || 0);
+        sumIzin += Number(d.jmlIzin || 0);
+        sumSakit += Number(d.jmlSakit || 0);
+
+        const bgRow = i % 2 === 1 ? "#f8fafc" : "#ffffff";
+        return `
+          <tr style="background-color:${bgRow};">
+            <td style="text-align:center;">${i + 1}</td>
+            <td style="mso-number-format:'\\@'; text-align:center;">${d.nip}</td>
+            <td style="text-align:left; font-weight:bold;">${d.nama}</td>
+            <td style="text-align:left;">${d.jabatan}</td>
+            <td style="text-align:center; font-weight:bold;">${d.totalHadir}</td>
+            <td style="text-align:center; color:#065f46;">${d.tepatWaktu}</td>
+            <td style="text-align:center; color:#b45309;">${d.jmlTerlambat}</td>
+            <td style="text-align:center; color:#b45309;">${d.menitTerlambat}</td>
+            <td style="text-align:center;">${d.jmlPulangCepat}</td>
+            <td style="text-align:center;">${d.menitPulangCepat}</td>
+            <td style="text-align:center; color:#0369a1;">${d.jmlIzin}</td>
+            <td style="text-align:center; color:#be123c;">${d.jmlSakit}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const htmlExcel = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:x="urn:schemas-microsoft-com:office:excel"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="UTF-8" />
+          <!--[if gte mso 9]>
+          <xml>
+            <x:ExcelWorkbook>
+              <x:ExcelWorksheets>
+                <x:ExcelWorksheet>
+                  <x:Name>Rekap_${bulan}</x:Name>
+                  <x:WorksheetOptions>
+                    <x:DisplayGridlines/>
+                  </x:WorksheetOptions>
+                </x:ExcelWorksheet>
+              </x:ExcelWorksheets>
+            </x:ExcelWorkbook>
+          </xml>
+          <![endif]-->
+          <style>
+            body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; }
+            table { border-collapse: collapse; width: 100%; }
+            th, td { border: 1px solid #334155; padding: 6px 8px; vertical-align: middle; }
+            th { background-color: #4c1d95; color: #ffffff; font-weight: bold; text-align: center; }
+            .judul { font-size: 14pt; font-weight: bold; border: none; text-align: left; padding: 2px 0; }
+            .subjudul { font-size: 10pt; font-style: italic; color: #475569; border: none; text-align: left; padding: 2px 0 10px 0; }
+            .total-row td { background-color: #ede9fe; font-weight: bold; text-align: center; }
+          </style>
+        </head>
+        <body>
+          <table>
+            <tr><td colspan="12" class="judul">REKAPITULASI KEHADIRAN GURU &amp; STAF - SMK MIFTAHUL HIKMAH</td></tr>
+            <tr><td colspan="12" class="subjudul">Periode Bulan: ${bulan} &nbsp;|&nbsp; Diunduh: ${waktuCetak} WIB</td></tr>
+            <tr>
+              <th style="width:40px;">No</th>
+              <th style="width:125px;">NIP</th>
+              <th style="width:230px;">Nama Guru / Staf</th>
+              <th style="width:165px;">Jabatan</th>
+              <th style="width:85px;">Total Hadir (Hari)</th>
+              <th style="width:85px;">Tepat Waktu</th>
+              <th style="width:85px;">Terlambat (Kali)</th>
+              <th style="width:95px;">Akumulasi Telat (Menit)</th>
+              <th style="width:85px;">Pulang Cepat (Kali)</th>
+              <th style="width:95px;">Pulang Cepat (Menit)</th>
+              <th style="width:75px;">Izin / DL (Hari)</th>
+              <th style="width:75px;">Sakit (Hari)</th>
+            </tr>
+            ${barisDataHTML}
+            <tr class="total-row">
+              <td colspan="4" style="text-align:right;">TOTAL KESELURUHAN</td>
+              <td>${sumHadir}</td>
+              <td>${sumTepat}</td>
+              <td>${sumTelatKali}</td>
+              <td>${sumTelatMenit}</td>
+              <td>${sumPulangKali}</td>
+              <td>${sumPulangMenit}</td>
+              <td>${sumIzin}</td>
+              <td>${sumSakit}</td>
+            </tr>
+          </table>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(["\ufeff", htmlExcel], { type: "application/vnd.ms-excel;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
-      link.setAttribute("href", encodedUri);
-      link.setAttribute("download", `Rekap_Presensi_SMK_${bulan}.csv`);
+      link.href = url;
+      link.download = `Rekap_Presensi_SMK_${bulan}.xls`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+      URL.revokeObjectURL(url);
     }
 
     // Cek sesi tersimpan di tab browser saat halaman dimuat
