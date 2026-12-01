@@ -445,6 +445,9 @@
       DAILY_LOGS: 'smk_daily_logs'
     };
 
+    // Salt harus identik 100% dengan layar monitor QR sekolah & Kode.gs
+    const QR_SALT_SECRET = "KunciRahasiaSMK123";
+
     let payload = {
       nip: "",
       image: "",
@@ -458,7 +461,8 @@
     let isModeIzin = false;
     let isDalamRadiusSekolah = false;
     let jarakDariSekolahMeter = null;
-    let isSubmitting = false; // Kunci anti-double submit
+    let isSubmitting = false;
+    let lastInvalidQrAlertTime = 0;
     let activeStream = null;
     let qrScannerInstance = null;
 
@@ -468,6 +472,35 @@
       const m = String(now.getMonth() + 1).padStart(2, '0');
       const d = String(now.getDate()).padStart(2, '0');
       return `${y}-${m}-${d}`;
+    }
+
+    // ==========================================
+    // VALIDASI DYNAMIC SHA256 QR TOKEN MONITOR
+    // ==========================================
+    function formatWaktuTokenQR(dateObj) {
+      return dateObj.getFullYear() +
+        String(dateObj.getMonth() + 1).padStart(2, '0') +
+        String(dateObj.getDate()).padStart(2, '0') +
+        String(dateObj.getHours()).padStart(2, '0') +
+        String(dateObj.getMinutes()).padStart(2, '0');
+    }
+
+    function verifikasiTokenQRMonitor(scannedText) {
+      if (!scannedText) return false;
+      const bersih = scannedText.trim();
+      const sekarang = new Date();
+
+      // Cek toleransi -1 menit, menit saat ini, dan +1 menit (antisipasi selisih detik jam perangkat)
+      const offsetMenit = [-1, 0, 1];
+      for (let i = 0; i < offsetMenit.length; i++) {
+        const waktuUji = new Date(sekarang.getTime() + (offsetMenit[i] * 60000));
+        const formatWaktu = formatWaktuTokenQR(waktuUji);
+        const expectedHash = CryptoJS.SHA256(formatWaktu + QR_SALT_SECRET).toString();
+        if (bersih === expectedHash) {
+          return true;
+        }
+      }
+      return false;
     }
 
     function showToast(message, type = 'warning') {
@@ -503,7 +536,6 @@
       document.getElementById('cfg-lng').value = localStorage.getItem(CONFIG_KEYS.LNG);
       document.getElementById('cfg-radius').value = localStorage.getItem(CONFIG_KEYS.RADIUS);
 
-      // AUTO-FILL NIP TERSIMPAN
       const savedNip = localStorage.getItem(CONFIG_KEYS.SAVED_NIP);
       if (savedNip) {
         document.getElementById('nip').value = savedNip;
@@ -536,7 +568,6 @@
         const parsed = JSON.parse(raw);
         const todayKey = getTanggalHariIniKey();
         if (parsed.date !== todayKey) {
-          // Reset otomatis jika sudah berganti hari
           localStorage.removeItem(CONFIG_KEYS.DAILY_LOGS);
           return [];
         }
@@ -902,7 +933,18 @@
             },
             (decodedText) => {
               if (isSubmitting) return;
-              payload.qr_content = decodedText;
+
+              // VALIDASI TOKEN DINAMIS SHA256 MONITOR SEKOLAH
+              if (!verifikasiTokenQRMonitor(decodedText)) {
+                const now = Date.now();
+                if (now - lastInvalidQrAlertTime > 3000) {
+                  lastInvalidQrAlertTime = now;
+                  showToast("QR Code Tidak Valid atau Kedaluwarsa! Pindai layar monitor sekolah.", "error");
+                }
+                return;
+              }
+
+              payload.qr_content = decodedText.trim();
               if (qrScannerInstance) {
                 qrScannerInstance.stop()
                   .then(() => { processPresensiFinal(); })
@@ -989,7 +1031,6 @@
       .then(() => {
         isSubmitting = false;
 
-        // Simpan NIP ke perangkat & catat log harian agar tidak double-submit
         localStorage.setItem(CONFIG_KEYS.SAVED_NIP, payload.nip);
         simpanLogHarianPerangkat(payload.nip, payload.kategori);
 
