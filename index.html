@@ -457,22 +457,22 @@
           </select>
         </div>
 
-        <!-- DETAIL KELAS, JAM KE & MAPEL (AUTO-FILL / EDITABLE) -->
-        <div id="jurnal-detail-sesi" class="grid grid-cols-3 gap-2 bg-slate-50 p-3 rounded-2xl border border-slate-200/80">
+        <!-- DETAIL KELAS, JAM KE & MAPEL (GRID 2 KOLOM RAPI) -->
+        <div id="jurnal-detail-sesi" class="grid grid-cols-2 gap-2.5 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80">
           <div>
             <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Kelas</label>
             <input type="text" id="jurnal-kelas" required placeholder="XII TKJ 1" onchange="muatDaftarSiswaKelas(this.value)"
-              class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg font-bold text-slate-800 text-xs">
+              class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-bold text-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
           </div>
           <div>
             <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Jam Ke-</label>
             <input type="text" id="jurnal-jam-ke" required placeholder="1-3"
-              class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg font-bold text-slate-800 text-xs text-center">
+              class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-bold text-slate-800 text-xs text-center focus:outline-none focus:ring-2 focus:ring-brand-500">
           </div>
-          <div class="col-span-3 pt-1">
+          <div class="col-span-2 pt-0.5">
             <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Mata Pelajaran</label>
             <input type="text" id="jurnal-mapel" required placeholder="Nama Mata Pelajaran..."
-              class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg font-bold text-slate-800 text-xs">
+              class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-bold text-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
           </div>
         </div>
 
@@ -501,7 +501,13 @@
             </span>
           </div>
 
-          <div id="jurnal-list-siswa" class="max-h-60 overflow-y-auto divide-y divide-slate-100 bg-white">
+          <!-- FILTER PENCARIAN NAMA SISWA (MUNCUL OTOMATIS JIKA SISWA > 10) -->
+          <div id="jurnal-cari-siswa-box" class="hidden px-3 py-2 bg-slate-50 border-b border-slate-200">
+            <input type="text" id="jurnal-cari-siswa-input" placeholder="🔍 Cari nama siswa..." oninput="renderDaftarSiswaJurnal()"
+              class="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-[11px] font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
+          </div>
+
+          <div id="jurnal-list-siswa" class="max-h-64 overflow-y-auto divide-y divide-slate-100 bg-white">
             <div class="p-6 text-center text-slate-400 text-[11px]">
               Pilih jadwal mengajar atau isi nama kelas di atas untuk memuat daftar siswa.
             </div>
@@ -652,14 +658,14 @@
     // Variabel State Modul E-Jurnal
     let cacheJadwalHariIni = { hari: "", guru: [] };
     let daftarSiswaKelasAktif = [];
-    let statusAbsenSiswaMap = {}; // { nisn: "H" | "S" | "I" | "A" }
+    let statusAbsenSiswaMap = {};
 
     // ==========================================
     // AUTO-UPDATE SERVICE WORKER (PWA CACHE)
     // ==========================================
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=20261204')
+        navigator.serviceWorker.register('./sw.js?v=20261205')
           .then((registration) => {
             registration.update();
           })
@@ -1036,7 +1042,8 @@
         const rentangJam = (item.sampaiJamKe && item.sampaiJamKe !== item.jamKe)
           ? `Jam ${item.jamKe}-${item.sampaiJamKe}`
           : `Jam ke-${item.jamKe}`;
-        const infoKelasMapel = (item.kelas && item.kelas !== "-")
+        const hasKelasMapel = (item.kelas && item.kelas !== "-" && item.mapel && item.mapel !== "-");
+        const infoKelasMapel = hasKelasMapel
           ? `${item.kelas} • ${item.mapel}`
           : `NIP: ${item.nip}`;
 
@@ -1105,12 +1112,23 @@
           : `${item.jamKe}`;
         const kunciSesi = `${nip}|${item.kelas}|${rentangJam}`;
         const statusTerkirim = terkirimKeys.includes(kunciSesi) ? " ✓ [Sudah Diisi]" : "";
-        htmlOpt += `<option value="${idx}">Jam ${rentangJam} • ${item.kelas} • ${item.mapel}${statusTerkirim}</option>`;
+        
+        const hasKelas = item.kelas && item.kelas !== "-";
+        const hasMapel = item.mapel && item.mapel !== "-";
+        let labelSesi = "";
+        if (hasKelas && hasMapel) {
+          labelSesi = `Jam ${rentangJam} • ${item.kelas} • ${item.mapel}${statusTerkirim}`;
+        } else if (hasKelas) {
+          labelSesi = `Jam ${rentangJam} • ${item.kelas}${statusTerkirim}`;
+        } else {
+          labelSesi = `Jam ${rentangJam} • (Jadwal Belum Lengkap - Isi Manual)${statusTerkirim}`;
+        }
+
+        htmlOpt += `<option value="${idx}">${labelSesi}</option>`;
       });
       htmlOpt += `<option value="MANUAL">+ Input Manual / Guru Pengganti (Inval)</option>`;
       selectEl.innerHTML = htmlOpt;
 
-      // Otomatis pilih sesi pertama jika hanya 1 sesi
       if (jadwalSaya.length === 1) {
         selectEl.value = "0";
         onPilihJadwalJurnal();
@@ -1125,6 +1143,7 @@
         document.getElementById('jurnal-kelas').value = "";
         document.getElementById('jurnal-jam-ke').value = "";
         document.getElementById('jurnal-mapel').value = "";
+        document.getElementById('jurnal-cari-siswa-box').classList.add('hidden');
         document.getElementById('jurnal-list-siswa').innerHTML = `<div class="p-6 text-center text-slate-400 text-[11px]">Ketik nama kelas di atas (misal: XII TKJ 1) lalu ketuk luar kolom untuk memuat siswa.</div>`;
         document.getElementById('jurnal-ringkasan-siswa').innerText = "0 Siswa";
         return;
@@ -1151,9 +1170,12 @@
       const kelasBersih = namaKelas.trim();
       const boxList = document.getElementById('jurnal-list-siswa');
       const badgeRingkasan = document.getElementById('jurnal-ringkasan-siswa');
+      const boxCari = document.getElementById('jurnal-cari-siswa-box');
 
       if (!kelasBersih) return;
 
+      boxCari.classList.add('hidden');
+      document.getElementById('jurnal-cari-siswa-input').value = "";
       boxList.innerHTML = `<div class="p-6 text-center text-slate-400 text-[11px] animate-pulse">Memuat daftar siswa kelas ${kelasBersih}...</div>`;
 
       fetch(`${DEFAULT_GAS_URL}?action=siswa_kelas&kelas=${encodeURIComponent(kelasBersih)}&t=${Date.now()}`, {
@@ -1175,6 +1197,10 @@
           statusAbsenSiswaMap[s.nisn] = "H";
         });
 
+        if (daftarSiswaKelasAktif.length > 10) {
+          boxCari.classList.remove('hidden');
+        }
+
         renderDaftarSiswaJurnal();
       })
       .catch(err => {
@@ -1190,6 +1216,7 @@
     function renderDaftarSiswaJurnal() {
       const boxList = document.getElementById('jurnal-list-siswa');
       const badgeRingkasan = document.getElementById('jurnal-ringkasan-siswa');
+      const kataCari = (document.getElementById('jurnal-cari-siswa-input').value || "").toLowerCase().trim();
 
       let jmlHadir = 0;
       let jmlTidakHadir = 0;
@@ -1205,16 +1232,25 @@
         ? "px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-extrabold text-[10px]"
         : "px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px]";
 
-      boxList.innerHTML = daftarSiswaKelasAktif.map((siswa, idx) => {
+      const siswaTampil = daftarSiswaKelasAktif
+        .map((s, originalIdx) => ({ ...s, noUrut: originalIdx + 1 }))
+        .filter(s => !kataCari || s.nama.toLowerCase().includes(kataCari) || s.nisn.includes(kataCari));
+
+      if (siswaTampil.length === 0) {
+        boxList.innerHTML = `<div class="p-5 text-center text-slate-400 text-[11px]">Nama siswa tidak ditemukan.</div>`;
+        return;
+      }
+
+      boxList.innerHTML = siswaTampil.map((siswa) => {
         const st = statusAbsenSiswaMap[siswa.nisn] || "H";
         const btnClass = (kode, warnaAktif) => st === kode
           ? `${warnaAktif} text-white font-extrabold shadow-sm`
           : `bg-slate-100 text-slate-500 hover:bg-slate-200 font-bold`;
 
         return `
-          <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 ${st !== 'H' ? 'bg-amber-50/40' : ''}">
+          <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 ${st !== 'H' ? 'bg-amber-50/50' : ''}">
             <div class="min-w-0">
-              <p class="font-bold text-slate-800 text-xs truncate">${idx + 1}. ${siswa.nama}</p>
+              <p class="font-bold text-slate-800 text-xs truncate">${siswa.noUrut}. ${siswa.nama}</p>
               <p class="text-[10px] text-slate-400">NISN: ${siswa.nisn} (${siswa.lp})</p>
             </div>
             <div class="flex items-center space-x-1 shrink-0">
