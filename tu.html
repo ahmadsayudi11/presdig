@@ -311,7 +311,6 @@
   <div id="modalPreviewFoto" onclick="if(event.target===this) tutupModalFoto()"
     class="no-print fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 flex flex-col max-h-[90vh]">
-      <!-- Header Modal -->
       <div class="bg-purple-950 text-white px-4 py-3.5 flex items-center justify-between shrink-0">
         <div class="min-w-0 pr-2">
           <h3 id="fotoModalNama" class="text-xs font-extrabold truncate">-</h3>
@@ -322,7 +321,6 @@
         </button>
       </div>
 
-      <!-- Area Foto -->
       <div class="bg-slate-900 relative flex items-center justify-center min-h-[260px] max-h-[58vh] overflow-hidden">
         <div id="fotoModalLoader" class="flex flex-col items-center gap-2 text-slate-300 text-xs py-12">
           <div class="w-8 h-8 rounded-full border-3 border-purple-400 border-t-transparent animate-spin"></div>
@@ -342,7 +340,6 @@
         </div>
       </div>
 
-      <!-- Footer Info Verifikasi -->
       <div class="p-4 bg-slate-50 border-t border-slate-200 text-xs space-y-1.5 shrink-0">
         <div class="flex justify-between gap-2">
           <span class="text-slate-400 font-medium">Status:</span>
@@ -371,6 +368,7 @@
     let dataHarianCache = { logs: [], belumAbsen: [], hari: "-", tanggal: "" };
     let modeSubHarian = "log";
     let dataBulananCache = [];
+    let logsBulananCache = [];
 
     function setDefaultTanggalBulan() {
       const now = new Date();
@@ -750,7 +748,7 @@
     });
 
     // =========================================================================
-    // TAB 3: REKAP BULANAN & EXPORT EXCEL (.XLSX ASLI BER-STYLING RAPI)
+    // TAB 3: REKAP BULANAN & EXPORT EXCEL RINCI + RINGKAS (.XLSX)
     // =========================================================================
     async function muatDataBulanan() {
       const bulan = document.getElementById("filterBulanRekap").value;
@@ -768,6 +766,7 @@
 
         if (res.status === "success") {
           dataBulananCache = res.data || [];
+          logsBulananCache = res.logsBulanan || [];
           renderListBulanan();
         } else {
           tampilkanToast(res.message, "error");
@@ -835,81 +834,7 @@
 
       const bulan = document.getElementById("filterBulanRekap").value;
       const waktuCetak = new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" });
-
-      let sumHadir = 0, sumTepat = 0, sumTelatKali = 0, sumTelatMenit = 0;
-      let sumPulangKali = 0, sumPulangMenit = 0, sumIzin = 0, sumSakit = 0;
-
-      const aoaData = [
-        ["REKAPITULASI KEHADIRAN GURU & STAF - SMK MIFTAHUL HIKMAH"],
-        [`Periode Bulan: ${bulan}  |  Diunduh: ${waktuCetak} WIB`],
-        [],
-        [
-          "No",
-          "NIP",
-          "Nama Guru / Staf",
-          "Jabatan",
-          "Total Hadir (Hari)",
-          "Tepat Waktu",
-          "Terlambat (Kali)",
-          "Akumulasi Telat (Menit)",
-          "Pulang Cepat (Kali)",
-          "Pulang Cepat (Menit)",
-          "Izin / DL (Hari)",
-          "Sakit (Hari)"
-        ]
-      ];
-
-      dataBulananCache.forEach((d, i) => {
-        const hadir = Number(d.totalHadir || 0);
-        const tepat = Number(d.tepatWaktu || 0);
-        const telatKali = Number(d.jmlTerlambat || 0);
-        const telatMenit = Number(d.menitTerlambat || 0);
-        const pulangKali = Number(d.jmlPulangCepat || 0);
-        const pulangMenit = Number(d.menitPulangCepat || 0);
-        const izin = Number(d.jmlIzin || 0);
-        const sakit = Number(d.jmlSakit || 0);
-
-        sumHadir += hadir;
-        sumTepat += tepat;
-        sumTelatKali += telatKali;
-        sumTelatMenit += telatMenit;
-        sumPulangKali += pulangKali;
-        sumPulangMenit += pulangMenit;
-        sumIzin += izin;
-        sumSakit += sakit;
-
-        aoaData.push([
-          i + 1,
-          String(d.nip || ""),
-          d.nama || "",
-          d.jabatan || "",
-          hadir,
-          tepat,
-          telatKali,
-          telatMenit,
-          pulangKali,
-          pulangMenit,
-          izin,
-          sakit
-        ]);
-      });
-
-      aoaData.push([
-        "TOTAL KESELURUHAN",
-        "",
-        "",
-        "",
-        sumHadir,
-        sumTepat,
-        sumTelatKali,
-        sumTelatMenit,
-        sumPulangKali,
-        sumPulangMenit,
-        sumIzin,
-        sumSakit
-      ]);
-
-      const ws = XLSX.utils.aoa_to_sheet(aoaData);
+      const wb = XLSX.utils.book_new();
 
       const borderTipis = {
         top: { style: "thin", color: { rgb: "334155" } },
@@ -942,26 +867,227 @@
         alignment: { vertical: "center", horizontal: "center" }
       };
 
-      if (ws["A1"]) ws["A1"].s = styleJudul;
-      if (ws["A2"]) ws["A2"].s = styleSubjudul;
+      // =======================================================================
+      // SHEET 1: RINCIAN KEHADIRAN & KETERLAMBATAN PER TANGGAL
+      // =======================================================================
+      const aoaRincian = [
+        ["RINCIAN KEHADIRAN & KETERLAMBATAN GURU - SMK MIFTAHUL HIKMAH"],
+        [`Periode Bulan: ${bulan}  |  Diunduh: ${waktuCetak} WIB`],
+        [],
+        [
+          "No",
+          "Nama",
+          "Tgl Absen",
+          "Waktu/Jam",
+          "Status Kehadiran",
+          "Menit Keterlambatan",
+          "Total Menit Keterlambatan Dalam 1 Bulan"
+        ]
+      ];
+
+      const mergesRincian = [
+        { s: { r: 0, c: 0 }, e: { r: 0, c: 6 } },
+        { s: { r: 1, c: 0 }, e: { r: 1, c: 6 } }
+      ];
+
+      let currentRow = 4;
+      let nomorGuru = 0;
+      let grandTotalMenitTelat = 0;
+      const metaBarisRincian = [];
+
+      dataBulananCache.forEach((guru) => {
+        nomorGuru++;
+        const logGuru = logsBulananCache.filter(l => String(l.nip) === String(guru.nip));
+        const totalMenitGuru = Number(guru.menitTerlambat || 0);
+        grandTotalMenitTelat += totalMenitGuru;
+
+        if (logGuru.length === 0) {
+          aoaRincian.push([
+            nomorGuru,
+            guru.nama,
+            "-",
+            "-",
+            "Tidak Ada Catatan Presensi",
+            0,
+            totalMenitGuru
+          ]);
+          metaBarisRincian.push({ isZebra: nomorGuru % 2 === 0, menit: 0, status: "kosong" });
+          currentRow++;
+        } else {
+          const startMergeRow = currentRow;
+          logGuru.forEach((lg, idxLog) => {
+            const menit = Number(lg.menitTelat || 0);
+            const labelStatus = lg.kategori
+              ? `${lg.kategori}${lg.status ? " - " + lg.status : ""}`
+              : (lg.status || "-");
+
+            aoaRincian.push([
+              idxLog === 0 ? nomorGuru : "",
+              idxLog === 0 ? guru.nama : "",
+              lg.tanggal || "-",
+              lg.jam ? `${lg.jam} WIB` : "-",
+              labelStatus,
+              menit,
+              idxLog === 0 ? totalMenitGuru : ""
+            ]);
+            metaBarisRincian.push({
+              isZebra: nomorGuru % 2 === 0,
+              menit: menit,
+              status: labelStatus.toLowerCase()
+            });
+            currentRow++;
+          });
+
+          const endMergeRow = currentRow - 1;
+          if (endMergeRow > startMergeRow) {
+            mergesRincian.push({ s: { r: startMergeRow, c: 0 }, e: { r: endMergeRow, c: 0 } });
+            mergesRincian.push({ s: { r: startMergeRow, c: 1 }, e: { r: endMergeRow, c: 1 } });
+            mergesRincian.push({ s: { r: startMergeRow, c: 6 }, e: { r: endMergeRow, c: 6 } });
+          }
+        }
+      });
+
+      const totalRowRincian = currentRow;
+      aoaRincian.push([
+        "TOTAL AKUMULASI KETERLAMBATAN SELURUH GURU",
+        "",
+        "",
+        "",
+        "",
+        grandTotalMenitTelat,
+        grandTotalMenitTelat
+      ]);
+      mergesRincian.push({ s: { r: totalRowRincian, c: 0 }, e: { r: totalRowRincian, c: 4 } });
+
+      const wsRincian = XLSX.utils.aoa_to_sheet(aoaRincian);
+      if (wsRincian["A1"]) wsRincian["A1"].s = styleJudul;
+      if (wsRincian["A2"]) wsRincian["A2"].s = styleSubjudul;
+
+      for (let c = 0; c < 7; c++) {
+        const ref = XLSX.utils.encode_cell({ r: 3, c: c });
+        if (wsRincian[ref]) wsRincian[ref].s = styleHeader;
+      }
+
+      for (let i = 0; i < metaBarisRincian.length; i++) {
+        const r = 4 + i;
+        const meta = metaBarisRincian[i];
+        const rowFill = meta.isZebra ? { fgColor: { rgb: "F8FAFC" } } : { fgColor: { rgb: "FFFFFF" } };
+
+        for (let c = 0; c < 7; c++) {
+          const ref = XLSX.utils.encode_cell({ r: r, c: c });
+          if (!wsRincian[ref]) wsRincian[ref] = { t: "s", v: "" };
+
+          let textColor = "0F172A";
+          if (meta.menit > 0 && (c === 4 || c === 5)) textColor = "B45309";
+          if (meta.status.includes("izin") || meta.status.includes("sakit") || meta.status.includes("dinas")) {
+            if (c === 4) textColor = "0369A1";
+          }
+          if (c === 6) textColor = "4C1D95";
+
+          wsRincian[ref].s = {
+            font: {
+              name: "Calibri",
+              sz: 11,
+              bold: (c === 1 || c === 6 || (c === 5 && meta.menit > 0)),
+              color: { rgb: textColor }
+            },
+            fill: rowFill,
+            border: borderTipis,
+            alignment: {
+              vertical: "center",
+              horizontal: (c === 1 || c === 4) ? "left" : "center",
+              wrapText: true
+            }
+          };
+        }
+      }
+
+      for (let c = 0; c < 7; c++) {
+        const ref = XLSX.utils.encode_cell({ r: totalRowRincian, c: c });
+        if (!wsRincian[ref]) wsRincian[ref] = { t: "s", v: "" };
+        wsRincian[ref].s = (c <= 4)
+          ? { ...styleTotal, alignment: { vertical: "center", horizontal: "right" } }
+          : styleTotal;
+      }
+
+      wsRincian["!merges"] = mergesRincian;
+      wsRincian["!rows"] = [{ hpt: 24 }, { hpt: 18 }, { hpt: 10 }, { hpt: 32 }];
+      wsRincian["!cols"] = [
+        { wch: 6 },
+        { wch: 28 },
+        { wch: 15 },
+        { wch: 14 },
+        { wch: 30 },
+        { wch: 18 },
+        { wch: 24 }
+      ];
+
+      XLSX.utils.book_append_sheet(wb, wsRincian, `Rincian_${bulan}`);
+
+      // =======================================================================
+      // SHEET 2: REKAPITULASI RINGKAS PER GURU
+      // =======================================================================
+      let sumHadir = 0, sumTepat = 0, sumTelatKali = 0, sumTelatMenit = 0;
+      let sumPulangKali = 0, sumPulangMenit = 0, sumIzin = 0, sumSakit = 0;
+
+      const aoaRekap = [
+        ["REKAPITULASI KEHADIRAN GURU & STAF - SMK MIFTAHUL HIKMAH"],
+        [`Periode Bulan: ${bulan}  |  Diunduh: ${waktuCetak} WIB`],
+        [],
+        [
+          "No", "NIP", "Nama Guru / Staf", "Jabatan",
+          "Total Hadir (Hari)", "Tepat Waktu", "Terlambat (Kali)",
+          "Akumulasi Telat (Menit)", "Pulang Cepat (Kali)",
+          "Pulang Cepat (Menit)", "Izin / DL (Hari)", "Sakit (Hari)"
+        ]
+      ];
+
+      dataBulananCache.forEach((d, i) => {
+        const hadir = Number(d.totalHadir || 0);
+        const tepat = Number(d.tepatWaktu || 0);
+        const telatKali = Number(d.jmlTerlambat || 0);
+        const telatMenit = Number(d.menitTerlambat || 0);
+        const pulangKali = Number(d.jmlPulangCepat || 0);
+        const pulangMenit = Number(d.menitPulangCepat || 0);
+        const izin = Number(d.jmlIzin || 0);
+        const sakit = Number(d.jmlSakit || 0);
+
+        sumHadir += hadir; sumTepat += tepat;
+        sumTelatKali += telatKali; sumTelatMenit += telatMenit;
+        sumPulangKali += pulangKali; sumPulangMenit += pulangMenit;
+        sumIzin += izin; sumSakit += sakit;
+
+        aoaRekap.push([
+          i + 1, String(d.nip || ""), d.nama || "", d.jabatan || "",
+          hadir, tepat, telatKali, telatMenit, pulangKali, pulangMenit, izin, sakit
+        ]);
+      });
+
+      aoaRekap.push([
+        "TOTAL KESELURUHAN", "", "", "",
+        sumHadir, sumTepat, sumTelatKali, sumTelatMenit,
+        sumPulangKali, sumPulangMenit, sumIzin, sumSakit
+      ]);
+
+      const wsRekap = XLSX.utils.aoa_to_sheet(aoaRekap);
+      if (wsRekap["A1"]) wsRekap["A1"].s = styleJudul;
+      if (wsRekap["A2"]) wsRekap["A2"].s = styleSubjudul;
 
       for (let c = 0; c < 12; c++) {
         const ref = XLSX.utils.encode_cell({ r: 3, c: c });
-        if (ws[ref]) ws[ref].s = styleHeader;
+        if (wsRekap[ref]) wsRekap[ref].s = styleHeader;
       }
 
       const startDataRow = 4;
       const endDataRow = startDataRow + dataBulananCache.length - 1;
-
       for (let r = startDataRow; r <= endDataRow; r++) {
         const isZebra = (r - startDataRow) % 2 === 1;
         const rowFill = isZebra ? { fgColor: { rgb: "F8FAFC" } } : { fgColor: { rgb: "FFFFFF" } };
 
         for (let c = 0; c < 12; c++) {
           const ref = XLSX.utils.encode_cell({ r: r, c: c });
-          if (!ws[ref]) continue;
-
-          if (c === 1) ws[ref].t = "s";
+          if (!wsRekap[ref]) continue;
+          if (c === 1) wsRekap[ref].t = "s";
 
           let textColor = "0F172A";
           if (c === 5) textColor = "065F46";
@@ -969,63 +1095,38 @@
           if (c === 10) textColor = "0369A1";
           if (c === 11) textColor = "BE123C";
 
-          ws[ref].s = {
-            font: {
-              name: "Calibri",
-              sz: 11,
-              bold: (c === 2 || c === 4),
-              color: { rgb: textColor }
-            },
+          wsRekap[ref].s = {
+            font: { name: "Calibri", sz: 11, bold: (c === 2 || c === 4), color: { rgb: textColor } },
             fill: rowFill,
             border: borderTipis,
-            alignment: {
-              vertical: "center",
-              horizontal: (c === 2 || c === 3) ? "left" : "center"
-            }
+            alignment: { vertical: "center", horizontal: (c === 2 || c === 3) ? "left" : "center" }
           };
         }
       }
 
-      const totalRowIdx = endDataRow + 1;
+      const totalRowRekap = endDataRow + 1;
       for (let c = 0; c < 12; c++) {
-        const ref = XLSX.utils.encode_cell({ r: totalRowIdx, c: c });
-        if (!ws[ref]) ws[ref] = { t: "s", v: "" };
-        ws[ref].s = (c <= 3)
+        const ref = XLSX.utils.encode_cell({ r: totalRowRekap, c: c });
+        if (!wsRekap[ref]) wsRekap[ref] = { t: "s", v: "" };
+        wsRekap[ref].s = (c <= 3)
           ? { ...styleTotal, alignment: { vertical: "center", horizontal: "right" } }
           : styleTotal;
       }
 
-      ws["!merges"] = [
+      wsRekap["!merges"] = [
         { s: { r: 0, c: 0 }, e: { r: 0, c: 11 } },
         { s: { r: 1, c: 0 }, e: { r: 1, c: 11 } },
-        { s: { r: totalRowIdx, c: 0 }, e: { r: totalRowIdx, c: 3 } }
+        { s: { r: totalRowRekap, c: 0 }, e: { r: totalRowRekap, c: 3 } }
+      ];
+      wsRekap["!rows"] = [{ hpt: 24 }, { hpt: 18 }, { hpt: 10 }, { hpt: 32 }];
+      wsRekap["!cols"] = [
+        { wch: 5 }, { wch: 16 }, { wch: 28 }, { wch: 21 },
+        { wch: 14 }, { wch: 13 }, { wch: 14 }, { wch: 17 },
+        { wch: 14 }, { wch: 16 }, { wch: 13 }, { wch: 12 }
       ];
 
-      ws["!rows"] = [
-        { hpt: 24 },
-        { hpt: 18 },
-        { hpt: 10 },
-        { hpt: 32 }
-      ];
-
-      ws["!cols"] = [
-        { wch: 5 },
-        { wch: 16 },
-        { wch: 28 },
-        { wch: 21 },
-        { wch: 14 },
-        { wch: 13 },
-        { wch: 14 },
-        { wch: 17 },
-        { wch: 14 },
-        { wch: 16 },
-        { wch: 13 },
-        { wch: 12 }
-      ];
-
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, `Rekap_${bulan}`);
-      XLSX.writeFile(wb, `Rekap_Presensi_SMK_${bulan}.xlsx`);
+      XLSX.utils.book_append_sheet(wb, wsRekap, `Rekap_Ringkas_${bulan}`);
+      XLSX.writeFile(wb, `Rekap_Rincian_Presensi_SMK_${bulan}.xlsx`);
     }
 
     window.addEventListener("DOMContentLoaded", async () => {
