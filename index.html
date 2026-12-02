@@ -110,7 +110,6 @@
           <span>📊</span>
           <span>Riwayat</span>
         </button>
-        <!-- Ikon Gear langsung mengarah ke Panel Operator / TU (tu.html) -->
         <a href="tu.html" class="p-2 text-slate-400 hover:text-brand-800 rounded-lg transition-colors" title="Panel Operator & TU">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
@@ -119,9 +118,26 @@
         </a>
       </div>
     </div>
+
+    <!-- SWITCHER MODE UTAMA: PRESENSI HARIAN VS E-JURNAL MENGAJAR -->
+    <div class="max-w-md mx-auto px-4 pb-2.5">
+      <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-2xl">
+        <button type="button" id="nav-mode-presensi" onclick="switchPortalMode('presensi')"
+          class="py-2 px-3 rounded-xl text-xs font-bold transition-all bg-white text-brand-900 shadow-sm flex items-center justify-center space-x-1.5">
+          <span>📸</span>
+          <span>Presensi Harian</span>
+        </button>
+        <button type="button" id="nav-mode-jurnal" onclick="switchPortalMode('jurnal')"
+          class="py-2 px-3 rounded-xl text-xs font-bold transition-all text-slate-500 hover:text-slate-800 flex items-center justify-center space-x-1.5">
+          <span>📖</span>
+          <span>E-Jurnal KBM</span>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <div class="bg-white border-b border-slate-100 py-3 px-4">
+  <!-- PROGRESS BAR PRESENSI (HANYA TAMPIL DI MODE PRESENSI) -->
+  <div id="presensi-stepper" class="bg-white border-b border-slate-100 py-3 px-4">
     <div class="max-w-md mx-auto flex items-center justify-between text-xs">
       <div id="step-lbl-1" class="flex items-center space-x-2 text-brand-800 font-bold transition-all duration-300">
         <span class="w-5 h-5 rounded-full bg-brand-800 text-white flex items-center justify-center text-[10px]">1</span>
@@ -144,7 +160,10 @@
     </div>
   </div>
 
-  <main class="flex-1 p-4 flex items-center justify-center w-full max-w-md mx-auto">
+  <!-- ======================================================================= -->
+  <!-- WRAPPER 1: PORTAL PRESENSI HARIAN                                       -->
+  <!-- ======================================================================= -->
+  <main id="section-presensi" class="flex-1 p-4 flex items-center justify-center w-full max-w-md mx-auto">
     <div class="w-full bg-white rounded-3xl shadow-xl shadow-slate-100 border border-slate-100 overflow-hidden relative">
       
       <div class="bg-gradient-to-r from-brand-900 to-brand-700 p-6 text-white relative">
@@ -169,7 +188,7 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
                 </svg>
               </span>
-              <input type="text" id="nip" placeholder="Contoh: 69896808..." oninput="cekStatusHarianLokal(true)"
+              <input type="text" id="nip" placeholder="Contoh: 69896808..." oninput="sinkronNipInput(this.value)"
                 class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all text-sm font-semibold text-slate-800 placeholder-slate-400">
             </div>
             <div id="badge-status-harian" class="hidden text-[11px] font-semibold px-3 py-2 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-between">
@@ -271,7 +290,6 @@
               <span>Kamera Aktif</span>
             </div>
 
-            <!-- Peringatan Wajib Izin Kamera (Tanpa Snapshot Cadangan) -->
             <div id="camera-fallback-control" class="hidden absolute inset-0 bg-slate-900/95 flex flex-col items-center justify-center p-5 text-center space-y-3">
               <span class="text-2xl">📷</span>
               <p class="text-xs text-slate-200 font-bold">Akses Kamera Diblokir / Sibuk</p>
@@ -369,9 +387,14 @@
                 <span id="rec-kategori" class="font-bold text-brand-800">-</span>
               </div>
             </div>
-            <button onclick="resetFlow()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 px-4 rounded-2xl transition text-xs">
-              Kembali ke Menu Utama
-            </button>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="resetFlow()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 px-3 rounded-2xl transition text-xs">
+                Kembali Utama
+              </button>
+              <button onclick="switchPortalMode('jurnal')" class="w-full bg-brand-800 hover:bg-brand-900 text-white font-bold py-3 px-3 rounded-2xl transition text-xs shadow">
+                📖 Isi Jurnal KBM
+              </button>
+            </div>
           </div>
 
           <div id="status-error" class="space-y-4 hidden">
@@ -399,7 +422,100 @@
     </div>
   </main>
 
-  <!-- MODAL KUSTOM BYPASS QR DARURAT (AMAN UNTUK PWA LAYAR PENUH) -->
+  <!-- ======================================================================= -->
+  <!-- WRAPPER 2: PORTAL E-JURNAL MENGAJAR & PRESENSI SISWA PER KELAS          -->
+  <!-- ======================================================================= -->
+  <section id="section-jurnal" class="hidden flex-1 p-4 w-full max-w-md mx-auto">
+    <div class="w-full bg-white rounded-3xl shadow-xl shadow-slate-100 border border-slate-100 overflow-hidden">
+      <div class="bg-gradient-to-r from-indigo-900 via-brand-900 to-brand-700 p-6 text-white">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-bold tracking-tight">E-Jurnal Mengajar Kelas</h2>
+            <p class="text-xs text-brand-100 mt-0.5">Catat materi KBM & presensi siswa secara ringkas</p>
+          </div>
+          <span id="jurnal-badge-hari" class="px-2.5 py-1 rounded-full bg-white/15 text-[10px] font-bold uppercase tracking-wider">Hari Ini</span>
+        </div>
+      </div>
+
+      <form onsubmit="submitJurnalMengajar(event)" class="p-6 space-y-4 text-xs">
+        <!-- INPUT NIP GURU -->
+        <div class="space-y-1.5">
+          <label for="jurnal-nip" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider">NIP / Kode Guru Pengajar</label>
+          <input type="text" id="jurnal-nip" required placeholder="Masukkan NIP Anda..." oninput="sinkronNipInput(this.value)"
+            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white font-bold text-slate-800">
+        </div>
+
+        <!-- PILIH BLOK JADWAL MENGAJAR -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between items-center">
+            <label for="jurnal-pilih-jadwal" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider">Pilih Jadwal Mengajar Hari Ini</label>
+            <button type="button" onclick="muatJadwalMengajarHarian()" class="text-[10px] font-bold text-brand-700 hover:underline">🔄 Refresh</button>
+          </div>
+          <select id="jurnal-pilih-jadwal" onchange="onPilihJadwalJurnal()"
+            class="w-full px-3 py-2.5 bg-brand-50/60 border border-brand-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 font-bold text-brand-950">
+            <option value="">-- Ketik NIP untuk memuat jadwal --</option>
+          </select>
+        </div>
+
+        <!-- DETAIL KELAS, JAM KE & MAPEL (AUTO-FILL / EDITABLE) -->
+        <div id="jurnal-detail-sesi" class="grid grid-cols-3 gap-2 bg-slate-50 p-3 rounded-2xl border border-slate-200/80">
+          <div>
+            <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Kelas</label>
+            <input type="text" id="jurnal-kelas" required placeholder="XII TKJ 1" onchange="muatDaftarSiswaKelas(this.value)"
+              class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg font-bold text-slate-800 text-xs">
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Jam Ke-</label>
+            <input type="text" id="jurnal-jam-ke" required placeholder="1-3"
+              class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg font-bold text-slate-800 text-xs text-center">
+          </div>
+          <div class="col-span-3 pt-1">
+            <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Mata Pelajaran</label>
+            <input type="text" id="jurnal-mapel" required placeholder="Nama Mata Pelajaran..."
+              class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg font-bold text-slate-800 text-xs">
+          </div>
+        </div>
+
+        <!-- MATERI POKOK & CATATAN KBM -->
+        <div class="space-y-1.5">
+          <label for="jurnal-materi" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider">Materi Pokok / Tujuan Pembelajaran</label>
+          <textarea id="jurnal-materi" rows="2" required placeholder="Contoh: Konfigurasi Routing Statis & Uji Koneksi Antar VLAN..."
+            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white font-medium text-slate-800"></textarea>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="jurnal-catatan" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider">Catatan Kejadian Kelas (Opsional)</label>
+          <input type="text" id="jurnal-catatan" placeholder="Contoh: Kondusif / 2 PC Lab sedang perbaikan..."
+            class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white font-medium text-slate-800">
+        </div>
+
+        <!-- PRESENSI SISWA PER KELAS (DEFAULT HADIR SEMUA) -->
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <div class="bg-slate-100 px-3.5 py-2.5 flex items-center justify-between border-b border-slate-200">
+            <div>
+              <h3 class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wider">Presensi Siswa Kelas</h3>
+              <p class="text-[10px] text-slate-500">Default <b class="text-emerald-700">Hadir (H)</b>. Ketuk S / I / A jika berhalangan.</p>
+            </div>
+            <span id="jurnal-ringkasan-siswa" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px]">
+              0 Siswa
+            </span>
+          </div>
+
+          <div id="jurnal-list-siswa" class="max-h-60 overflow-y-auto divide-y divide-slate-100 bg-white">
+            <div class="p-6 text-center text-slate-400 text-[11px]">
+              Pilih jadwal mengajar atau isi nama kelas di atas untuk memuat daftar siswa.
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" id="btn-submit-jurnal" class="shimmer w-full bg-brand-800 hover:bg-brand-900 active:scale-[0.98] text-white font-bold py-3.5 px-4 rounded-2xl transition-all shadow-lg shadow-brand-200 flex items-center justify-center space-x-2 text-sm">
+          <span>💾 Simpan E-Jurnal & Presensi</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- MODAL KUSTOM BYPASS QR DARURAT -->
   <div id="bypass-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
     <div class="bg-white rounded-3xl max-w-xs w-full border border-slate-100 shadow-2xl overflow-hidden">
       <div class="bg-gradient-to-r from-brand-900 to-brand-700 p-4 text-white flex justify-between items-center">
@@ -508,7 +624,8 @@
       LNG: 'smk_lng',
       RADIUS: 'smk_radius',
       SAVED_NIP: 'smk_saved_nip',
-      DAILY_LOGS: 'smk_daily_logs'
+      DAILY_LOGS: 'smk_daily_logs',
+      JURNAL_LOGS: 'smk_jurnal_logs'
     };
 
     const QR_SALT_SECRET = "KunciRahasiaSMK123";
@@ -532,12 +649,17 @@
     let activeStream = null;
     let qrScannerInstance = null;
 
+    // Variabel State Modul E-Jurnal
+    let cacheJadwalHariIni = { hari: "", guru: [] };
+    let daftarSiswaKelasAktif = [];
+    let statusAbsenSiswaMap = {}; // { nisn: "H" | "S" | "I" | "A" }
+
     // ==========================================
     // AUTO-UPDATE SERVICE WORKER (PWA CACHE)
     // ==========================================
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=20261203')
+        navigator.serviceWorker.register('./sw.js?v=20261204')
           .then((registration) => {
             registration.update();
           })
@@ -559,6 +681,45 @@
       const m = String(now.getMonth() + 1).padStart(2, '0');
       const d = String(now.getDate()).padStart(2, '0');
       return `${y}-${m}-${d}`;
+    }
+
+    // ==========================================
+    // NAVIGASI MODE: PRESENSI HARIAN VS E-JURNAL
+    // ==========================================
+    function switchPortalMode(mode) {
+      const btnPresensi = document.getElementById('nav-mode-presensi');
+      const btnJurnal = document.getElementById('nav-mode-jurnal');
+      const secPresensi = document.getElementById('section-presensi');
+      const secJurnal = document.getElementById('section-jurnal');
+      const stepper = document.getElementById('presensi-stepper');
+
+      if (mode === 'jurnal') {
+        btnJurnal.className = "py-2 px-3 rounded-xl text-xs font-bold transition-all bg-white text-brand-900 shadow-sm flex items-center justify-center space-x-1.5";
+        btnPresensi.className = "py-2 px-3 rounded-xl text-xs font-bold transition-all text-slate-500 hover:text-slate-800 flex items-center justify-center space-x-1.5";
+        secPresensi.classList.add('hidden');
+        stepper.classList.add('hidden');
+        secJurnal.classList.remove('hidden');
+
+        const nipSaatIni = document.getElementById('nip').value.trim();
+        if (nipSaatIni) {
+          document.getElementById('jurnal-nip').value = nipSaatIni;
+          filterDropdownJadwalGuru(nipSaatIni);
+        }
+      } else {
+        btnPresensi.className = "py-2 px-3 rounded-xl text-xs font-bold transition-all bg-white text-brand-900 shadow-sm flex items-center justify-center space-x-1.5";
+        btnJurnal.className = "py-2 px-3 rounded-xl text-xs font-bold transition-all text-slate-500 hover:text-slate-800 flex items-center justify-center space-x-1.5";
+        secJurnal.classList.add('hidden');
+        secPresensi.classList.remove('hidden');
+        stepper.classList.remove('hidden');
+      }
+    }
+
+    function sinkronNipInput(nilaiNip) {
+      const bersih = nilaiNip.trim();
+      document.getElementById('nip').value = nilaiNip;
+      document.getElementById('jurnal-nip').value = nilaiNip;
+      cekStatusHarianLokal(true);
+      filterDropdownJadwalGuru(bersih);
     }
 
     // ==========================================
@@ -619,6 +780,7 @@
       const savedNip = localStorage.getItem(CONFIG_KEYS.SAVED_NIP);
       if (savedNip) {
         document.getElementById('nip').value = savedNip;
+        document.getElementById('jurnal-nip').value = savedNip;
         document.getElementById('btn-hapus-nip').classList.remove('hidden');
         cekStatusHarianLokal(true);
       }
@@ -716,12 +878,14 @@
       localStorage.removeItem(CONFIG_KEYS.SAVED_NIP);
       const nipEl = document.getElementById('nip');
       nipEl.value = "";
+      document.getElementById('jurnal-nip').value = "";
       nipEl.focus();
       document.getElementById('btn-hapus-nip').classList.add('hidden');
       document.getElementById('badge-status-harian').classList.add('hidden');
       document.getElementById('sub-masuk').innerText = "Datang";
       document.getElementById('sub-pulang').innerText = "Selesai";
       document.getElementById('sub-izin').innerText = "Berhalangan";
+      filterDropdownJadwalGuru("");
       showToast("NIP tersimpan dibersihkan. Silakan ketik NIP baru.", "warning");
     }
 
@@ -786,7 +950,6 @@
 
         if (logs.includes("Masuk")) {
           subMasuk.innerText = "✓ Sudah Masuk";
-          // Otomatis pindahkan pilihan ke Pulang jika sudah Masuk tapi belum Pulang
           if (autoSwitch && !logs.includes("Pulang")) {
             const radioPulang = document.querySelector('input[name="kategori"][value="Pulang"]');
             if (radioPulang) {
@@ -826,6 +989,9 @@
         return response.json();
       })
       .then(data => {
+        cacheJadwalHariIni = data || { hari: "", guru: [] };
+        document.getElementById("jurnal-badge-hari").innerText = data.hari || "Hari Ini";
+
         if (data.lokasiConfig) {
           if (data.lokasiConfig.lat) localStorage.setItem(CONFIG_KEYS.LAT, data.lokasiConfig.lat);
           if (data.lokasiConfig.lng) localStorage.setItem(CONFIG_KEYS.LNG, data.lokasiConfig.lng);
@@ -836,6 +1002,10 @@
         }
 
         tampilkanJadwalKeBeranda(data);
+        const nipAktif = document.getElementById('nip').value.trim();
+        if (nipAktif) {
+          filterDropdownJadwalGuru(nipAktif);
+        }
       })
       .catch(error => {
         console.error("Detail Error:", error);
@@ -863,18 +1033,274 @@
       
       listContainer.innerHTML = "";
       data.guru.forEach(function(item) {
+        const rentangJam = (item.sampaiJamKe && item.sampaiJamKe !== item.jamKe)
+          ? `Jam ${item.jamKe}-${item.sampaiJamKe}`
+          : `Jam ke-${item.jamKe}`;
+        const infoKelasMapel = (item.kelas && item.kelas !== "-")
+          ? `${item.kelas} • ${item.mapel}`
+          : `NIP: ${item.nip}`;
+
         const li = document.createElement("li");
         li.className = "flex justify-between items-center py-2.5 transition-all hover:bg-slate-100/50";
         li.innerHTML = `
           <div class="flex flex-col min-w-0 pr-2">
             <span class="text-slate-900 font-semibold truncate">${item.nama}</span>
-            <span class="text-[10px] text-slate-400 font-normal">NIP: ${item.nip}</span>
+            <span class="text-[10px] text-slate-400 font-normal truncate">${infoKelasMapel}</span>
           </div>
           <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-50 text-brand-700 border border-brand-100">
-            Jam ke-${item.jamKe}
+            ${rentangJam}
           </span>
         `;
         listContainer.appendChild(li);
+      });
+    }
+
+    // ==========================================
+    // LOGIKA MODUL E-JURNAL & PRESENSI SISWA
+    // ==========================================
+    function getJurnalTerkirimHariIni() {
+      try {
+        const raw = localStorage.getItem(CONFIG_KEYS.JURNAL_LOGS);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (parsed.date !== getTanggalHariIniKey()) {
+          localStorage.removeItem(CONFIG_KEYS.JURNAL_LOGS);
+          return [];
+        }
+        return parsed.keys || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function simpanJurnalTerkirimLokal(kunciSesi) {
+      try {
+        const todayKey = getTanggalHariIniKey();
+        const existing = getJurnalTerkirimHariIni();
+        if (!existing.includes(kunciSesi)) existing.push(kunciSesi);
+        localStorage.setItem(CONFIG_KEYS.JURNAL_LOGS, JSON.stringify({ date: todayKey, keys: existing }));
+      } catch (e) {}
+    }
+
+    function filterDropdownJadwalGuru(nip) {
+      const selectEl = document.getElementById('jurnal-pilih-jadwal');
+      if (!nip) {
+        selectEl.innerHTML = `<option value="">-- Ketik NIP untuk memuat jadwal --</option>`;
+        return;
+      }
+
+      const daftarGuru = cacheJadwalHariIni.guru || [];
+      const jadwalSaya = daftarGuru.filter(g => g.nip === nip);
+      const terkirimKeys = getJurnalTerkirimHariIni();
+
+      if (jadwalSaya.length === 0) {
+        selectEl.innerHTML = `<option value="MANUAL">-- Tidak ada jadwal terjadwal / Isi Manual (Inval) --</option>`;
+        return;
+      }
+
+      let htmlOpt = `<option value="">-- Pilih Blok Jadwal Mengajar (${jadwalSaya.length} Sesi) --</option>`;
+      jadwalSaya.forEach((item, idx) => {
+        const rentangJam = (item.sampaiJamKe && item.sampaiJamKe !== item.jamKe)
+          ? `${item.jamKe}-${item.sampaiJamKe}`
+          : `${item.jamKe}`;
+        const kunciSesi = `${nip}|${item.kelas}|${rentangJam}`;
+        const statusTerkirim = terkirimKeys.includes(kunciSesi) ? " ✓ [Sudah Diisi]" : "";
+        htmlOpt += `<option value="${idx}">Jam ${rentangJam} • ${item.kelas} • ${item.mapel}${statusTerkirim}</option>`;
+      });
+      htmlOpt += `<option value="MANUAL">+ Input Manual / Guru Pengganti (Inval)</option>`;
+      selectEl.innerHTML = htmlOpt;
+
+      // Otomatis pilih sesi pertama jika hanya 1 sesi
+      if (jadwalSaya.length === 1) {
+        selectEl.value = "0";
+        onPilihJadwalJurnal();
+      }
+    }
+
+    function onPilihJadwalJurnal() {
+      const val = document.getElementById('jurnal-pilih-jadwal').value;
+      const nip = document.getElementById('jurnal-nip').value.trim();
+
+      if (val === "" || val === "MANUAL") {
+        document.getElementById('jurnal-kelas').value = "";
+        document.getElementById('jurnal-jam-ke').value = "";
+        document.getElementById('jurnal-mapel').value = "";
+        document.getElementById('jurnal-list-siswa').innerHTML = `<div class="p-6 text-center text-slate-400 text-[11px]">Ketik nama kelas di atas (misal: XII TKJ 1) lalu ketuk luar kolom untuk memuat siswa.</div>`;
+        document.getElementById('jurnal-ringkasan-siswa').innerText = "0 Siswa";
+        return;
+      }
+
+      const jadwalSaya = (cacheJadwalHariIni.guru || []).filter(g => g.nip === nip);
+      const item = jadwalSaya[parseInt(val, 10)];
+      if (!item) return;
+
+      const rentangJam = (item.sampaiJamKe && item.sampaiJamKe !== item.jamKe)
+        ? `${item.jamKe}-${item.sampaiJamKe}`
+        : `${item.jamKe}`;
+
+      document.getElementById('jurnal-kelas').value = item.kelas !== "-" ? item.kelas : "";
+      document.getElementById('jurnal-jam-ke').value = rentangJam;
+      document.getElementById('jurnal-mapel').value = item.mapel !== "-" ? item.mapel : "";
+
+      if (item.kelas && item.kelas !== "-") {
+        muatDaftarSiswaKelas(item.kelas);
+      }
+    }
+
+    function muatDaftarSiswaKelas(namaKelas) {
+      const kelasBersih = namaKelas.trim();
+      const boxList = document.getElementById('jurnal-list-siswa');
+      const badgeRingkasan = document.getElementById('jurnal-ringkasan-siswa');
+
+      if (!kelasBersih) return;
+
+      boxList.innerHTML = `<div class="p-6 text-center text-slate-400 text-[11px] animate-pulse">Memuat daftar siswa kelas ${kelasBersih}...</div>`;
+
+      fetch(`${DEFAULT_GAS_URL}?action=siswa_kelas&kelas=${encodeURIComponent(kelasBersih)}&t=${Date.now()}`, {
+        method: 'GET'
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.status !== 'success' || !data.siswa || data.siswa.length === 0) {
+          daftarSiswaKelasAktif = [];
+          statusAbsenSiswaMap = {};
+          badgeRingkasan.innerText = "0 Siswa";
+          boxList.innerHTML = `<div class="p-5 text-center text-amber-700 bg-amber-50 text-[11px]">Data siswa kelas <b>${kelasBersih}</b> belum ditemukan di sheet <code>master_siswa</code>.</div>`;
+          return;
+        }
+
+        daftarSiswaKelasAktif = data.siswa;
+        statusAbsenSiswaMap = {};
+        daftarSiswaKelasAktif.forEach(s => {
+          statusAbsenSiswaMap[s.nisn] = "H";
+        });
+
+        renderDaftarSiswaJurnal();
+      })
+      .catch(err => {
+        boxList.innerHTML = `<div class="p-5 text-center text-rose-600 text-[11px]">Gagal memuat daftar siswa. Periksa jaringan internet.</div>`;
+      });
+    }
+
+    function setStatusSiswa(nisn, statusBaru) {
+      statusAbsenSiswaMap[nisn] = statusBaru;
+      renderDaftarSiswaJurnal();
+    }
+
+    function renderDaftarSiswaJurnal() {
+      const boxList = document.getElementById('jurnal-list-siswa');
+      const badgeRingkasan = document.getElementById('jurnal-ringkasan-siswa');
+
+      let jmlHadir = 0;
+      let jmlTidakHadir = 0;
+
+      daftarSiswaKelasAktif.forEach(s => {
+        const st = statusAbsenSiswaMap[s.nisn] || "H";
+        if (st === "H") jmlHadir++;
+        else jmlTidakHadir++;
+      });
+
+      badgeRingkasan.innerText = `${jmlHadir}/${daftarSiswaKelasAktif.length} Hadir`;
+      badgeRingkasan.className = jmlTidakHadir > 0
+        ? "px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-extrabold text-[10px]"
+        : "px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px]";
+
+      boxList.innerHTML = daftarSiswaKelasAktif.map((siswa, idx) => {
+        const st = statusAbsenSiswaMap[siswa.nisn] || "H";
+        const btnClass = (kode, warnaAktif) => st === kode
+          ? `${warnaAktif} text-white font-extrabold shadow-sm`
+          : `bg-slate-100 text-slate-500 hover:bg-slate-200 font-bold`;
+
+        return `
+          <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 ${st !== 'H' ? 'bg-amber-50/40' : ''}">
+            <div class="min-w-0">
+              <p class="font-bold text-slate-800 text-xs truncate">${idx + 1}. ${siswa.nama}</p>
+              <p class="text-[10px] text-slate-400">NISN: ${siswa.nisn} (${siswa.lp})</p>
+            </div>
+            <div class="flex items-center space-x-1 shrink-0">
+              <button type="button" onclick="setStatusSiswa('${siswa.nisn}', 'H')" class="w-7 h-7 rounded-lg text-[11px] transition ${btnClass('H', 'bg-emerald-600')}">H</button>
+              <button type="button" onclick="setStatusSiswa('${siswa.nisn}', 'S')" class="w-7 h-7 rounded-lg text-[11px] transition ${btnClass('S', 'bg-sky-600')}">S</button>
+              <button type="button" onclick="setStatusSiswa('${siswa.nisn}', 'I')" class="w-7 h-7 rounded-lg text-[11px] transition ${btnClass('I', 'bg-amber-500')}">I</button>
+              <button type="button" onclick="setStatusSiswa('${siswa.nisn}', 'A')" class="w-7 h-7 rounded-lg text-[11px] transition ${btnClass('A', 'bg-rose-600')}">A</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function submitJurnalMengajar(e) {
+      e.preventDefault();
+      if (isSubmitting) return;
+
+      const nip = document.getElementById('jurnal-nip').value.trim();
+      const kelas = document.getElementById('jurnal-kelas').value.trim();
+      const jamKe = document.getElementById('jurnal-jam-ke').value.trim();
+      const mapel = document.getElementById('jurnal-mapel').value.trim();
+      const materi = document.getElementById('jurnal-materi').value.trim();
+      const catatan = document.getElementById('jurnal-catatan').value.trim();
+
+      if (!nip || !kelas || !jamKe || !mapel || !materi) {
+        showToast("Lengkapi NIP, Kelas, Jam Ke, Mapel, dan Materi Pokok!", "error");
+        return;
+      }
+
+      const tidakHadirArr = [];
+      daftarSiswaKelasAktif.forEach(s => {
+        const ket = statusAbsenSiswaMap[s.nisn] || "H";
+        if (ket !== "H") {
+          tidakHadirArr.push({ nisn: s.nisn, nama: s.nama, ket: ket });
+        }
+      });
+
+      const jurnalPayload = {
+        action: "simpan_jurnal",
+        nip: nip,
+        kelas: kelas,
+        jam_ke: jamKe,
+        mapel: mapel,
+        materi: materi,
+        catatan: catatan || "-",
+        total_siswa: daftarSiswaKelasAktif.length,
+        tidak_hadir: tidakHadirArr
+      };
+
+      isSubmitting = true;
+      const btnSubmit = document.getElementById('btn-submit-jurnal');
+      const teksAsli = btnSubmit.innerHTML;
+      btnSubmit.disabled = true;
+      btnSubmit.innerHTML = `<span class="animate-pulse">Menyimpan E-Jurnal ke Server...</span>`;
+
+      fetch(DEFAULT_GAS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(jurnalPayload)
+      })
+      .then(res => res.json())
+      .then(resData => {
+        isSubmitting = false;
+        btnSubmit.disabled = false;
+        btnSubmit.innerHTML = teksAsli;
+
+        if (resData.status === 'success') {
+          localStorage.setItem(CONFIG_KEYS.SAVED_NIP, nip);
+          simpanJurnalTerkirimLokal(`${nip}|${kelas}|${jamKe}`);
+          filterDropdownJadwalGuru(nip);
+          document.getElementById('jurnal-materi').value = "";
+          document.getElementById('jurnal-catatan').value = "";
+          showToast(resData.message || "E-Jurnal KBM berhasil disimpan!", "success");
+        } else {
+          if (resData.status === 'duplicate') {
+            simpanJurnalTerkirimLokal(`${nip}|${kelas}|${jamKe}`);
+            filterDropdownJadwalGuru(nip);
+          }
+          showToast(resData.message || "Gagal menyimpan jurnal.", "error");
+        }
+      })
+      .catch(err => {
+        isSubmitting = false;
+        btnSubmit.disabled = false;
+        btnSubmit.innerHTML = teksAsli;
+        showToast("Gangguan koneksi jaringan saat mengirim jurnal.", "error");
       });
     }
 
