@@ -2074,10 +2074,17 @@
               <h4 class="text-xs font-extrabold text-slate-800 mt-1 truncate">${item.nama}</h4>
               <p class="text-[10px] text-slate-500">NISN: ${item.nisn} • (${item.lp})</p>
             </div>
-            <button type="button" onclick="editMasterSiswa(${item.rowNumber})"
-              class="shrink-0 px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-bold">
-              ✏️ Edit
-            </button>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="editMasterSiswa(${item.rowNumber})"
+                class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-bold">
+                ✏️ Edit
+              </button>
+              <button type="button" onclick="hapusMasterSiswa(${item.rowNumber}, '${item.nama.replace(/'/g, "")}', '${item.nisn.replace(/'/g, "")}')"
+                class="px-2 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[10px] font-bold"
+                title="Hapus permanen (hanya untuk salah input/duplikat)">
+                🗑️
+              </button>
+            </div>
           </div>
         `;
       }).join("");
@@ -2099,6 +2106,34 @@
       document.getElementById("btnSimpanSiswa").textContent = "💾 Simpan Perubahan Siswa";
       document.getElementById("btnBatalEditSiswa").classList.remove("hidden");
       document.getElementById("formMasterSiswa").scrollIntoView({ behavior: "smooth" });
+    }
+
+    async function hapusMasterSiswa(rowNumber, namaSiswa, nisnSiswa) {
+      const pesanKonfirmasi =
+        `PERINGATAN HAPUS PERMANEN!\n\n` +
+        `Nama: ${namaSiswa}\n` +
+        `NISN: ${nisnSiswa}\n\n` +
+        `Gunakan fitur ini HANYA untuk salah input/data ganda. Jika siswa lulus atau pindah, gunakan tombol Edit lalu ubah Status.\n\n` +
+        `Yakin ingin menghapus data siswa ini?`;
+      if (!confirm(pesanKonfirmasi)) return;
+
+      try {
+        const res = await panggilBackendTU({
+          action: "tu_siswa_hapus",
+          nip_operator: sesiOperator.nip,
+          pin_operator: sesiOperator.pin,
+          row_number: rowNumber
+        });
+        if (res.status === "success") {
+          tampilkanToast(res.message, "success");
+          resetFormSiswa();
+          muatMasterSiswa();
+        } else {
+          tampilkanToast(res.message, "error");
+        }
+      } catch (err) {
+        tampilkanToast("Gagal menghapus siswa: " + err.message, "error");
+      }
     }
 
     function resetFormSiswa() {
