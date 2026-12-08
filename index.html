@@ -1090,7 +1090,7 @@
       });
     }
 
-    function tampilkanJadwalKeBeranda(data) {
+  function tampilkanJadwalKeBeranda(data) {
       const labelHari = document.getElementById("nama-hari-ini");
       const listContainer = document.getElementById("list-guru-hari-ini");
       
@@ -1113,10 +1113,17 @@
           : `Jam ke-${item.jamKe}`;
         
         const namaTampil = (item.nama && item.nama !== "-") ? item.nama : (item.nip || "Guru/Staf");
-        const hasKelasMapel = (item.kelas && item.kelas !== "-" && item.mapel && item.mapel !== "-");
-        const infoSubjudul = hasKelasMapel
-          ? `${item.kelas} • ${item.mapel}`
-          : (item.kelas && item.kelas !== "-" ? `${item.kelas} • NIP: ${item.nip}` : `NIP: ${item.nip}`);
+        const adaKelas = item.kelas && item.kelas !== "-";
+        const adaMapel = item.mapel && item.mapel !== "-";
+        
+        let infoSubjudul = `NIP: ${item.nip}`;
+        if (adaKelas && adaMapel) {
+          infoSubjudul = (item.kelas.toLowerCase() === item.mapel.toLowerCase())
+            ? item.kelas
+            : `${item.kelas} • ${item.mapel}`;
+        } else if (adaKelas) {
+          infoSubjudul = item.kelas;
+        }
 
         const li = document.createElement("li");
         li.className = "flex justify-between items-center py-2.5 transition-all hover:bg-slate-100/50";
