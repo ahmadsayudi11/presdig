@@ -1111,17 +1111,19 @@
         const rentangJam = (item.sampaiJamKe && item.sampaiJamKe !== item.jamKe)
           ? `Jam ${item.jamKe}-${item.sampaiJamKe}`
           : `Jam ke-${item.jamKe}`;
+        
+        const namaTampil = (item.nama && item.nama !== "-") ? item.nama : (item.nip || "Guru/Staf");
         const hasKelasMapel = (item.kelas && item.kelas !== "-" && item.mapel && item.mapel !== "-");
-        const infoKelasMapel = hasKelasMapel
+        const infoSubjudul = hasKelasMapel
           ? `${item.kelas} • ${item.mapel}`
-          : `NIP: ${item.nip}`;
+          : (item.kelas && item.kelas !== "-" ? `${item.kelas} • NIP: ${item.nip}` : `NIP: ${item.nip}`);
 
         const li = document.createElement("li");
         li.className = "flex justify-between items-center py-2.5 transition-all hover:bg-slate-100/50";
         li.innerHTML = `
           <div class="flex flex-col min-w-0 pr-2">
-            <span class="text-slate-900 font-semibold truncate">${item.nama}</span>
-            <span class="text-[10px] text-slate-400 font-normal truncate">${infoKelasMapel}</span>
+            <span class="text-slate-900 font-bold truncate">${namaTampil}</span>
+            <span class="text-[10px] text-slate-500 font-medium truncate">${infoSubjudul}</span>
           </div>
           <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-50 text-brand-700 border border-brand-100">
             ${rentangJam}
