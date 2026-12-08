@@ -19,9 +19,7 @@
 </head>
 <body class="text-slate-800 pb-24">
 
-  <!-- ===================================================================== -->
-  <!-- HALAMAN LOGIN OPERATOR TU                                             -->
-  <!-- ===================================================================== -->
+  <!-- HALAMAN LOGIN OPERATOR TU -->
   <div id="loginView" class="min-h-screen flex flex-col justify-center px-5 py-8 bg-gradient-to-b from-purple-950 via-purple-900 to-slate-900 text-white">
     <div class="max-w-md w-full mx-auto">
       <div class="text-center mb-7">
@@ -67,12 +65,9 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- DASHBOARD UTAMA OPERATOR TU                                           -->
-  <!-- ===================================================================== -->
+  <!-- DASHBOARD UTAMA OPERATOR TU -->
   <div id="dashboardView" class="hidden max-w-2xl mx-auto">
 
-    <!-- Header Atas -->
     <header class="no-print sticky top-0 z-30 bg-purple-950 text-white px-4 py-3.5 shadow-md flex items-center justify-between">
       <div>
         <div class="flex items-center gap-2">
@@ -91,12 +86,9 @@
       </div>
     </header>
 
-    <!-- Toast Notifikasi Global -->
     <div id="toastBanner" class="no-print hidden fixed top-16 left-4 right-4 max-w-md mx-auto z-50 p-3.5 rounded-2xl shadow-xl text-xs font-semibold border"></div>
 
-    <!-- =================================================================== -->
-    <!-- TAB 1: PANTAU HARIAN & PIKET                                        -->
-    <!-- =================================================================== -->
+    <!-- TAB 1: PANTAU HARIAN & PIKET -->
     <section id="tabHarian" class="p-4 space-y-4">
       <div class="bg-gradient-to-r from-amber-500 to-orange-500 rounded-2xl p-4 text-white shadow-md space-y-3">
         <div>
@@ -168,9 +160,7 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- TAB 2: INPUT KETERANGAN NON-HADIR (IZIN / SAKIT / DINAS LUAR)       -->
-    <!-- =================================================================== -->
+    <!-- TAB 2: INPUT KETERANGAN NON-HADIR -->
     <section id="tabInput" class="hidden p-4 space-y-4">
       <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
         <div class="flex items-center gap-2.5 mb-3">
@@ -232,11 +222,8 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- TAB 3: MONITORING E-JURNAL KBM & REKAP SISWA (WALI KELAS & BK)      -->
-    <!-- =================================================================== -->
+    <!-- TAB 3: MONITORING E-JURNAL KBM & REKAP SISWA -->
     <section id="tabJurnal" class="hidden p-4 space-y-4">
-      <!-- Switcher 2 Sub-Tab: Log Sesi KBM vs Rekap Kehadiran Siswa -->
       <div class="grid grid-cols-2 gap-1.5 bg-slate-200/70 p-1 rounded-2xl">
         <button id="btnSubJurnalLog" onclick="switchSubJurnal('log')"
           class="py-2 rounded-xl bg-purple-800 text-white text-xs font-bold shadow-sm transition">
@@ -248,9 +235,6 @@
         </button>
       </div>
 
-      <!-- ================================================================= -->
-      <!-- SUB-PANEL 3A: LOG SESI MENGAJAR KBM                               -->
-      <!-- ================================================================= -->
       <div id="panelJurnalLog" class="space-y-4">
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
           <div class="flex items-center justify-between">
@@ -294,7 +278,6 @@
           </div>
         </div>
 
-        <!-- Ringkasan Statistik Jurnal -->
         <div class="grid grid-cols-3 gap-2">
           <div class="bg-purple-50 border border-purple-200 rounded-2xl p-2.5 text-center">
             <p class="text-[10px] font-bold text-purple-700">Sesi Terisi</p>
@@ -310,15 +293,11 @@
           </div>
         </div>
 
-        <!-- Daftar Jurnal KBM -->
         <div id="containerListJurnalTU" class="space-y-2.5">
           <div class="text-center py-10 text-xs text-slate-400">Memuat data E-Jurnal KBM...</div>
         </div>
       </div>
 
-      <!-- ================================================================= -->
-      <!-- SUB-PANEL 3B: REKAPITULASI KEHADIRAN SISWA PER KELAS & BULAN      -->
-      <!-- ================================================================= -->
       <div id="panelJurnalRekapSiswa" class="hidden space-y-4">
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
           <div class="flex items-center justify-between">
@@ -360,7 +339,6 @@
           </div>
         </div>
 
-        <!-- Ringkasan Kelas Terpilih -->
         <div class="grid grid-cols-4 gap-2">
           <div class="bg-purple-50 border border-purple-200 rounded-2xl p-2.5 text-center">
             <p class="text-[10px] font-bold text-purple-700">Hari Efektif</p>
@@ -380,16 +358,13 @@
           </div>
         </div>
 
-        <!-- Daftar Matriks Kehadiran Siswa -->
         <div id="containerRekapSiswaKelas" class="space-y-2.5">
           <div class="text-center py-10 text-xs text-slate-400">Memuat rekapitulasi siswa per kelas...</div>
         </div>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- TAB 4: REKAP BULANAN & UNDUH LAPORAN KEHADIRAN GURU                 -->
-    <!-- =================================================================== -->
+    <!-- TAB 4: REKAP BULANAN -->
     <section id="tabBulanan" class="hidden p-4 space-y-4 print-area">
       <div class="no-print bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
         <div class="flex items-center justify-between gap-2">
@@ -430,24 +405,28 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- TAB 5: MASTER DATA & PENGATURAN SISTEM (JADWAL, SISWA, STAF, PIN)   -->
+    <!-- TAB 5: MASTER DATA & PENGATURAN SISTEM (5 SUB-MENU TERMASUK AGENDA) -->
     <!-- =================================================================== -->
     <section id="tabMaster" class="hidden p-4 space-y-4">
-      <div class="grid grid-cols-4 gap-1.5 bg-slate-200/70 p-1 rounded-2xl">
+      <div class="grid grid-cols-5 gap-1 bg-slate-200/70 p-1 rounded-2xl">
         <button id="btnSubMasterJadwal" onclick="switchSubMaster('jadwal')"
-          class="py-2 rounded-xl bg-purple-800 text-white text-[11px] font-bold shadow-sm transition">
+          class="py-2 rounded-xl bg-purple-800 text-white text-[10px] font-bold shadow-sm transition">
           🗓️ Jadwal
         </button>
+        <button id="btnSubMasterAgenda" onclick="switchSubMaster('agenda')"
+          class="py-2 rounded-xl text-slate-600 text-[10px] font-bold transition">
+          📢 Agenda
+        </button>
         <button id="btnSubMasterSiswa" onclick="switchSubMaster('siswa')"
-          class="py-2 rounded-xl text-slate-600 text-[11px] font-bold transition">
+          class="py-2 rounded-xl text-slate-600 text-[10px] font-bold transition">
           🎓 Siswa
         </button>
         <button id="btnSubMasterStaff" onclick="switchSubMaster('staff')"
-          class="py-2 rounded-xl text-slate-600 text-[11px] font-bold transition">
-          👨‍🏫 Guru/Staf
+          class="py-2 rounded-xl text-slate-600 text-[10px] font-bold transition">
+          👨‍🏫 Staf
         </button>
         <button id="btnSubMasterSistem" onclick="switchSubMaster('sistem')"
-          class="py-2 rounded-xl text-slate-600 text-[11px] font-bold transition">
+          class="py-2 rounded-xl text-slate-600 text-[10px] font-bold transition">
           🔐 Sistem
         </button>
       </div>
@@ -550,6 +529,102 @@
 
         <div id="containerMasterJadwal" class="space-y-2">
           <div class="text-center py-8 text-xs text-slate-400">Memuat daftar jadwal guru...</div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- SUB-PANEL BARU: MODE AGENDA GLOBAL SEKOLAH                        -->
+      <!-- ================================================================= -->
+      <div id="panelMasterAgenda" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-base">📢</span>
+              <div>
+                <h3 id="judulFormAgenda" class="text-sm font-extrabold text-slate-800">Tambah Mode Agenda Global</h3>
+                <p class="text-[11px] text-slate-500">Tampil otomatis sebagai spanduk &amp; penyesuaian jam di beranda guru</p>
+              </div>
+            </div>
+            <button type="button" id="btnBatalEditAgenda" onclick="resetFormAgenda()" class="hidden px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-bold">
+              Batal Edit
+            </button>
+          </div>
+
+          <form id="formMasterAgenda" class="space-y-3 text-xs">
+            <input type="hidden" id="agendaRowNumber" value="0" />
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Kegiatan / Judul Agenda</label>
+              <input type="text" id="agendaJudul" required placeholder="Contoh: Rapat Kerja Awal Semester / Upacara Hari Guru"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-bold outline-none focus:border-purple-700" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Jenis Agenda</label>
+                <select id="agendaJenis" onchange="toggleInputJamAgenda()" required
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-semibold outline-none focus:border-purple-700">
+                  <option value="KEGIATAN">🏫 Kegiatan Sekolah (Jam Khusus)</option>
+                  <option value="RAPAT">🤝 Rapat Dinas / Workshop</option>
+                  <option value="LIBUR">🗓️ Hari Libur / Non-KBM</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Status Publikasi</label>
+                <select id="agendaStatus" required
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-semibold outline-none focus:border-purple-700">
+                  <option value="Aktif">✅ Aktif (Tampil di Beranda)</option>
+                  <option value="Nonaktif">⏸️ Nonaktif / Arsip</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Tanggal Mulai</label>
+                <input type="date" id="agendaTglMulai" required
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold bg-slate-50 outline-none focus:border-purple-700" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Tanggal Selesai</label>
+                <input type="date" id="agendaTglSelesai" required
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold bg-slate-50 outline-none focus:border-purple-700" />
+              </div>
+            </div>
+
+            <div id="boxJamAgendaGlobal" class="grid grid-cols-2 gap-2 bg-amber-50/70 p-3 rounded-xl border border-amber-200">
+              <div>
+                <label class="block text-[11px] font-bold text-amber-900 mb-1">Penyesuaian Jam Masuk</label>
+                <input type="time" id="agendaJamMasuk" value="07:00"
+                  class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white font-bold outline-none focus:border-purple-700" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-amber-900 mb-1">Penyesuaian Jam Pulang</label>
+                <input type="time" id="agendaJamPulang" value="13:00"
+                  class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white font-bold outline-none focus:border-purple-700" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Instruksi / Keterangan Tambahan</label>
+              <textarea id="agendaKeterangan" rows="2" placeholder="Contoh: Seluruh guru dan staf wajib hadir di aula utama memakai seragam batik..."
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 font-medium outline-none focus:border-purple-700"></textarea>
+            </div>
+
+            <button type="submit" id="btnSimpanAgenda"
+              class="w-full py-3 rounded-xl bg-purple-800 hover:bg-purple-900 text-white font-bold shadow-sm transition">
+              💾 Simpan &amp; Terbitkan Agenda Global
+            </button>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm flex items-center justify-between">
+          <h4 class="text-xs font-extrabold text-slate-700">Daftar Agenda Global (<span id="countAgendaList">0</span>)</h4>
+          <button onclick="muatMasterAgenda()" class="text-[11px] font-bold text-purple-700 hover:underline">🔄 Refresh</button>
+        </div>
+
+        <div id="containerMasterAgenda" class="space-y-2">
+          <div class="text-center py-8 text-xs text-slate-400">Memuat daftar agenda global...</div>
         </div>
       </div>
 
@@ -733,7 +808,7 @@
         </div>
       </div>
 
-      <!-- SUB-PANEL D: PENGATURAN SISTEM & GANTI PIN OPERATOR TU -->
+      <!-- SUB-PANEL D: PENGATURAN SISTEM & GANTI PIN -->
       <div id="panelMasterSistem" class="hidden space-y-4">
         <div class="bg-white rounded-2xl p-4 border border-rose-200 shadow-sm space-y-3">
           <div class="flex items-center gap-2.5">
@@ -827,13 +902,10 @@
         </div>
       </div>
 
-      <!-- Datalist Saran Nama Kelas Konsisten -->
       <datalist id="datalistKelasMaster"></datalist>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- BOTTOM NAVIGATION BAR (5 MENU OPERATOR TU & KURIKULUM)              -->
-    <!-- =================================================================== -->
+    <!-- BOTTOM NAVIGATION BAR -->
     <nav class="no-print fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 shadow-lg z-40">
       <div class="max-w-2xl mx-auto grid grid-cols-5">
         <button onclick="pindahTab('harian')" id="navHarian" class="py-2.5 flex flex-col items-center justify-center text-purple-800 font-extrabold border-t-2 border-purple-800">
@@ -860,9 +932,7 @@
     </nav>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL PREVIEW FOTO PRESENSI (TANPA MEMBUKA GOOGLE DRIVE)              -->
-  <!-- ===================================================================== -->
+  <!-- MODAL PREVIEW FOTO PRESENSI -->
   <div id="modalPreviewFoto" onclick="if(event.target===this) tutupModalFoto()"
     class="no-print fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 flex flex-col max-h-[90vh]">
@@ -933,6 +1003,7 @@
       rincianLog: []
     };
     let masterJadwalCache = [];
+    let masterAgendaCache = [];
     let masterSiswaCache = [];
     let masterStaffListCache = [];
     let daftarKelasUnik = [];
@@ -942,11 +1013,14 @@
       const yyyy = now.getFullYear();
       const mm = String(now.getMonth() + 1).padStart(2, '0');
       const dd = String(now.getDate()).padStart(2, '0');
-      document.getElementById("filterTanggalHarian").value = `${yyyy}-${mm}-${dd}`;
+      const todayStr = `${yyyy}-${mm}-${dd}`;
+      document.getElementById("filterTanggalHarian").value = todayStr;
       document.getElementById("filterBulanRekap").value = `${yyyy}-${mm}`;
-      document.getElementById("jurnalFilterTanggal").value = `${yyyy}-${mm}-${dd}`;
+      document.getElementById("jurnalFilterTanggal").value = todayStr;
       document.getElementById("jurnalFilterBulan").value = `${yyyy}-${mm}`;
       document.getElementById("rekapSiswaFilterBulan").value = `${yyyy}-${mm}`;
+      document.getElementById("agendaTglMulai").value = todayStr;
+      document.getElementById("agendaTglSelesai").value = todayStr;
     }
 
     function tampilkanToast(pesan, tipe = "success") {
@@ -971,9 +1045,6 @@
       return await res.json();
     }
 
-    // =========================================================================
-    // EKSTRAKSI ID GOOGLE DRIVE & MODAL PREVIEW FOTO
-    // =========================================================================
     function ekstrakDriveFileId(url) {
       if (!url) return null;
       const matchPath = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
@@ -1136,9 +1207,6 @@
       }
     }
 
-    // =========================================================================
-    // NAVIGASI TAB BAWAH (5 MENU)
-    // =========================================================================
     function pindahTab(namaTab) {
       const tabs = ["tabHarian", "tabInput", "tabJurnal", "tabBulanan", "tabMaster"];
       const navs = ["navHarian", "navInput", "navJurnal", "navBulanan", "navMaster"];
@@ -1178,7 +1246,7 @@
     }
 
     // =========================================================================
-    // TAB 1: PANTAU HARIAN & PIKET (2 MODE)
+    // TAB 1: PANTAU HARIAN & PIKET
     // =========================================================================
     async function muatDataHarian() {
       const tgl = document.getElementById("filterTanggalHarian").value;
@@ -1366,7 +1434,7 @@
     });
 
     // =========================================================================
-    // TAB 3: MONITORING E-JURNAL KBM & REKAP SISWA PER KELAS (WALI KELAS & BK)
+    // TAB 3: MONITORING E-JURNAL KBM & REKAP SISWA
     // =========================================================================
     function switchSubJurnal(sub) {
       const btnLog = document.getElementById("btnSubJurnalLog");
@@ -1486,7 +1554,6 @@
       }).join("");
     }
 
-    // --- LOGIKA REKAPITULASI KEHADIRAN SISWA PER KELAS & BULAN ---
     async function muatRekapSiswaKelas() {
       const bulan = document.getElementById("rekapSiswaFilterBulan").value;
       const container = document.getElementById("containerRekapSiswaKelas");
@@ -1539,7 +1606,6 @@
       }
 
       const sumber = window._jurnalBulananSiswaCache || { jurnal: [], siswaTidakHadir: [] };
-
       const jurnalKelas = sumber.jurnal.filter(j => j.kelas.toUpperCase() === kelasTerpilih.toUpperCase());
       const tanggalEfektifSet = new Set(jurnalKelas.map(j => j.tanggal));
       const totalHariEfektif = tanggalEfektifSet.size;
@@ -1587,52 +1653,30 @@
           else if (info.ket === "I") cntI++;
           else if (info.ket === "A") cntA++;
 
-          daftarTanggalSIA.push({
-            tanggal: tgl,
-            ket: info.ket,
-            detail: info.detail.join(", ")
-          });
-
+          daftarTanggalSIA.push({ tanggal: tgl, ket: info.ket, detail: info.detail.join(", ") });
           rincianLogExcel.push({
-            nisn: s.nisn,
-            nama: s.nama,
-            kelas: kelasTerpilih,
-            tanggal: tgl,
+            nisn: s.nisn, nama: s.nama, kelas: kelasTerpilih, tanggal: tgl,
             statusHarian: info.ket === "A" ? "Alpa (A)" : (info.ket === "S" ? "Sakit (S)" : "Izin (I)"),
             rincianMapel: info.detail.join("; ")
           });
         });
 
-        sumS += cntS;
-        sumI += cntI;
-        sumA += cntA;
+        sumS += cntS; sumI += cntI; sumA += cntA;
 
         const totalAbsenHari = cntS + cntI + cntA;
         const hariHadir = Math.max(0, totalHariEfektif - totalAbsenHari);
-        const persenHadir = totalHariEfektif > 0
-          ? Math.round((hariHadir / totalHariEfektif) * 100)
-          : 100;
+        const persenHadir = totalHariEfektif > 0 ? Math.round((hariHadir / totalHariEfektif) * 100) : 100;
 
         matriksLengkap.push({
-          no: idx + 1,
-          nisn: s.nisn,
-          nama: s.nama,
-          lp: s.lp,
-          hadir: hariHadir,
-          sakit: cntS,
-          izin: cntI,
-          alpa: cntA,
-          persen: persenHadir,
-          daftarTanggalSIA: daftarTanggalSIA
+          no: idx + 1, nisn: s.nisn, nama: s.nama, lp: s.lp,
+          hadir: hariHadir, sakit: cntS, izin: cntI, alpa: cntA,
+          persen: persenHadir, daftarTanggalSIA: daftarTanggalSIA
         });
       });
 
       rekapSiswaBulananCache = {
-        kelas: kelasTerpilih,
-        bulan: bulan,
-        hariEfektif: totalHariEfektif,
-        matriks: matriksLengkap,
-        rincianLog: rincianLogExcel
+        kelas: kelasTerpilih, bulan: bulan, hariEfektif: totalHariEfektif,
+        matriks: matriksLengkap, rincianLog: rincianLogExcel
       };
 
       document.getElementById("statRekapHariEfektif").textContent = totalHariEfektif;
@@ -1652,13 +1696,8 @@
       container.innerHTML = filtered.map(item => {
         const isRawanBK = item.alpa >= 3;
         const borderCard = isRawanBK ? "border-rose-300 bg-rose-50/30" : "border-slate-200 bg-white";
-        const badgePersen = item.persen >= 90
-          ? "bg-emerald-100 text-emerald-800"
-          : (item.persen >= 75 ? "bg-amber-100 text-amber-800" : "bg-rose-100 text-rose-800");
-
-        const badgeBK = isRawanBK
-          ? `<span class="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[9px] font-extrabold">⚠️ Alpa &ge; 3 (BK)</span>`
-          : "";
+        const badgePersen = item.persen >= 90 ? "bg-emerald-100 text-emerald-800" : (item.persen >= 75 ? "bg-amber-100 text-amber-800" : "bg-rose-100 text-rose-800");
+        const badgeBK = isRawanBK ? `<span class="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[9px] font-extrabold">⚠️ Alpa &ge; 3 (BK)</span>` : "";
 
         const rincianHtml = item.daftarTanggalSIA.length > 0
           ? `<details class="mt-2.5 pt-2 border-t border-slate-100">
@@ -1669,9 +1708,7 @@
                  ${item.daftarTanggalSIA.map(d => {
                    const warnaKet = d.ket === "A" ? "text-rose-700 bg-rose-50 border-rose-200"
                                   : (d.ket === "S" ? "text-amber-800 bg-amber-50 border-amber-200" : "text-sky-800 bg-sky-50 border-sky-200");
-                   return `<div class="p-1.5 rounded-lg border ${warnaKet} text-[10px]">
-                             <strong>${d.tanggal} [${d.ket}]</strong> &bull; ${d.detail}
-                           </div>`;
+                   return `<div class="p-1.5 rounded-lg border ${warnaKet} text-[10px]"><strong>${d.tanggal} [${d.ket}]</strong> &bull; ${d.detail}</div>`;
                  }).join("")}
                </div>
              </details>`
@@ -1687,28 +1724,13 @@
                 </div>
                 <p class="text-[10px] text-slate-400 mt-0.5">NISN: ${item.nisn} &bull; (${item.lp})</p>
               </div>
-              <span class="px-2.5 py-1 rounded-lg ${badgePersen} text-[11px] font-extrabold shrink-0">
-                ${item.persen}% Hadir
-              </span>
+              <span class="px-2.5 py-1 rounded-lg ${badgePersen} text-[11px] font-extrabold shrink-0">${item.persen}% Hadir</span>
             </div>
-
             <div class="grid grid-cols-4 gap-1.5 mt-2.5 text-center">
-              <div class="bg-emerald-50 rounded-xl py-1.5">
-                <p class="text-[9px] text-emerald-700 font-bold">Hadir</p>
-                <p class="text-xs font-extrabold text-emerald-900">${item.hadir} hr</p>
-              </div>
-              <div class="bg-amber-50 rounded-xl py-1.5">
-                <p class="text-[9px] text-amber-700 font-bold">Sakit (S)</p>
-                <p class="text-xs font-extrabold text-amber-900">${item.sakit}</p>
-              </div>
-              <div class="bg-sky-50 rounded-xl py-1.5">
-                <p class="text-[9px] text-sky-700 font-bold">Izin (I)</p>
-                <p class="text-xs font-extrabold text-sky-900">${item.izin}</p>
-              </div>
-              <div class="bg-rose-50 rounded-xl py-1.5">
-                <p class="text-[9px] text-rose-700 font-bold">Alpa (A)</p>
-                <p class="text-xs font-extrabold text-rose-900">${item.alpa}</p>
-              </div>
+              <div class="bg-emerald-50 rounded-xl py-1.5"><p class="text-[9px] text-emerald-700 font-bold">Hadir</p><p class="text-xs font-extrabold text-emerald-900">${item.hadir} hr</p></div>
+              <div class="bg-amber-50 rounded-xl py-1.5"><p class="text-[9px] text-amber-700 font-bold">Sakit (S)</p><p class="text-xs font-extrabold text-amber-900">${item.sakit}</p></div>
+              <div class="bg-sky-50 rounded-xl py-1.5"><p class="text-[9px] text-sky-700 font-bold">Izin (I)</p><p class="text-xs font-extrabold text-sky-900">${item.izin}</p></div>
+              <div class="bg-rose-50 rounded-xl py-1.5"><p class="text-[9px] text-rose-700 font-bold">Alpa (A)</p><p class="text-xs font-extrabold text-rose-900">${item.alpa}</p></div>
             </div>
             ${rincianHtml}
           </div>
@@ -1749,61 +1771,16 @@
       ];
 
       data.matriks.forEach(m => {
-        const catatanBK = m.alpa >= 3
-          ? `Perlu Tindak Lanjut BK (Alpa ${m.alpa} Hari)`
-          : (m.persen < 80 ? "Perlu Perhatian Wali Kelas" : "Baik");
-
-        aoaMatriks.push([
-          m.no, String(m.nisn), m.nama, m.lp, m.hadir, m.sakit, m.izin, m.alpa, `${m.persen}%`, catatanBK
-        ]);
+        const catatanBK = m.alpa >= 3 ? `Perlu Tindak Lanjut BK (Alpa ${m.alpa} Hari)` : (m.persen < 80 ? "Perlu Perhatian Wali Kelas" : "Baik");
+        aoaMatriks.push([m.no, String(m.nisn), m.nama, m.lp, m.hadir, m.sakit, m.izin, m.alpa, `${m.persen}%`, catatanBK]);
       });
 
       const ws1 = XLSX.utils.aoa_to_sheet(aoaMatriks);
       ws1["A1"].s = { font: { name: "Calibri", sz: 13, bold: true, color: { rgb: "1E1B4B" } } };
       ws1["A2"].s = { font: { name: "Calibri", sz: 10, italic: true, color: { rgb: "475569" } } };
-
-      for (let c = 0; c < 10; c++) {
-        const ref = XLSX.utils.encode_cell({ r: 3, c });
-        if (ws1[ref]) ws1[ref].s = styleHeader;
-      }
-
-      for (let i = 0; i < data.matriks.length; i++) {
-        const r = 4 + i;
-        const m = data.matriks[i];
-        const rowFill = m.alpa >= 3
-          ? { fgColor: { rgb: "FFE4E6" } }
-          : (i % 2 === 1 ? { fgColor: { rgb: "F8FAFC" } } : { fgColor: { rgb: "FFFFFF" } });
-
-        for (let c = 0; c < 10; c++) {
-          const ref = XLSX.utils.encode_cell({ r, c });
-          if (!ws1[ref]) continue;
-          if (c === 1) ws1[ref].t = "s";
-
-          ws1[ref].s = {
-            font: {
-              name: "Calibri",
-              sz: 11,
-              bold: (c === 2 || (c === 7 && m.alpa >= 3)),
-              color: { rgb: (m.alpa >= 3 && (c === 7 || c === 9)) ? "BE123C" : "0F172A" }
-            },
-            fill: rowFill,
-            border: borderTipis,
-            alignment: {
-              vertical: "center",
-              horizontal: (c === 2 || c === 9) ? "left" : "center"
-            }
-          };
-        }
-      }
-
-      ws1["!merges"] = [
-        { s: { r: 0, c: 0 }, e: { r: 0, c: 9 } },
-        { s: { r: 1, c: 0 }, e: { r: 1, c: 9 } }
-      ];
-      ws1["!cols"] = [
-        { wch: 5 }, { wch: 15 }, { wch: 30 }, { wch: 6 },
-        { wch: 13 }, { wch: 10 }, { wch: 10 }, { wch: 10 }, { wch: 14 }, { wch: 32 }
-      ];
+      for (let c = 0; c < 10; c++) { const ref = XLSX.utils.encode_cell({ r: 3, c }); if (ws1[ref]) ws1[ref].s = styleHeader; }
+      ws1["!merges"] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 9 } }, { s: { r: 1, c: 0 }, e: { r: 1, c: 9 } }];
+      ws1["!cols"] = [{ wch: 5 }, { wch: 15 }, { wch: 30 }, { wch: 6 }, { wch: 13 }, { wch: 10 }, { wch: 10 }, { wch: 10 }, { wch: 14 }, { wch: 32 }];
       XLSX.utils.book_append_sheet(wb, ws1, `Rekap_${data.kelas.replace(/\s+/g, "_")}`);
 
       const aoaLog = [
@@ -1812,30 +1789,15 @@
         [],
         ["No", "Tanggal", "NISN", "Nama Siswa", "Status Harian", "Mata Pelajaran Terkait"]
       ];
-
-      data.rincianLog.forEach((lg, idx) => {
-        aoaLog.push([
-          idx + 1, lg.tanggal, String(lg.nisn), lg.nama, lg.statusHarian, lg.rincianMapel
-        ]);
-      });
-
+      data.rincianLog.forEach((lg, idx) => aoaLog.push([idx + 1, lg.tanggal, String(lg.nisn), lg.nama, lg.statusHarian, lg.rincianMapel]));
       const ws2 = XLSX.utils.aoa_to_sheet(aoaLog);
       ws2["A1"].s = { font: { name: "Calibri", sz: 13, bold: true, color: { rgb: "1E1B4B" } } };
-      for (let c = 0; c < 6; c++) {
-        const ref = XLSX.utils.encode_cell({ r: 3, c });
-        if (ws2[ref]) ws2[ref].s = styleHeader;
-      }
-      ws2["!merges"] = [
-        { s: { r: 0, c: 0 }, e: { r: 0, c: 5 } },
-        { s: { r: 1, c: 0 }, e: { r: 1, c: 5 } }
-      ];
-      ws2["!cols"] = [
-        { wch: 5 }, { wch: 14 }, { wch: 15 }, { wch: 28 }, { wch: 15 }, { wch: 42 }
-      ];
+      for (let c = 0; c < 6; c++) { const ref = XLSX.utils.encode_cell({ r: 3, c }); if (ws2[ref]) ws2[ref].s = styleHeader; }
+      ws2["!merges"] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 5 } }, { s: { r: 1, c: 0 }, e: { r: 1, c: 5 } }];
+      ws2["!cols"] = [{ wch: 5 }, { wch: 14 }, { wch: 15 }, { wch: 28 }, { wch: 15 }, { wch: 42 }];
       XLSX.utils.book_append_sheet(wb, ws2, "Rincian_Tanggal_SIA");
 
-      const namaFileKelas = data.kelas.replace(/\s+/g, "_");
-      XLSX.writeFile(wb, `Rekap_Kehadiran_Siswa_${namaFileKelas}_${data.bulan}.xlsx`);
+      XLSX.writeFile(wb, `Rekap_Kehadiran_Siswa_${data.kelas.replace(/\s+/g, "_")}_${data.bulan}.xlsx`);
     }
 
     function unduhExcelJurnalKBM() {
@@ -1849,23 +1811,10 @@
       }
 
       const mode = document.getElementById("jurnalModeFilter").value;
-      const labelPeriode = mode === "harian"
-        ? document.getElementById("jurnalFilterTanggal").value
-        : document.getElementById("jurnalFilterBulan").value;
-
+      const labelPeriode = mode === "harian" ? document.getElementById("jurnalFilterTanggal").value : document.getElementById("jurnalFilterBulan").value;
       const wb = XLSX.utils.book_new();
-      const borderTipis = {
-        top: { style: "thin", color: { rgb: "334155" } },
-        bottom: { style: "thin", color: { rgb: "334155" } },
-        left: { style: "thin", color: { rgb: "334155" } },
-        right: { style: "thin", color: { rgb: "334155" } }
-      };
-      const styleHeader = {
-        font: { name: "Calibri", sz: 11, bold: true, color: { rgb: "FFFFFF" } },
-        fill: { fgColor: { rgb: "4C1D95" } },
-        border: borderTipis,
-        alignment: { vertical: "center", horizontal: "center", wrapText: true }
-      };
+      const borderTipis = { top: { style: "thin", color: { rgb: "334155" } }, bottom: { style: "thin", color: { rgb: "334155" } }, left: { style: "thin", color: { rgb: "334155" } }, right: { style: "thin", color: { rgb: "334155" } } };
+      const styleHeader = { font: { name: "Calibri", sz: 11, bold: true, color: { rgb: "FFFFFF" } }, fill: { fgColor: { rgb: "4C1D95" } }, border: borderTipis, alignment: { vertical: "center", horizontal: "center", wrapText: true } };
 
       const aoaJurnal = [
         ["LAPORAN E-JURNAL KEGIATAN BELAJAR MENGAJAR (KBM) - SMK MIFTAHUL HIKMAH"],
@@ -1873,25 +1822,13 @@
         [],
         ["No", "Tanggal", "Kelas", "Jam Ke", "Mata Pelajaran", "Nama Guru", "Materi Pokok", "Catatan Kelas", "Hadir", "S/I/A", "Rincian Siswa Tidak Hadir"]
       ];
-
-      dataJurnalCache.jurnal.forEach((j, idx) => {
-        aoaJurnal.push([
-          idx + 1, j.tanggal, j.kelas, j.jamKe, j.mapel, j.namaGuru,
-          j.materi, j.catatan, j.jmlHadir, j.jmlTidakHadir, j.rincianTidakHadir
-        ]);
-      });
+      dataJurnalCache.jurnal.forEach((j, idx) => aoaJurnal.push([idx + 1, j.tanggal, j.kelas, j.jamKe, j.mapel, j.namaGuru, j.materi, j.catatan, j.jmlHadir, j.jmlTidakHadir, j.rincianTidakHadir]));
 
       const ws1 = XLSX.utils.aoa_to_sheet(aoaJurnal);
       ws1["A1"].s = { font: { name: "Calibri", sz: 13, bold: true, color: { rgb: "1E1B4B" } } };
-      for (let c = 0; c < 11; c++) {
-        const ref = XLSX.utils.encode_cell({ r: 3, c });
-        if (ws1[ref]) ws1[ref].s = styleHeader;
-      }
+      for (let c = 0; c < 11; c++) { const ref = XLSX.utils.encode_cell({ r: 3, c }); if (ws1[ref]) ws1[ref].s = styleHeader; }
       ws1["!merges"] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 10 } }, { s: { r: 1, c: 0 }, e: { r: 1, c: 10 } }];
-      ws1["!cols"] = [
-        { wch: 5 }, { wch: 13 }, { wch: 13 }, { wch: 10 }, { wch: 24 },
-        { wch: 24 }, { wch: 34 }, { wch: 22 }, { wch: 8 }, { wch: 8 }, { wch: 32 }
-      ];
+      ws1["!cols"] = [{ wch: 5 }, { wch: 13 }, { wch: 13 }, { wch: 10 }, { wch: 24 }, { wch: 24 }, { wch: 34 }, { wch: 22 }, { wch: 8 }, { wch: 8 }, { wch: 32 }];
       XLSX.utils.book_append_sheet(wb, ws1, "Jurnal_KBM");
 
       const aoaSiswa = [
@@ -1900,31 +1837,20 @@
         [],
         ["No", "Tanggal", "Kelas", "Jam Ke", "Mata Pelajaran", "NISN", "Nama Siswa", "Keterangan", "Guru Pengajar"]
       ];
-
-      dataJurnalCache.siswaTidakHadir.forEach((s, idx) => {
-        aoaSiswa.push([
-          idx + 1, s.tanggal, s.kelas, s.jamKe, s.mapel, String(s.nisn), s.namaSiswa, s.keterangan, s.namaGuru
-        ]);
-      });
+      dataJurnalCache.siswaTidakHadir.forEach((s, idx) => aoaSiswa.push([idx + 1, s.tanggal, s.kelas, s.jamKe, s.mapel, String(s.nisn), s.namaSiswa, s.keterangan, s.namaGuru]));
 
       const ws2 = XLSX.utils.aoa_to_sheet(aoaSiswa);
       ws2["A1"].s = { font: { name: "Calibri", sz: 13, bold: true, color: { rgb: "1E1B4B" } } };
-      for (let c = 0; c < 9; c++) {
-        const ref = XLSX.utils.encode_cell({ r: 3, c });
-        if (ws2[ref]) ws2[ref].s = styleHeader;
-      }
+      for (let c = 0; c < 9; c++) { const ref = XLSX.utils.encode_cell({ r: 3, c }); if (ws2[ref]) ws2[ref].s = styleHeader; }
       ws2["!merges"] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 8 } }, { s: { r: 1, c: 0 }, e: { r: 1, c: 8 } }];
-      ws2["!cols"] = [
-        { wch: 5 }, { wch: 13 }, { wch: 13 }, { wch: 10 }, { wch: 24 },
-        { wch: 15 }, { wch: 28 }, { wch: 14 }, { wch: 24 }
-      ];
+      ws2["!cols"] = [{ wch: 5 }, { wch: 13 }, { wch: 13 }, { wch: 10 }, { wch: 24 }, { wch: 15 }, { wch: 28 }, { wch: 14 }, { wch: 24 }];
       XLSX.utils.book_append_sheet(wb, ws2, "Siswa_Tidak_Hadir");
 
       XLSX.writeFile(wb, `Laporan_EJurnal_KBM_SMK_${labelPeriode}.xlsx`);
     }
 
     // =========================================================================
-    // TAB 4: REKAP BULANAN & EXPORT EXCEL RINCI + RINGKAS (.XLSX)
+    // TAB 4: REKAP BULANAN
     // =========================================================================
     async function muatDataBulanan() {
       const bulan = document.getElementById("filterBulanRekap").value;
@@ -1976,22 +1902,10 @@
             </span>
           </div>
           <div class="grid grid-cols-4 gap-1.5 mt-3 text-center">
-            <div class="bg-emerald-50 rounded-xl py-1.5">
-              <p class="text-[9px] text-emerald-700 font-bold">Tepat</p>
-              <p class="text-xs font-extrabold text-emerald-900">${item.tepatWaktu}</p>
-            </div>
-            <div class="bg-amber-50 rounded-xl py-1.5">
-              <p class="text-[9px] text-amber-700 font-bold">Telat</p>
-              <p class="text-xs font-extrabold text-amber-900">${item.jmlTerlambat}x (${item.menitTerlambat}m)</p>
-            </div>
-            <div class="bg-sky-50 rounded-xl py-1.5">
-              <p class="text-[9px] text-sky-700 font-bold">Izin/DL</p>
-              <p class="text-xs font-extrabold text-sky-900">${item.jmlIzin}</p>
-            </div>
-            <div class="bg-rose-50 rounded-xl py-1.5">
-              <p class="text-[9px] text-rose-700 font-bold">Sakit</p>
-              <p class="text-xs font-extrabold text-rose-900">${item.jmlSakit}</p>
-            </div>
+            <div class="bg-emerald-50 rounded-xl py-1.5"><p class="text-[9px] text-emerald-700 font-bold">Tepat</p><p class="text-xs font-extrabold text-emerald-900">${item.tepatWaktu}</p></div>
+            <div class="bg-amber-50 rounded-xl py-1.5"><p class="text-[9px] text-amber-700 font-bold">Telat</p><p class="text-xs font-extrabold text-amber-900">${item.jmlTerlambat}x (${item.menitTerlambat}m)</p></div>
+            <div class="bg-sky-50 rounded-xl py-1.5"><p class="text-[9px] text-sky-700 font-bold">Izin/DL</p><p class="text-xs font-extrabold text-sky-900">${item.jmlIzin}</p></div>
+            <div class="bg-rose-50 rounded-xl py-1.5"><p class="text-[9px] text-rose-700 font-bold">Sakit</p><p class="text-xs font-extrabold text-rose-900">${item.jmlSakit}</p></div>
           </div>
         </div>
       `).join("");
@@ -2010,57 +1924,20 @@
       const bulan = document.getElementById("filterBulanRekap").value;
       const waktuCetak = new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" });
       const wb = XLSX.utils.book_new();
-
-      const borderTipis = {
-        top: { style: "thin", color: { rgb: "334155" } },
-        bottom: { style: "thin", color: { rgb: "334155" } },
-        left: { style: "thin", color: { rgb: "334155" } },
-        right: { style: "thin", color: { rgb: "334155" } }
-      };
-
-      const styleJudul = {
-        font: { name: "Calibri", sz: 14, bold: true, color: { rgb: "1E1B4B" } },
-        alignment: { vertical: "center", horizontal: "left" }
-      };
-
-      const styleSubjudul = {
-        font: { name: "Calibri", sz: 10, italic: true, color: { rgb: "475569" } },
-        alignment: { vertical: "center", horizontal: "left" }
-      };
-
-      const styleHeader = {
-        font: { name: "Calibri", sz: 11, bold: true, color: { rgb: "FFFFFF" } },
-        fill: { fgColor: { rgb: "4C1D95" } },
-        border: borderTipis,
-        alignment: { vertical: "center", horizontal: "center", wrapText: true }
-      };
-
-      const styleTotal = {
-        font: { name: "Calibri", sz: 11, bold: true, color: { rgb: "1E1B4B" } },
-        fill: { fgColor: { rgb: "EDE9FE" } },
-        border: borderTipis,
-        alignment: { vertical: "center", horizontal: "center" }
-      };
+      const borderTipis = { top: { style: "thin", color: { rgb: "334155" } }, bottom: { style: "thin", color: { rgb: "334155" } }, left: { style: "thin", color: { rgb: "334155" } }, right: { style: "thin", color: { rgb: "334155" } } };
+      const styleJudul = { font: { name: "Calibri", sz: 14, bold: true, color: { rgb: "1E1B4B" } }, alignment: { vertical: "center", horizontal: "left" } };
+      const styleSubjudul = { font: { name: "Calibri", sz: 10, italic: true, color: { rgb: "475569" } }, alignment: { vertical: "center", horizontal: "left" } };
+      const styleHeader = { font: { name: "Calibri", sz: 11, bold: true, color: { rgb: "FFFFFF" } }, fill: { fgColor: { rgb: "4C1D95" } }, border: borderTipis, alignment: { vertical: "center", horizontal: "center", wrapText: true } };
+      const styleTotal = { font: { name: "Calibri", sz: 11, bold: true, color: { rgb: "1E1B4B" } }, fill: { fgColor: { rgb: "EDE9FE" } }, border: borderTipis, alignment: { vertical: "center", horizontal: "center" } };
 
       const aoaRincian = [
         ["RINCIAN KEHADIRAN & KETERLAMBATAN GURU - SMK MIFTAHUL HIKMAH"],
         [`Periode Bulan: ${bulan}  |  Diunduh: ${waktuCetak} WIB`],
         [],
-        [
-          "No", "Nama", "Tgl Absen", "Waktu/Jam", "Status Kehadiran",
-          "Menit Keterlambatan", "Total Menit Keterlambatan Dalam 1 Bulan"
-        ]
+        ["No", "Nama", "Tgl Absen", "Waktu/Jam", "Status Kehadiran", "Menit Keterlambatan", "Total Menit Keterlambatan Dalam 1 Bulan"]
       ];
-
-      const mergesRincian = [
-        { s: { r: 0, c: 0 }, e: { r: 0, c: 6 } },
-        { s: { r: 1, c: 0 }, e: { r: 1, c: 6 } }
-      ];
-
-      let currentRow = 4;
-      let nomorGuru = 0;
-      let grandTotalMenitTelat = 0;
-      const metaBarisRincian = [];
+      const mergesRincian = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 6 } }, { s: { r: 1, c: 0 }, e: { r: 1, c: 6 } }];
+      let currentRow = 4, nomorGuru = 0, grandTotalMenitTelat = 0;
 
       dataBulananCache.forEach((guru) => {
         nomorGuru++;
@@ -2070,219 +1947,65 @@
 
         if (logGuru.length === 0) {
           aoaRincian.push([nomorGuru, guru.nama, "-", "-", "Tidak Ada Catatan Presensi", 0, totalMenitGuru]);
-          metaBarisRincian.push({ isZebra: nomorGuru % 2 === 0, menit: 0, status: "kosong" });
           currentRow++;
         } else {
           const startMergeRow = currentRow;
           logGuru.forEach((lg, idxLog) => {
             const menit = Number(lg.menitTelat || 0);
-            const labelStatus = lg.kategori
-              ? `${lg.kategori}${lg.status ? " - " + lg.status : ""}`
-              : (lg.status || "-");
-
-            aoaRincian.push([
-              idxLog === 0 ? nomorGuru : "",
-              idxLog === 0 ? guru.nama : "",
-              lg.tanggal || "-",
-              lg.jam ? `${lg.jam} WIB` : "-",
-              labelStatus,
-              menit,
-              idxLog === 0 ? totalMenitGuru : ""
-            ]);
-            metaBarisRincian.push({
-              isZebra: nomorGuru % 2 === 0,
-              menit: menit,
-              status: labelStatus.toLowerCase()
-            });
+            const labelStatus = lg.kategori ? `${lg.kategori}${lg.status ? " - " + lg.status : ""}` : (lg.status || "-");
+            aoaRincian.push([idxLog === 0 ? nomorGuru : "", idxLog === 0 ? guru.nama : "", lg.tanggal || "-", lg.jam ? `${lg.jam} WIB` : "-", labelStatus, menit, idxLog === 0 ? totalMenitGuru : ""]);
             currentRow++;
           });
-
-          const endMergeRow = currentRow - 1;
-          if (endMergeRow > startMergeRow) {
-            mergesRincian.push({ s: { r: startMergeRow, c: 0 }, e: { r: endMergeRow, c: 0 } });
-            mergesRincian.push({ s: { r: startMergeRow, c: 1 }, e: { r: endMergeRow, c: 1 } });
-            mergesRincian.push({ s: { r: startMergeRow, c: 6 }, e: { r: endMergeRow, c: 6 } });
+          if (currentRow - 1 > startMergeRow) {
+            mergesRincian.push({ s: { r: startMergeRow, c: 0 }, e: { r: currentRow - 1, c: 0 } });
+            mergesRincian.push({ s: { r: startMergeRow, c: 1 }, e: { r: currentRow - 1, c: 1 } });
+            mergesRincian.push({ s: { r: startMergeRow, c: 6 }, e: { r: currentRow - 1, c: 6 } });
           }
         }
       });
 
-      const totalRowRincian = currentRow;
       aoaRincian.push(["TOTAL AKUMULASI KETERLAMBATAN SELURUH GURU", "", "", "", "", grandTotalMenitTelat, grandTotalMenitTelat]);
-      mergesRincian.push({ s: { r: totalRowRincian, c: 0 }, e: { r: totalRowRincian, c: 4 } });
+      mergesRincian.push({ s: { r: currentRow, c: 0 }, e: { r: currentRow, c: 4 } });
 
       const wsRincian = XLSX.utils.aoa_to_sheet(aoaRincian);
       if (wsRincian["A1"]) wsRincian["A1"].s = styleJudul;
       if (wsRincian["A2"]) wsRincian["A2"].s = styleSubjudul;
-
-      for (let c = 0; c < 7; c++) {
-        const ref = XLSX.utils.encode_cell({ r: 3, c: c });
-        if (wsRincian[ref]) wsRincian[ref].s = styleHeader;
-      }
-
-      for (let i = 0; i < metaBarisRincian.length; i++) {
-        const r = 4 + i;
-        const meta = metaBarisRincian[i];
-        const rowFill = meta.isZebra ? { fgColor: { rgb: "F8FAFC" } } : { fgColor: { rgb: "FFFFFF" } };
-
-        for (let c = 0; c < 7; c++) {
-          const ref = XLSX.utils.encode_cell({ r: r, c: c });
-          if (!wsRincian[ref]) wsRincian[ref] = { t: "s", v: "" };
-
-          let textColor = "0F172A";
-          if (meta.menit > 0 && (c === 4 || c === 5)) textColor = "B45309";
-          if (meta.status.includes("izin") || meta.status.includes("sakit") || meta.status.includes("dinas")) {
-            if (c === 4) textColor = "0369A1";
-          }
-          if (c === 6) textColor = "4C1D95";
-
-          wsRincian[ref].s = {
-            font: {
-              name: "Calibri",
-              sz: 11,
-              bold: (c === 1 || c === 6 || (c === 5 && meta.menit > 0)),
-              color: { rgb: textColor }
-            },
-            fill: rowFill,
-            border: borderTipis,
-            alignment: {
-              vertical: "center",
-              horizontal: (c === 1 || c === 4) ? "left" : "center",
-              wrapText: true
-            }
-          };
-        }
-      }
-
-      for (let c = 0; c < 7; c++) {
-        const ref = XLSX.utils.encode_cell({ r: totalRowRincian, c: c });
-        if (!wsRincian[ref]) wsRincian[ref] = { t: "s", v: "" };
-        wsRincian[ref].s = (c <= 4)
-          ? { ...styleTotal, alignment: { vertical: "center", horizontal: "right" } }
-          : styleTotal;
-      }
-
+      for (let c = 0; c < 7; c++) { const ref = XLSX.utils.encode_cell({ r: 3, c }); if (wsRincian[ref]) wsRincian[ref].s = styleHeader; }
       wsRincian["!merges"] = mergesRincian;
-      wsRincian["!rows"] = [{ hpt: 24 }, { hpt: 18 }, { hpt: 10 }, { hpt: 32 }];
-      wsRincian["!cols"] = [
-        { wch: 6 }, { wch: 28 }, { wch: 15 }, { wch: 14 }, { wch: 30 }, { wch: 18 }, { wch: 24 }
-      ];
-
+      wsRincian["!cols"] = [{ wch: 6 }, { wch: 28 }, { wch: 15 }, { wch: 14 }, { wch: 30 }, { wch: 18 }, { wch: 24 }];
       XLSX.utils.book_append_sheet(wb, wsRincian, `Rincian_${bulan}`);
-
-      let sumHadir = 0, sumTepat = 0, sumTelatKali = 0, sumTelatMenit = 0;
-      let sumPulangKali = 0, sumPulangMenit = 0, sumIzin = 0, sumSakit = 0;
 
       const aoaRekap = [
         ["REKAPITULASI KEHADIRAN GURU & STAF - SMK MIFTAHUL HIKMAH"],
         [`Periode Bulan: ${bulan}  |  Diunduh: ${waktuCetak} WIB`],
         [],
-        [
-          "No", "NIP", "Nama Guru / Staf", "Jabatan",
-          "Total Hadir (Hari)", "Tepat Waktu", "Terlambat (Kali)",
-          "Akumulasi Telat (Menit)", "Pulang Cepat (Kali)",
-          "Pulang Cepat (Menit)", "Izin / DL (Hari)", "Sakit (Hari)"
-        ]
+        ["No", "NIP", "Nama Guru / Staf", "Jabatan", "Total Hadir (Hari)", "Tepat Waktu", "Terlambat (Kali)", "Akumulasi Telat (Menit)", "Pulang Cepat (Kali)", "Pulang Cepat (Menit)", "Izin / DL (Hari)", "Sakit (Hari)"]
       ];
-
-      dataBulananCache.forEach((d, i) => {
-        const hadir = Number(d.totalHadir || 0);
-        const tepat = Number(d.tepatWaktu || 0);
-        const telatKali = Number(d.jmlTerlambat || 0);
-        const telatMenit = Number(d.menitTerlambat || 0);
-        const pulangKali = Number(d.jmlPulangCepat || 0);
-        const pulangMenit = Number(d.menitPulangCepat || 0);
-        const izin = Number(d.jmlIzin || 0);
-        const sakit = Number(d.jmlSakit || 0);
-
-        sumHadir += hadir; sumTepat += tepat;
-        sumTelatKali += telatKali; sumTelatMenit += telatMenit;
-        sumPulangKali += pulangKali; sumPulangMenit += pulangMenit;
-        sumIzin += izin; sumSakit += sakit;
-
-        aoaRekap.push([
-          i + 1, String(d.nip || ""), d.nama || "", d.jabatan || "",
-          hadir, tepat, telatKali, telatMenit, pulangKali, pulangMenit, izin, sakit
-        ]);
-      });
-
-      aoaRekap.push([
-        "TOTAL KESELURUHAN", "", "", "",
-        sumHadir, sumTepat, sumTelatKali, sumTelatMenit,
-        sumPulangKali, sumPulangMenit, sumIzin, sumSakit
-      ]);
-
+      dataBulananCache.forEach((d, i) => aoaRekap.push([i + 1, String(d.nip || ""), d.nama || "", d.jabatan || "", Number(d.totalHadir || 0), Number(d.tepatWaktu || 0), Number(d.jmlTerlambat || 0), Number(d.menitTerlambat || 0), Number(d.jmlPulangCepat || 0), Number(d.menitPulangCepat || 0), Number(d.jmlIzin || 0), Number(d.jmlSakit || 0)]));
       const wsRekap = XLSX.utils.aoa_to_sheet(aoaRekap);
       if (wsRekap["A1"]) wsRekap["A1"].s = styleJudul;
-      if (wsRekap["A2"]) wsRekap["A2"].s = styleSubjudul;
-
-      for (let c = 0; c < 12; c++) {
-        const ref = XLSX.utils.encode_cell({ r: 3, c: c });
-        if (wsRekap[ref]) wsRekap[ref].s = styleHeader;
-      }
-
-      const startDataRow = 4;
-      const endDataRow = startDataRow + dataBulananCache.length - 1;
-      for (let r = startDataRow; r <= endDataRow; r++) {
-        const isZebra = (r - startDataRow) % 2 === 1;
-        const rowFill = isZebra ? { fgColor: { rgb: "F8FAFC" } } : { fgColor: { rgb: "FFFFFF" } };
-
-        for (let c = 0; c < 12; c++) {
-          const ref = XLSX.utils.encode_cell({ r: r, c: c });
-          if (!wsRekap[ref]) continue;
-          if (c === 1) wsRekap[ref].t = "s";
-
-          let textColor = "0F172A";
-          if (c === 5) textColor = "065F46";
-          if (c === 6 || c === 7) textColor = "B45309";
-          if (c === 10) textColor = "0369A1";
-          if (c === 11) textColor = "BE123C";
-
-          wsRekap[ref].s = {
-            font: { name: "Calibri", sz: 11, bold: (c === 2 || c === 4), color: { rgb: textColor } },
-            fill: rowFill,
-            border: borderTipis,
-            alignment: { vertical: "center", horizontal: (c === 2 || c === 3) ? "left" : "center" }
-          };
-        }
-      }
-
-      const totalRowRekap = endDataRow + 1;
-      for (let c = 0; c < 12; c++) {
-        const ref = XLSX.utils.encode_cell({ r: totalRowRekap, c: c });
-        if (!wsRekap[ref]) wsRekap[ref] = { t: "s", v: "" };
-        wsRekap[ref].s = (c <= 3)
-          ? { ...styleTotal, alignment: { vertical: "center", horizontal: "right" } }
-          : styleTotal;
-      }
-
-      wsRekap["!merges"] = [
-        { s: { r: 0, c: 0 }, e: { r: 0, c: 11 } },
-        { s: { r: 1, c: 0 }, e: { r: 1, c: 11 } },
-        { s: { r: totalRowRekap, c: 0 }, e: { r: totalRowRekap, c: 3 } }
-      ];
-      wsRekap["!rows"] = [{ hpt: 24 }, { hpt: 18 }, { hpt: 10 }, { hpt: 32 }];
-      wsRekap["!cols"] = [
-        { wch: 5 }, { wch: 16 }, { wch: 28 }, { wch: 21 },
-        { wch: 14 }, { wch: 13 }, { wch: 14 }, { wch: 17 },
-        { wch: 14 }, { wch: 16 }, { wch: 13 }, { wch: 12 }
-      ];
-
+      for (let c = 0; c < 12; c++) { const ref = XLSX.utils.encode_cell({ r: 3, c }); if (wsRekap[ref]) wsRekap[ref].s = styleHeader; }
+      wsRekap["!merges"] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 11 } }, { s: { r: 1, c: 0 }, e: { r: 1, c: 11 } }];
+      wsRekap["!cols"] = [{ wch: 5 }, { wch: 16 }, { wch: 28 }, { wch: 21 }, { wch: 14 }, { wch: 13 }, { wch: 14 }, { wch: 17 }, { wch: 14 }, { wch: 16 }, { wch: 13 }, { wch: 12 }];
       XLSX.utils.book_append_sheet(wb, wsRekap, `Rekap_Ringkas_${bulan}`);
+
       XLSX.writeFile(wb, `Rekap_Rincian_Presensi_SMK_${bulan}.xlsx`);
     }
 
     // =========================================================================
-    // TAB 5: MASTER DATA & PENGATURAN SISTEM (4 SUB-MENU)
+    // TAB 5: MASTER DATA & PENGATURAN SISTEM (5 SUB-MENU TERMASUK AGENDA)
     // =========================================================================
     function switchSubMaster(sub) {
       const mapBtn = {
         jadwal: "btnSubMasterJadwal",
+        agenda: "btnSubMasterAgenda",
         siswa: "btnSubMasterSiswa",
         staff: "btnSubMasterStaff",
         sistem: "btnSubMasterSistem"
       };
       const mapPanel = {
         jadwal: "panelMasterJadwal",
+        agenda: "panelMasterAgenda",
         siswa: "panelMasterSiswa",
         staff: "panelMasterStaff",
         sistem: "panelMasterSistem"
@@ -2293,8 +2016,8 @@
         const panelEl = document.getElementById(mapPanel[k]);
         if (btnEl) {
           btnEl.className = (k === sub)
-            ? "py-2 rounded-xl bg-purple-800 text-white text-[11px] font-bold shadow-sm transition"
-            : "py-2 rounded-xl text-slate-600 text-[11px] font-bold transition";
+            ? "py-2 rounded-xl bg-purple-800 text-white text-[10px] font-bold shadow-sm transition"
+            : "py-2 rounded-xl text-slate-600 text-[10px] font-bold transition";
         }
         if (panelEl) {
           panelEl.classList.toggle("hidden", k !== sub);
@@ -2302,6 +2025,7 @@
       });
 
       if (sub === "jadwal") muatMasterJadwal();
+      if (sub === "agenda") muatMasterAgenda();
       if (sub === "siswa") muatMasterSiswa();
       if (sub === "staff") muatMasterStaff();
       if (sub === "sistem") muatKonfigurasiSistem();
@@ -2388,13 +2112,13 @@
       document.getElementById("jadwalJamMulai").value = item.jamKe;
       document.getElementById("jadwalJamSelesai").value = item.sampaiJamKe || item.jamKe;
       document.getElementById("jadwalJamPulang").value = item.jamPulang || "15:00";
-      document.getElementById("jadwalKelas").value = item.kelas;
-      document.getElementById("jadwalMapel").value = item.mapel;
+      document.getElementById("jadwalKelas").value = item.kelas || "";
+      document.getElementById("jadwalMapel").value = item.mapel || "";
 
       document.getElementById("judulFormJadwal").textContent = "Edit Jadwal Mengajar Guru";
-      document.getElementById("btnSimpanJadwal").textContent = "💾 Simpan Perubahan Jadwal";
+      document.getElementById("btnSimpanJadwal").textContent = "💾 Perbarui Jadwal Mengajar";
       document.getElementById("btnBatalEditJadwal").classList.remove("hidden");
-      document.getElementById("formMasterJadwal").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("panelMasterJadwal").scrollIntoView({ behavior: "smooth" });
     }
 
     function resetFormJadwal() {
@@ -2409,24 +2133,26 @@
     document.getElementById("formMasterJadwal").addEventListener("submit", async (e) => {
       e.preventDefault();
       const selGuru = document.getElementById("jadwalSelectGuru");
-      const nip = selGuru.value;
-      const nama = selGuru.options[selGuru.selectedIndex]?.dataset?.nama || "";
-      const btn = document.getElementById("btnSimpanJadwal");
+      const nipGuru = selGuru.value;
+      const optSelected = selGuru.options[selGuru.selectedIndex];
+      const namaGuru = optSelected ? (optSelected.dataset.nama || optSelected.textContent.split(" (")[0]) : "";
+      const rowNum = Number(document.getElementById("jadwalRowNumber").value || 0);
 
+      const btn = document.getElementById("btnSimpanJadwal");
       btn.disabled = true;
-      btn.textContent = "Menyimpan...";
+      btn.textContent = "Menyimpan Jadwal...";
 
       try {
         const res = await panggilBackendTU({
           action: "tu_jadwal_simpan",
           nip_operator: sesiOperator.nip,
           pin_operator: sesiOperator.pin,
-          row_number: Number(document.getElementById("jadwalRowNumber").value || 0),
-          nip: nip,
-          nama: nama,
+          rowNumber: rowNum,
+          nip_guru: nipGuru,
+          nama_guru: namaGuru,
           hari: document.getElementById("jadwalHari").value,
-          jam_ke: document.getElementById("jadwalJamMulai").value,
-          sampai_jam_ke: document.getElementById("jadwalJamSelesai").value,
+          jam_mulai: document.getElementById("jadwalJamMulai").value,
+          jam_selesai: document.getElementById("jadwalJamSelesai").value,
           jam_pulang: document.getElementById("jadwalJamPulang").value,
           kelas: document.getElementById("jadwalKelas").value.trim().toUpperCase(),
           mapel: document.getElementById("jadwalMapel").value.trim()
@@ -2443,18 +2169,20 @@
         tampilkanToast("Gagal menyimpan jadwal: " + err.message, "error");
       } finally {
         btn.disabled = false;
-        btn.textContent = "💾 Simpan Jadwal Mengajar";
+        if (Number(document.getElementById("jadwalRowNumber").value) === 0) {
+          btn.textContent = "💾 Simpan Jadwal Mengajar";
+        }
       }
     });
 
     async function hapusMasterJadwal(rowNumber, namaGuru) {
-      if (!confirm(`Hapus jadwal mengajar milik ${namaGuru}?`)) return;
+      if (!confirm(`Hapus jadwal mengajar ${namaGuru} ini?`)) return;
       try {
         const res = await panggilBackendTU({
           action: "tu_jadwal_hapus",
           nip_operator: sesiOperator.nip,
           pin_operator: sesiOperator.pin,
-          row_number: rowNumber
+          rowNumber: rowNumber
         });
         if (res.status === "success") {
           tampilkanToast(res.message, "success");
@@ -2467,23 +2195,198 @@
       }
     }
 
-    // --- B. MANAJEMEN DATA SISWA (SATUAN & IMPORT MASSAL) ---
-    function toggleModeInputSiswa(mode) {
-      const btnSatuan = document.getElementById("btnModeSiswaSatuan");
-      const btnMassal = document.getElementById("btnModeSiswaMassal");
-      const boxSatuan = document.getElementById("boxSiswaSatuan");
-      const boxMassal = document.getElementById("boxSiswaMassal");
-
-      if (mode === "satuan") {
-        btnSatuan.className = "flex-1 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold";
-        btnMassal.className = "flex-1 py-2 rounded-xl bg-white border border-slate-200 text-slate-600 text-xs font-bold";
-        boxSatuan.classList.remove("hidden");
-        boxMassal.classList.add("hidden");
+    // --- B. MODE AGENDA GLOBAL SEKOLAH ---
+    function toggleInputJamAgenda() {
+      const jenis = document.getElementById("agendaJenis").value;
+      const boxJam = document.getElementById("boxJamAgendaGlobal");
+      if (jenis === "LIBUR") {
+        boxJam.classList.add("hidden");
       } else {
-        btnMassal.className = "flex-1 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold";
-        btnSatuan.className = "flex-1 py-2 rounded-xl bg-white border border-slate-200 text-slate-600 text-xs font-bold";
-        boxMassal.classList.remove("hidden");
-        boxSatuan.classList.add("hidden");
+        boxJam.classList.remove("hidden");
+      }
+    }
+
+    async function muatMasterAgenda() {
+      const container = document.getElementById("containerMasterAgenda");
+      if (!container) return;
+      container.innerHTML = '<div class="text-center py-6 text-xs text-slate-400">Memuat daftar agenda global...</div>';
+
+      try {
+        const res = await panggilBackendTU({
+          action: "tu_agenda_list",
+          nip_operator: sesiOperator.nip,
+          pin_operator: sesiOperator.pin
+        });
+        if (res.status === "success") {
+          masterAgendaCache = res.agenda || [];
+          renderListMasterAgenda();
+        } else {
+          container.innerHTML = `<div class="text-center py-6 text-xs text-rose-600">${res.message}</div>`;
+          tampilkanToast(res.message, "error");
+        }
+      } catch (err) {
+        container.innerHTML = `<div class="text-center py-6 text-xs text-rose-600">Error: ${err.message}</div>`;
+      }
+    }
+
+    function renderListMasterAgenda() {
+      const container = document.getElementById("containerMasterAgenda");
+      document.getElementById("countAgendaList").textContent = masterAgendaCache.length;
+
+      if (masterAgendaCache.length === 0) {
+        container.innerHTML = '<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-400 border border-slate-200">Belum ada Agenda Global yang dibuat.</div>';
+        return;
+      }
+
+      container.innerHTML = masterAgendaCache.map(item => {
+        const isAktif = (item.status || "").toLowerCase() === "aktif";
+        const isLibur = (item.jenis || "").toUpperCase() === "LIBUR";
+        const badgeStatus = isAktif
+          ? `<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">AKTIF</span>`
+          : `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-500 text-[10px] font-bold">NONAKTIF</span>`;
+        const badgeJenis = isLibur
+          ? `<span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 text-[10px] font-extrabold">LIBUR</span>`
+          : `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[10px] font-extrabold">${item.jenis}</span>`;
+        const infoJam = isLibur
+          ? "Presensi Harian Diliburkan"
+          : `Jam Masuk: ${item.jamMasuk} • Jam Pulang: ${item.jamPulang}`;
+
+        return `
+          <div class="bg-white rounded-2xl p-3.5 border ${isAktif ? 'border-amber-300' : 'border-slate-200'} shadow-sm space-y-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  ${badgeStatus}
+                  ${badgeJenis}
+                  <span class="text-[10px] font-bold text-slate-500">${item.tglMulai} s/d ${item.tglSelesai}</span>
+                </div>
+                <h4 class="text-xs font-extrabold text-slate-800 mt-1">${item.judul}</h4>
+                <p class="text-[11px] font-semibold text-purple-800 mt-0.5">${infoJam}</p>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="editMasterAgenda(${item.rowNumber})"
+                  class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-bold">
+                  ✏️ Edit
+                </button>
+                <button type="button" onclick="hapusMasterAgenda(${item.rowNumber}, '${item.judul.replace(/'/g, "")}')"
+                  class="px-2 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[10px] font-bold">
+                  🗑️
+                </button>
+              </div>
+            </div>
+            ${item.keterangan ? `<p class="text-[11px] text-slate-500 bg-slate-50 p-2 rounded-xl border border-slate-100">${item.keterangan}</p>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function editMasterAgenda(rowNumber) {
+      const item = masterAgendaCache.find(a => a.rowNumber === rowNumber);
+      if (!item) return;
+
+      document.getElementById("agendaRowNumber").value = item.rowNumber;
+      document.getElementById("agendaJudul").value = item.judul;
+      document.getElementById("agendaJenis").value = item.jenis || "KEGIATAN";
+      document.getElementById("agendaStatus").value = item.status || "Aktif";
+      document.getElementById("agendaTglMulai").value = item.tglMulai;
+      document.getElementById("agendaTglSelesai").value = item.tglSelesai || item.tglMulai;
+      document.getElementById("agendaJamMasuk").value = item.jamMasuk || "07:00";
+      document.getElementById("agendaJamPulang").value = item.jamPulang || "13:00";
+      document.getElementById("agendaKeterangan").value = item.keterangan || "";
+
+      toggleInputJamAgenda();
+      document.getElementById("judulFormAgenda").textContent = "Edit Agenda Global Sekolah";
+      document.getElementById("btnSimpanAgenda").textContent = "💾 Perbarui Agenda Global";
+      document.getElementById("btnBatalEditAgenda").classList.remove("hidden");
+      document.getElementById("panelMasterAgenda").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetFormAgenda() {
+      document.getElementById("formMasterAgenda").reset();
+      document.getElementById("agendaRowNumber").value = "0";
+      document.getElementById("agendaJamMasuk").value = "07:00";
+      document.getElementById("agendaJamPulang").value = "13:00";
+      setDefaultTanggalBulan();
+      toggleInputJamAgenda();
+      document.getElementById("judulFormAgenda").textContent = "Tambah Mode Agenda Global";
+      document.getElementById("btnSimpanAgenda").textContent = "💾 Simpan & Terbitkan Agenda Global";
+      document.getElementById("btnBatalEditAgenda").classList.add("hidden");
+    }
+
+    document.getElementById("formMasterAgenda").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const rowNum = Number(document.getElementById("agendaRowNumber").value || 0);
+      const btn = document.getElementById("btnSimpanAgenda");
+      btn.disabled = true;
+      btn.textContent = "Menyimpan Agenda...";
+
+      try {
+        const res = await panggilBackendTU({
+          action: "tu_agenda_simpan",
+          nip_operator: sesiOperator.nip,
+          pin_operator: sesiOperator.pin,
+          rowNumber: rowNum,
+          judul: document.getElementById("agendaJudul").value.trim(),
+          jenis: document.getElementById("agendaJenis").value,
+          status: document.getElementById("agendaStatus").value,
+          tgl_mulai: document.getElementById("agendaTglMulai").value,
+          tgl_selesai: document.getElementById("agendaTglSelesai").value,
+          jam_masuk: document.getElementById("agendaJamMasuk").value || "07:00",
+          jam_pulang: document.getElementById("agendaJamPulang").value || "13:00",
+          keterangan: document.getElementById("agendaKeterangan").value.trim()
+        });
+
+        if (res.status === "success") {
+          tampilkanToast(res.message, "success");
+          resetFormAgenda();
+          muatMasterAgenda();
+        } else {
+          tampilkanToast(res.message, "error");
+        }
+      } catch (err) {
+        tampilkanToast("Gagal menyimpan agenda: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        if (Number(document.getElementById("agendaRowNumber").value) === 0) {
+          btn.textContent = "💾 Simpan & Terbitkan Agenda Global";
+        }
+      }
+    });
+
+    async function hapusMasterAgenda(rowNumber, judul) {
+      if (!confirm(`Hapus agenda "${judul}" dari sistem?`)) return;
+      try {
+        const res = await panggilBackendTU({
+          action: "tu_agenda_hapus",
+          nip_operator: sesiOperator.nip,
+          pin_operator: sesiOperator.pin,
+          rowNumber: rowNumber
+        });
+        if (res.status === "success") {
+          tampilkanToast(res.message, "success");
+          muatMasterAgenda();
+        } else {
+          tampilkanToast(res.message, "error");
+        }
+      } catch (err) {
+        tampilkanToast("Gagal menghapus agenda: " + err.message, "error");
+      }
+    }
+
+    // --- C. MANAJEMEN DATA SISWA ---
+    function toggleModeInputSiswa(mode) {
+      const btnSat = document.getElementById("btnModeSiswaSatuan");
+      const btnMas = document.getElementById("btnModeSiswaMassal");
+      if (mode === "satuan") {
+        btnSat.className = "flex-1 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold";
+        btnMas.className = "flex-1 py-2 rounded-xl bg-white border border-slate-200 text-slate-600 text-xs font-bold";
+        document.getElementById("boxSiswaSatuan").classList.remove("hidden");
+        document.getElementById("boxSiswaMassal").classList.add("hidden");
+      } else {
+        btnMas.className = "flex-1 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold";
+        btnSat.className = "flex-1 py-2 rounded-xl bg-white border border-slate-200 text-slate-600 text-xs font-bold";
+        document.getElementById("boxSiswaMassal").classList.remove("hidden");
+        document.getElementById("boxSiswaSatuan").classList.add("hidden");
       }
     }
 
@@ -2518,7 +2421,9 @@
 
       const filtered = masterSiswaCache.filter(s => {
         if (filterKelas && s.kelas !== filterKelas) return false;
-        if (q && !(s.nama.toLowerCase().includes(q) || s.nisn.toLowerCase().includes(q))) return false;
+        if (q && !(s.nama.toLowerCase().includes(q) || s.nisn.toLowerCase().includes(q) || s.kelas.toLowerCase().includes(q))) {
+          return false;
+        }
         return true;
       });
 
@@ -2529,35 +2434,27 @@
         return;
       }
 
-      container.innerHTML = filtered.slice(0, 150).map(item => {
-        const badgeStatus = item.status === "Aktif"
-          ? "bg-emerald-100 text-emerald-800"
-          : "bg-slate-200 text-slate-700";
-
-        return `
-          <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span class="px-2 py-0.5 rounded-md bg-purple-100 text-purple-900 text-[10px] font-extrabold">${item.kelas}</span>
-                <span class="px-2 py-0.5 rounded-md ${badgeStatus} text-[10px] font-bold">${item.status}</span>
-              </div>
-              <h4 class="text-xs font-extrabold text-slate-800 mt-1 truncate">${item.nama}</h4>
-              <p class="text-[10px] text-slate-500">NISN: ${item.nisn} • (${item.lp})</p>
+      container.innerHTML = filtered.slice(0, 150).map(item => `
+        <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-md bg-purple-100 text-purple-900 text-[10px] font-extrabold">${item.kelas}</span>
+              <span class="text-[10px] text-slate-400 font-semibold">${item.nisn} • ${item.lp}</span>
             </div>
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" onclick="editMasterSiswa(${item.rowNumber})"
-                class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-bold">
-                ✏️ Edit
-              </button>
-              <button type="button" onclick="hapusMasterSiswa(${item.rowNumber}, '${item.nama.replace(/'/g, "")}', '${item.nisn.replace(/'/g, "")}')"
-                class="px-2 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[10px] font-bold"
-                title="Hapus permanen (hanya untuk salah input/duplikat)">
-                🗑️
-              </button>
-            </div>
+            <h4 class="text-xs font-extrabold text-slate-800 mt-1 truncate">${item.nama}</h4>
           </div>
-        `;
-      }).join("");
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="editMasterSiswa(${item.rowNumber})"
+              class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-bold">
+              ✏️ Edit
+            </button>
+            <button type="button" onclick="hapusMasterSiswa(${item.rowNumber}, '${item.nama.replace(/'/g, "")}')"
+              class="px-2 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[10px] font-bold">
+              🗑️
+            </button>
+          </div>
+        </div>
+      `).join("");
     }
 
     function editMasterSiswa(rowNumber) {
@@ -2569,41 +2466,13 @@
       document.getElementById("siswaNisn").value = item.nisn;
       document.getElementById("siswaNama").value = item.nama;
       document.getElementById("siswaKelas").value = item.kelas;
-      document.getElementById("siswaLP").value = item.lp;
-      document.getElementById("siswaStatus").value = item.status;
+      document.getElementById("siswaLP").value = item.lp || "L";
+      document.getElementById("siswaStatus").value = item.status || "Aktif";
 
       document.getElementById("judulFormSiswa").textContent = "Edit Data Siswa";
-      document.getElementById("btnSimpanSiswa").textContent = "💾 Simpan Perubahan Siswa";
+      document.getElementById("btnSimpanSiswa").textContent = "💾 Perbarui Data Siswa";
       document.getElementById("btnBatalEditSiswa").classList.remove("hidden");
-      document.getElementById("formMasterSiswa").scrollIntoView({ behavior: "smooth" });
-    }
-
-    async function hapusMasterSiswa(rowNumber, namaSiswa, nisnSiswa) {
-      const pesanKonfirmasi =
-        `PERINGATAN HAPUS PERMANEN!\n\n` +
-        `Nama: ${namaSiswa}\n` +
-        `NISN: ${nisnSiswa}\n\n` +
-        `Gunakan fitur ini HANYA untuk salah input/data ganda. Jika siswa lulus atau pindah, gunakan tombol Edit lalu ubah Status.\n\n` +
-        `Yakin ingin menghapus data siswa ini?`;
-      if (!confirm(pesanKonfirmasi)) return;
-
-      try {
-        const res = await panggilBackendTU({
-          action: "tu_siswa_hapus",
-          nip_operator: sesiOperator.nip,
-          pin_operator: sesiOperator.pin,
-          row_number: rowNumber
-        });
-        if (res.status === "success") {
-          tampilkanToast(res.message, "success");
-          resetFormSiswa();
-          muatMasterSiswa();
-        } else {
-          tampilkanToast(res.message, "error");
-        }
-      } catch (err) {
-        tampilkanToast("Gagal menghapus siswa: " + err.message, "error");
-      }
+      document.getElementById("panelMasterSiswa").scrollIntoView({ behavior: "smooth" });
     }
 
     function resetFormSiswa() {
@@ -2618,14 +2487,14 @@
       e.preventDefault();
       const btn = document.getElementById("btnSimpanSiswa");
       btn.disabled = true;
-      btn.textContent = "Menyimpan...";
+      btn.textContent = "Menyimpan Siswa...";
 
       try {
         const res = await panggilBackendTU({
           action: "tu_siswa_simpan",
           nip_operator: sesiOperator.nip,
           pin_operator: sesiOperator.pin,
-          row_number: Number(document.getElementById("siswaRowNumber").value || 0),
+          rowNumber: Number(document.getElementById("siswaRowNumber").value || 0),
           nisn: document.getElementById("siswaNisn").value.trim(),
           nama: document.getElementById("siswaNama").value.trim().toUpperCase(),
           kelas: document.getElementById("siswaKelas").value.trim().toUpperCase(),
@@ -2644,50 +2513,52 @@
         tampilkanToast("Gagal menyimpan siswa: " + err.message, "error");
       } finally {
         btn.disabled = false;
-        btn.textContent = "💾 Simpan Data Siswa";
+        if (Number(document.getElementById("siswaRowNumber").value) === 0) {
+          btn.textContent = "💾 Simpan Data Siswa";
+        }
       }
     });
 
     async function prosesImportMassalSiswa() {
-      const rawText = document.getElementById("textareaImportSiswa").value.trim();
-      if (!rawText) {
-        tampilkanToast("Tempel data siswa dari Excel terlebih dahulu!", "error");
+      const teks = document.getElementById("textareaImportSiswa").value.trim();
+      if (!teks) {
+        tampilkanToast("Tempelkan data siswa dari Excel terlebih dahulu.", "error");
         return;
       }
 
-      const lines = rawText.split(/\r?\n/);
-      const items = [];
+      const barisArr = teks.split(/\r?\n/).filter(b => b.trim() !== "");
+      const daftarSiswa = [];
 
-      lines.forEach(line => {
-        const bersih = line.trim();
-        if (!bersih) return;
-        const cols = bersih.includes("\t") ? bersih.split("\t") : bersih.split(/[,;]/);
-        if (cols.length >= 3) {
-          const nisn = cols[0].trim();
-          const nama = cols[1].trim();
-          const kelas = cols[2].trim();
-          const lp = cols[3] ? cols[3].trim().toUpperCase() : "L";
-          if (nisn.toLowerCase() !== "nisn" && nisn && nama && kelas) {
-            items.push({ nisn, nama, kelas, lp: (lp === "P" ? "P" : "L"), status: "Aktif" });
+      barisArr.forEach(baris => {
+        const kolom = baris.includes("\t") ? baris.split("\t") : baris.split(/[,;]/);
+        if (kolom.length >= 3) {
+          const nisn = String(kolom[0]).trim();
+          const nama = String(kolom[1]).trim().toUpperCase();
+          const kelas = String(kolom[2]).trim().toUpperCase();
+          const lp = kolom[3] ? String(kolom[3]).trim().toUpperCase() : "L";
+          if (nisn.toLowerCase() !== "nisn" && nama && kelas) {
+            daftarSiswa.push({ nisn, nama, kelas, lp: (lp === "P" ? "P" : "L") });
           }
         }
       });
 
-      if (items.length === 0) {
-        tampilkanToast("Format baris tidak dikenali. Pastikan urutan kolom: NISN | Nama | Kelas | L/P.", "error");
+      if (daftarSiswa.length === 0) {
+        tampilkanToast("Format tidak dikenali. Pastikan urutan: NISN [Tab] Nama [Tab] Kelas [Tab] L/P", "error");
         return;
       }
 
+      if (!confirm(`Proses import ${daftarSiswa.length} data siswa ke server?`)) return;
+
       const btn = document.getElementById("btnProsesImportSiswa");
       btn.disabled = true;
-      btn.textContent = `Mengimpor ${items.length} Siswa...`;
+      btn.textContent = `⏳ Mengimpor ${daftarSiswa.length} Siswa...`;
 
       try {
         const res = await panggilBackendTU({
-          action: "tu_siswa_import_massal",
+          action: "tu_siswa_import",
           nip_operator: sesiOperator.nip,
           pin_operator: sesiOperator.pin,
-          items: items
+          daftarSiswa: daftarSiswa
         });
 
         if (res.status === "success") {
@@ -2705,11 +2576,31 @@
       }
     }
 
-    // --- C. MANAJEMEN MASTER GURU & STAF ---
+    async function hapusMasterSiswa(rowNumber, namaSiswa) {
+      if (!confirm(`Hapus permanen data siswa ${namaSiswa}?`)) return;
+      try {
+        const res = await panggilBackendTU({
+          action: "tu_siswa_hapus",
+          nip_operator: sesiOperator.nip,
+          pin_operator: sesiOperator.pin,
+          rowNumber: rowNumber
+        });
+        if (res.status === "success") {
+          tampilkanToast(res.message, "success");
+          muatMasterSiswa();
+        } else {
+          tampilkanToast(res.message, "error");
+        }
+      } catch (err) {
+        tampilkanToast("Gagal menghapus: " + err.message, "error");
+      }
+    }
+
+    // --- D. MANAJEMEN MASTER GURU & STAF ---
     async function muatMasterStaff() {
       const container = document.getElementById("containerMasterStaff");
       if (!container) return;
-      container.innerHTML = '<div class="text-center py-6 text-xs text-slate-400">Memuat daftar guru &amp; staf...</div>';
+      container.innerHTML = '<div class="text-center py-6 text-xs text-slate-400">Memuat daftar guru & staf...</div>';
 
       try {
         const res = await panggilBackendTU({
@@ -2735,10 +2626,10 @@
       const q = document.getElementById("cariMasterStaff").value.toLowerCase().trim();
       const container = document.getElementById("containerMasterStaff");
 
-      const filtered = masterStaffListCache.filter(s =>
-        s.nama.toLowerCase().includes(q) ||
-        s.nip.toLowerCase().includes(q) ||
-        s.jabatan.toLowerCase().includes(q)
+      const filtered = masterStaffListCache.filter(st =>
+        st.nama.toLowerCase().includes(q) ||
+        st.nip.toLowerCase().includes(q) ||
+        st.jabatan.toLowerCase().includes(q)
       );
 
       document.getElementById("countStaffList").textContent = filtered.length;
@@ -2748,33 +2639,27 @@
         return;
       }
 
-      container.innerHTML = filtered.map(item => {
-        const jabLow = item.jabatan.toLowerCase();
-        const isFulltime = ["staf", "piket", "waka", "kepala", "kakomli", "operator", "admin"].some(k => jabLow.includes(k));
-        const badgePeran = isFulltime
-          ? `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[10px] font-bold">Fulltime • ${item.jabatan}</span>`
-          : `<span class="px-2 py-0.5 rounded-md bg-sky-100 text-sky-900 text-[10px] font-bold">Jadwal • ${item.jabatan}</span>`;
-
-        return `
-          <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              ${badgePeran}
-              <h4 class="text-xs font-extrabold text-slate-800 mt-1 truncate">${item.nama}</h4>
-              <p class="text-[10px] text-slate-500">NIP/Kode: <strong>${item.nip}</strong></p>
+      container.innerHTML = filtered.map(item => `
+        <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-md bg-purple-100 text-purple-900 text-[10px] font-extrabold">${item.jabatan}</span>
+              <span class="text-[10px] text-slate-400 font-semibold">NIP: ${item.nip}</span>
             </div>
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" onclick="editMasterStaff(${item.rowNumber})"
-                class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-bold">
-                ✏️ Edit
-              </button>
-              <button type="button" onclick="hapusMasterStaff(${item.rowNumber}, '${item.nama.replace(/'/g, "")}')"
-                class="px-2 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[10px] font-bold">
-                🗑️
-              </button>
-            </div>
+            <h4 class="text-xs font-extrabold text-slate-800 mt-1 truncate">${item.nama}</h4>
           </div>
-        `;
-      }).join("");
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="editMasterStaff(${item.rowNumber})"
+              class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-bold">
+              ✏️ Edit
+            </button>
+            <button type="button" onclick="hapusMasterStaff(${item.rowNumber}, '${item.nama.replace(/'/g, "")}')"
+              class="px-2 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[10px] font-bold">
+              🗑️
+            </button>
+          </div>
+        </div>
+      `).join("");
     }
 
     function editMasterStaff(rowNumber) {
@@ -2786,10 +2671,10 @@
       document.getElementById("staffNama").value = item.nama;
       document.getElementById("staffJabatan").value = item.jabatan;
 
-      document.getElementById("judulFormStaff").textContent = "Edit Data Guru / Staf";
-      document.getElementById("btnSimpanStaff").textContent = "💾 Simpan Perubahan Staf";
+      document.getElementById("judulFormStaff").textContent = "Edit Data Guru & Staf";
+      document.getElementById("btnSimpanStaff").textContent = "💾 Perbarui Data Guru / Staf";
       document.getElementById("btnBatalEditStaff").classList.remove("hidden");
-      document.getElementById("formMasterStaff").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("panelMasterStaff").scrollIntoView({ behavior: "smooth" });
     }
 
     function resetFormStaff() {
@@ -2804,16 +2689,16 @@
       e.preventDefault();
       const btn = document.getElementById("btnSimpanStaff");
       btn.disabled = true;
-      btn.textContent = "Menyimpan...";
+      btn.textContent = "Menyimpan Data...";
 
       try {
         const res = await panggilBackendTU({
           action: "tu_staff_simpan",
           nip_operator: sesiOperator.nip,
           pin_operator: sesiOperator.pin,
-          row_number: Number(document.getElementById("staffRowNumber").value || 0),
-          nip: document.getElementById("staffNip").value.trim(),
-          nama: document.getElementById("staffNama").value.trim().toUpperCase(),
+          rowNumber: Number(document.getElementById("staffRowNumber").value || 0),
+          nip_guru: document.getElementById("staffNip").value.trim(),
+          nama_guru: document.getElementById("staffNama").value.trim().toUpperCase(),
           jabatan: document.getElementById("staffJabatan").value.trim()
         });
 
@@ -2825,21 +2710,23 @@
           tampilkanToast(res.message, "error");
         }
       } catch (err) {
-        tampilkanToast("Gagal menyimpan staf: " + err.message, "error");
+        tampilkanToast("Gagal menyimpan: " + err.message, "error");
       } finally {
         btn.disabled = false;
-        btn.textContent = "💾 Simpan Data Guru / Staf";
+        if (Number(document.getElementById("staffRowNumber").value) === 0) {
+          btn.textContent = "💾 Simpan Data Guru / Staf";
+        }
       }
     });
 
-    async function hapusMasterStaff(rowNumber, namaStaff) {
-      if (!confirm(`Hapus ${namaStaff} dari master_staff?`)) return;
+    async function hapusMasterStaff(rowNumber, namaGuru) {
+      if (!confirm(`Hapus permanen data ${namaGuru} dari master_staff?`)) return;
       try {
         const res = await panggilBackendTU({
           action: "tu_staff_hapus",
           nip_operator: sesiOperator.nip,
           pin_operator: sesiOperator.pin,
-          row_number: rowNumber
+          rowNumber: rowNumber
         });
         if (res.status === "success") {
           tampilkanToast(res.message, "success");
@@ -2852,16 +2739,7 @@
       }
     }
 
-    // --- D. PENGATURAN SISTEM & GANTI PIN OPERATOR TU ---
-    function buatKodeBypassAcak() {
-      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      let hasil = "SMK-";
-      for (let i = 0; i < 6; i++) {
-        hasil += chars.charAt(Math.floor(Math.random() * chars.length));
-      }
-      document.getElementById("cfgKodeBypass").value = hasil;
-    }
-
+    // --- E. PENGATURAN SISTEM & GANTI PIN TU ---
     async function muatKonfigurasiSistem() {
       try {
         const res = await panggilBackendTU({
@@ -2872,62 +2750,36 @@
         if (res.status === "success" && res.config) {
           document.getElementById("cfgJamKe1").value = res.config.jam_ke_1 || "07:00";
           document.getElementById("cfgJamPulangStaf").value = res.config.jam_pulang_staf || "14:00";
-          document.getElementById("cfgKodeBypass").value = res.config.kode_bypass_qr || "";
-          document.getElementById("cfgLatSekolah").value = res.config.lat_sekolah || "";
-          document.getElementById("cfgLngSekolah").value = res.config.lng_sekolah || "";
-          document.getElementById("cfgRadiusMeter").value = res.config.radius_meter || "50";
+          document.getElementById("cfgKodeBypass").value = res.config.kode_bypass || "";
+          document.getElementById("cfgLatSekolah").value = res.config.sekolah_lat || "-7.0554952";
+          document.getElementById("cfgLngSekolah").value = res.config.sekolah_lng || "111.7952576";
+          document.getElementById("cfgRadiusMeter").value = res.config.sekolah_radius || "50";
         } else {
-          tampilkanToast(res.message || "Gagal memuat pengaturan.", "error");
+          tampilkanToast(res.message || "Gagal memuat konfigurasi.", "error");
         }
       } catch (err) {
-        tampilkanToast("Error memuat config: " + err.message, "error");
+        tampilkanToast("Error memuat konfigurasi: " + err.message, "error");
       }
     }
 
-    document.getElementById("formConfigSistemTU").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById("btnSimpanConfigSistem");
-      btn.disabled = true;
-      btn.textContent = "Menyimpan Pengaturan...";
-
-      try {
-        const res = await panggilBackendTU({
-          action: "tu_config_simpan",
-          nip_operator: sesiOperator.nip,
-          pin_operator: sesiOperator.pin,
-          config: {
-            jam_ke_1: document.getElementById("cfgJamKe1").value,
-            jam_pulang_staf: document.getElementById("cfgJamPulangStaf").value,
-            kode_bypass_qr: document.getElementById("cfgKodeBypass").value.trim(),
-            lat_sekolah: document.getElementById("cfgLatSekolah").value.trim(),
-            lng_sekolah: document.getElementById("cfgLngSekolah").value.trim(),
-            radius_meter: document.getElementById("cfgRadiusMeter").value.trim()
-          }
-        });
-
-        if (res.status === "success") {
-          tampilkanToast(res.message, "success");
-        } else {
-          tampilkanToast(res.message, "error");
-        }
-      } catch (err) {
-        tampilkanToast("Gagal menyimpan pengaturan: " + err.message, "error");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "💾 Simpan Pengaturan Sistem";
-      }
-    });
+    function buatKodeBypassAcak() {
+      const angkaAcak = Math.floor(1000 + Math.random() * 9000);
+      document.getElementById("cfgKodeBypass").value = `SMK${angkaAcak}`;
+    }
 
     document.getElementById("formGantiPinTU").addEventListener("submit", async (e) => {
       e.preventDefault();
       const pinBaru = document.getElementById("inputPinBaruTU").value.trim();
-      const konfirmasiPin = document.getElementById("inputKonfirmasiPinTU").value.trim();
+      const konfPin = document.getElementById("inputKonfirmasiPinTU").value.trim();
 
-      if (pinBaru !== konfirmasiPin) {
-        tampilkanToast("Konfirmasi PIN baru tidak cocok!", "error");
+      if (pinBaru.length < 4) {
+        tampilkanToast("PIN baru minimal 4 karakter/digit.", "error");
         return;
       }
-      if (!confirm("Yakin ingin mengganti PIN Akses Operator TU sekarang?")) return;
+      if (pinBaru !== konfPin) {
+        tampilkanToast("Konfirmasi PIN tidak cocok dengan PIN baru.", "error");
+        return;
+      }
 
       const btn = document.getElementById("btnSimpanPinTU");
       btn.disabled = true;
@@ -2938,8 +2790,7 @@
           action: "tu_ganti_pin",
           nip_operator: sesiOperator.nip,
           pin_operator: sesiOperator.pin,
-          pin_baru: pinBaru,
-          konfirmasi_pin: konfirmasiPin
+          pin_baru: pinBaru
         });
 
         if (res.status === "success") {
@@ -2958,19 +2809,63 @@
       }
     });
 
-    window.addEventListener("DOMContentLoaded", async () => {
-      const saved = sessionStorage.getItem("presdig_tu_sesi");
-      if (saved) {
-        sesiOperator = JSON.parse(saved);
-        bukaDashboard();
+    document.getElementById("formConfigSistemTU").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btnSimpanConfigSistem");
+      btn.disabled = true;
+      btn.textContent = "Menyimpan Pengaturan...";
+
+      try {
         const res = await panggilBackendTU({
-          action: "tu_login",
+          action: "tu_config_save",
           nip_operator: sesiOperator.nip,
-          pin_operator: sesiOperator.pin
+          pin_operator: sesiOperator.pin,
+          config: {
+            jam_ke_1: document.getElementById("cfgJamKe1").value,
+            jam_pulang_staf: document.getElementById("cfgJamPulangStaf").value,
+            kode_bypass: document.getElementById("cfgKodeBypass").value.trim(),
+            sekolah_lat: document.getElementById("cfgLatSekolah").value.trim(),
+            sekolah_lng: document.getElementById("cfgLngSekolah").value.trim(),
+            sekolah_radius: document.getElementById("cfgRadiusMeter").value.trim()
+          }
         });
+
         if (res.status === "success") {
-          daftarStaffCache = res.daftarStaff || [];
-          isiDropdownGuru(daftarStaffCache);
+          tampilkanToast(res.message, "success");
+        } else {
+          tampilkanToast(res.message, "error");
+        }
+      } catch (err) {
+        tampilkanToast("Gagal menyimpan pengaturan: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "💾 Simpan Pengaturan Sistem";
+      }
+    });
+
+    // =========================================================================
+    // PULIHKAN SESI LOGIN JIKA TAB DI-REFRESH
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedSesi = sessionStorage.getItem("presdig_tu_sesi");
+      if (savedSesi) {
+        try {
+          sesiOperator = JSON.parse(savedSesi);
+          panggilBackendTU({
+            action: "tu_login",
+            nip_operator: sesiOperator.nip,
+            pin_operator: sesiOperator.pin
+          }).then(hasil => {
+            if (hasil.status === "success") {
+              daftarStaffCache = hasil.daftarStaff || [];
+              isiDropdownGuru(daftarStaffCache);
+              bukaDashboard();
+            } else {
+              sessionStorage.removeItem("presdig_tu_sesi");
+            }
+          });
+        } catch (e) {
+          sessionStorage.removeItem("presdig_tu_sesi");
         }
       }
     });
