@@ -31,9 +31,12 @@
   </script>
   <style>
     .pb-safe { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+    /* Sembunyikan scrollbar horizontal tipis pada tab sub-menu */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="bg-slate-50 min-h-screen text-slate-800 font-sans antialiased selection:bg-brand-200">
+<body class="bg-slate-200/70 min-h-screen text-slate-800 font-sans antialiased selection:bg-brand-200">
 
   <!-- TOAST NOTIFICATION -->
   <div id="toast-notif" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl transition-all duration-300 transform -translate-y-24 opacity-0 flex items-center space-x-2 border max-w-[92vw]">
@@ -83,26 +86,26 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- DASHBOARD UTAMA OPERATOR / TU                                           -->
+  <!-- DASHBOARD UTAMA OPERATOR / TU (MOBILE VIEW CONTAINER max-w-md)          -->
   <!-- ======================================================================= -->
-  <div id="dashboard-screen" class="hidden min-h-screen flex flex-col pb-safe">
+  <div id="dashboard-screen" class="hidden max-w-md mx-auto bg-slate-50 min-h-screen shadow-2xl flex flex-col pb-safe relative border-x border-slate-200/80">
     <!-- HEADER -->
     <header class="bg-white border-b border-slate-200/80 sticky top-0 z-30 backdrop-blur-md bg-white/95">
-      <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-        <div class="flex items-center space-x-3">
-          <div class="w-9 h-9 rounded-xl bg-brand-800 text-white flex items-center justify-center font-extrabold text-sm shadow">
+      <div class="px-4 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center space-x-2.5 min-w-0">
+          <div class="w-9 h-9 shrink-0 rounded-xl bg-brand-800 text-white flex items-center justify-center font-extrabold text-sm shadow">
             TU
           </div>
-          <div>
-            <h1 class="text-sm font-extrabold text-slate-900 leading-tight">Dashboard Tata Usaha</h1>
-            <p id="header-operator-info" class="text-[11px] text-slate-500 font-medium">Memuat sesi...</p>
+          <div class="min-w-0">
+            <h1 class="text-sm font-extrabold text-slate-900 leading-tight truncate">Dashboard Tata Usaha</h1>
+            <p id="header-operator-info" class="text-[11px] text-slate-500 font-medium truncate">Memuat sesi...</p>
           </div>
         </div>
-        <div class="flex items-center space-x-2">
-          <a href="index.html" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-            Portal Guru
+        <div class="flex items-center space-x-1.5 shrink-0">
+          <a href="index.html" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition">
+            Portal
           </a>
-          <button onclick="logoutTU()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">
+          <button onclick="logoutTU()" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold transition">
             Keluar
           </button>
         </div>
@@ -110,91 +113,99 @@
     </header>
 
     <!-- KONTEN UTAMA -->
-    <main class="flex-1 max-w-5xl w-full mx-auto p-4 space-y-5">
+    <main class="flex-1 p-3.5 space-y-4">
 
       <!-- =================================================================== -->
       <!-- TAB 1: MONITORING HARIAN & PENGINGAT DISCORD                        -->
       <!-- =================================================================== -->
-      <section id="tab-monitoring" class="space-y-4">
-        <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center space-x-2.5">
-            <label class="text-xs font-bold text-slate-500 uppercase">Tanggal:</label>
-            <input type="date" id="filter-tanggal-harian" onchange="muatDataHarian()"
-              class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
-            <span id="badge-hari-harian" class="px-2.5 py-1 rounded-full bg-brand-50 text-brand-800 text-[11px] font-bold">-</span>
+      <section id="tab-monitoring" class="space-y-3.5">
+        <div class="bg-white p-3.5 rounded-3xl border border-slate-200/80 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center space-x-2">
+              <label class="text-[11px] font-bold text-slate-500 uppercase">Tanggal:</label>
+              <input type="date" id="filter-tanggal-harian" onchange="muatDataHarian()"
+                class="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+            </div>
+            <div class="flex items-center space-x-1.5">
+              <span id="badge-hari-harian" class="px-2.5 py-1 rounded-full bg-brand-50 text-brand-800 text-[11px] font-bold">-</span>
+              <button onclick="muatDataHarian()" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition" title="Refresh">
+                🔄
+              </button>
+            </div>
           </div>
 
-          <div class="flex items-center space-x-2">
-            <button onclick="muatDataHarian()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-              🔄 Refresh
-            </button>
-            <button onclick="kirimPengingatDiscord('jam1')" class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold transition">
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="kirimPengingatDiscord('jam1')" class="py-2 px-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-bold transition">
               🔔 Piket Jam Ke-1
             </button>
-            <button onclick="kirimPengingatDiscord('semua')" class="px-3 py-2 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-xs font-bold shadow transition">
+            <button onclick="kirimPengingatDiscord('semua')" class="py-2 px-2.5 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-[11px] font-bold shadow transition">
               📣 Pengingat Semua
             </button>
           </div>
         </div>
 
         <!-- BANNER INFO AGENDA GLOBAL AKTIF DI MONITORING HARIAN -->
-        <div id="monitoring-agenda-banner" class="hidden rounded-2xl p-3.5 border text-xs flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center space-x-2.5">
-            <span id="monitoring-agenda-icon" class="text-lg">📢</span>
-            <div>
-              <p id="monitoring-agenda-title" class="font-extrabold">-</p>
-              <p id="monitoring-agenda-desc" class="text-[11px] opacity-90">-</p>
+        <div id="monitoring-agenda-banner" class="hidden rounded-2xl p-3 border text-xs space-y-1.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-start space-x-2">
+              <span id="monitoring-agenda-icon" class="text-base">📢</span>
+              <div>
+                <p id="monitoring-agenda-title" class="font-extrabold leading-snug">-</p>
+                <p id="monitoring-agenda-desc" class="text-[11px] opacity-90">-</p>
+              </div>
             </div>
           </div>
-          <span id="monitoring-agenda-cakupan" class="px-2.5 py-1 rounded-full font-extrabold text-[10px] bg-white/80">-</span>
+          <div>
+            <span id="monitoring-agenda-cakupan" class="inline-block px-2.5 py-0.5 rounded-full font-extrabold text-[10px] bg-white/80">-</span>
+          </div>
         </div>
 
         <!-- RINGKASAN ANGKA HARIAN -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-sm">
             <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Hadir Masuk</p>
-            <p id="stat-harian-hadir" class="text-2xl font-extrabold text-emerald-600 mt-1">0</p>
+            <p id="stat-harian-hadir" class="text-xl font-extrabold text-emerald-600 mt-0.5">0</p>
           </div>
-          <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm">
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-sm">
             <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Terlambat</p>
-            <p id="stat-harian-telat" class="text-2xl font-extrabold text-amber-600 mt-1">0</p>
+            <p id="stat-harian-telat" class="text-xl font-extrabold text-amber-600 mt-0.5">0</p>
           </div>
-          <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm">
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-sm">
             <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Izin / Sakit</p>
-            <p id="stat-harian-izin" class="text-2xl font-extrabold text-sky-600 mt-1">0</p>
+            <p id="stat-harian-izin" class="text-xl font-extrabold text-sky-600 mt-0.5">0</p>
           </div>
-          <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm">
+          <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-sm">
             <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Belum Absen</p>
-            <p id="stat-harian-belum" class="text-2xl font-extrabold text-rose-600 mt-1">0</p>
+            <p id="stat-harian-belum" class="text-xl font-extrabold text-rose-600 mt-0.5">0</p>
           </div>
         </div>
 
         <!-- PANEL GURU BELUM ABSEN HARI INI -->
         <div class="bg-white rounded-3xl border border-rose-200/80 shadow-sm overflow-hidden">
-          <div class="bg-rose-50/80 px-4 py-3 border-b border-rose-100 flex justify-between items-center">
-            <h2 class="text-xs font-extrabold text-rose-900 uppercase tracking-wider">⚠️ Guru Terjadwal Belum Tercatat Hadir / Izin</h2>
+          <div class="bg-rose-50/80 px-3.5 py-2.5 border-b border-rose-100 flex justify-between items-center">
+            <h2 class="text-[11px] font-extrabold text-rose-900 uppercase tracking-wider">⚠️ Belum Tercatat Hadir / Izin</h2>
             <span id="badge-count-belum" class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold">0 Orang</span>
           </div>
-          <div id="list-belum-absen" class="p-4 flex flex-wrap gap-2 text-xs">
+          <div id="list-belum-absen" class="p-3.5 flex flex-wrap gap-1.5 text-[11px]">
             <span class="text-slate-400">Memuat data...</span>
           </div>
         </div>
 
         <!-- TABEL LOG AKTIVITAS HARIAN -->
         <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
-          <div class="px-4 py-3.5 border-b border-slate-100 flex justify-between items-center">
-            <h2 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">📋 Log Aktivitas Presensi Harian</h2>
-            <span class="text-[11px] text-slate-400 font-medium">Klik link foto untuk bukti</span>
+          <div class="px-3.5 py-3 border-b border-slate-100 flex justify-between items-center">
+            <h2 class="text-[11px] font-extrabold text-slate-800 uppercase tracking-wider">📋 Log Presensi Harian</h2>
+            <span class="text-[10px] text-slate-400 font-medium">Geser tabel &rarr;</span>
           </div>
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
+            <table class="w-full text-left border-collapse text-xs whitespace-nowrap">
               <thead>
                 <tr class="bg-slate-50 text-slate-500 border-b border-slate-200 text-[10px] uppercase tracking-wider">
-                  <th class="py-3 px-4">Waktu</th>
-                  <th class="py-3 px-4">Guru / Staf</th>
-                  <th class="py-3 px-4">Kategori</th>
-                  <th class="py-3 px-4">Status &amp; Keterangan</th>
-                  <th class="py-3 px-4">Lokasi / Bukti</th>
+                  <th class="py-2.5 px-3">Waktu</th>
+                  <th class="py-2.5 px-3">Guru / Staf</th>
+                  <th class="py-2.5 px-3">Kategori</th>
+                  <th class="py-2.5 px-3">Status</th>
+                  <th class="py-2.5 px-3">Bukti</th>
                 </tr>
               </thead>
               <tbody id="tbody-log-harian" class="divide-y divide-slate-100">
@@ -208,37 +219,37 @@
       <!-- =================================================================== -->
       <!-- TAB 2: INPUT IZIN / SAKIT / DINAS LUAR OLEH TU                      -->
       <!-- =================================================================== -->
-      <section id="tab-input" class="hidden max-w-lg mx-auto">
+      <section id="tab-input" class="hidden">
         <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
-          <div class="bg-gradient-to-r from-brand-900 to-brand-700 p-5 text-white">
-            <h2 class="text-base font-bold">Input Ketidakhadiran / Dinas Luar</h2>
-            <p class="text-xs text-brand-100 mt-0.5">Digunakan saat guru berhalangan melapor mandiri. Identitas operator dicatat otomatis.</p>
+          <div class="bg-gradient-to-r from-brand-900 to-brand-700 p-4 text-white">
+            <h2 class="text-sm font-bold">Input Ketidakhadiran / Dinas Luar</h2>
+            <p class="text-[11px] text-brand-100 mt-0.5">Identitas operator dicatat otomatis di log.</p>
           </div>
 
-          <form onsubmit="submitKeteranganTU(event)" class="p-6 space-y-4 text-xs">
-            <div class="space-y-1.5">
-              <label class="block font-bold text-slate-500 uppercase tracking-wider text-[11px]">Pilih Guru / Staf</label>
-              <select id="tu-pilih-guru" required class="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-2xl font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+          <form onsubmit="submitKeteranganTU(event)" class="p-4 space-y-3.5 text-xs">
+            <div class="space-y-1">
+              <label class="block font-bold text-slate-500 uppercase tracking-wider text-[10px]">Pilih Guru / Staf</label>
+              <select id="tu-pilih-guru" required class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
                 <option value="">-- Memuat Daftar Guru --</option>
               </select>
             </div>
 
-            <div class="space-y-1.5">
-              <label class="block font-bold text-slate-500 uppercase tracking-wider text-[11px]">Jenis Keterangan</label>
-              <select id="tu-jenis-ket" required class="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-2xl font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <div class="space-y-1">
+              <label class="block font-bold text-slate-500 uppercase tracking-wider text-[10px]">Jenis Keterangan</label>
+              <select id="tu-jenis-ket" required class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
                 <option value="Izin">Izin (Keperluan Pribadi / Keluarga)</option>
                 <option value="Sakit">Sakit (Surat Dokter / Pemberitahuan)</option>
                 <option value="Dinas Luar">Dinas Luar / Surat Tugas Sekolah</option>
               </select>
             </div>
 
-            <div class="space-y-1.5">
-              <label class="block font-bold text-slate-500 uppercase tracking-wider text-[11px]">Alasan / Nomor Surat Tugas</label>
+            <div class="space-y-1">
+              <label class="block font-bold text-slate-500 uppercase tracking-wider text-[10px]">Alasan / Nomor Surat Tugas</label>
               <textarea id="tu-alasan-ket" rows="3" required placeholder="Contoh: Surat Tugas Pendampingan LKS Provinsi..."
-                class="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-2xl font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+                class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
             </div>
 
-            <button type="submit" id="btn-submit-ket-tu" class="w-full bg-brand-800 hover:bg-brand-900 text-white font-bold py-3.5 rounded-2xl text-sm shadow-lg shadow-brand-200 transition">
+            <button type="submit" id="btn-submit-ket-tu" class="w-full bg-brand-800 hover:bg-brand-900 text-white font-bold py-3 rounded-2xl text-xs shadow-lg shadow-brand-200 transition">
               Simpan &amp; Kirim Notifikasi Discord
             </button>
           </form>
@@ -246,44 +257,47 @@
       </section>
 
       <!-- =================================================================== -->
-      <!-- TAB 3: REKAPITULASI BULANAN & EXPORT EXCEL                          -->
+      <!-- TAB 3: REKAPITULASI BULANAN & EXPORT EXCEL FORMAT LENGKAP           -->
       <!-- =================================================================== -->
-      <section id="tab-rekap" class="hidden space-y-4">
-        <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center space-x-2.5">
-            <label class="text-xs font-bold text-slate-500 uppercase">Periode Bulan:</label>
+      <section id="tab-rekap" class="hidden space-y-3.5">
+        <div class="bg-white p-3.5 rounded-3xl border border-slate-200/80 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label class="text-[11px] font-bold text-slate-500 uppercase">Periode:</label>
             <input type="month" id="filter-bulan-rekap" onchange="muatRekapBulanan()"
-              class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+              class="flex-1 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <button onclick="muatRekapBulanan()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition" title="Muat Ulang">
+              🔄
+            </button>
           </div>
 
-          <div class="flex items-center space-x-2">
-            <button onclick="muatRekapBulanan()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-              🔄 Muat Ulang
-            </button>
-            <button onclick="exportRekapKeExcel()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow transition flex items-center space-x-1.5">
-              <span>📥 Unduh Excel (.xlsx)</span>
-            </button>
-          </div>
+          <button onclick="exportRekapKeExcel()" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow transition flex items-center justify-center space-x-1.5">
+            <span>📥 Unduh Format Excel Lengkap (.xlsx)</span>
+          </button>
         </div>
 
-        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <!-- TABEL BERGAYA SPREADSHEET / EXCEL -->
+        <div class="bg-white rounded-2xl border border-slate-300 shadow-sm overflow-hidden">
+          <div class="bg-emerald-800 text-white px-3 py-2 flex items-center justify-between text-[11px]">
+            <span class="font-bold">📊 Sheet: Rekap_Presensi_Bulanan</span>
+            <span class="text-emerald-200 text-[10px]">Geser &larr;&rarr;</span>
+          </div>
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
+            <table class="w-full text-left border-collapse text-[11px] whitespace-nowrap">
               <thead>
-                <tr class="bg-brand-900 text-white text-[10px] uppercase tracking-wider">
-                  <th class="py-3 px-3 text-center">No</th>
-                  <th class="py-3 px-3">NIP</th>
-                  <th class="py-3 px-3">Nama Guru / Staf</th>
-                  <th class="py-3 px-3 text-center">Hadir</th>
-                  <th class="py-3 px-3 text-center">Tepat</th>
-                  <th class="py-3 px-3 text-center">Telat</th>
-                  <th class="py-3 px-3 text-center">Mnt Telat</th>
-                  <th class="py-3 px-3 text-center">Plg Cepat</th>
-                  <th class="py-3 px-3 text-center">Izin</th>
-                  <th class="py-3 px-3 text-center">Sakit</th>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-300 text-[10px] uppercase font-extrabold">
+                  <th class="py-2 px-2.5 border-r border-slate-300 text-center bg-slate-200/70">No</th>
+                  <th class="py-2 px-2.5 border-r border-slate-300 sticky left-0 bg-slate-100 z-10">Nama Guru / Staf</th>
+                  <th class="py-2 px-2.5 border-r border-slate-300">NIP</th>
+                  <th class="py-2 px-2.5 border-r border-slate-300 text-center bg-emerald-50 text-emerald-900">Hadir</th>
+                  <th class="py-2 px-2.5 border-r border-slate-300 text-center">Tepat</th>
+                  <th class="py-2 px-2.5 border-r border-slate-300 text-center bg-amber-50 text-amber-900">Telat</th>
+                  <th class="py-2 px-2.5 border-r border-slate-300 text-center">Mnt Telat</th>
+                  <th class="py-2 px-2.5 border-r border-slate-300 text-center">Plg Cepat</th>
+                  <th class="py-2 px-2.5 border-r border-slate-300 text-center bg-sky-50 text-sky-900">Izin</th>
+                  <th class="py-2 px-2.5 text-center bg-rose-50 text-rose-900">Sakit</th>
                 </tr>
               </thead>
-              <tbody id="tbody-rekap-bulanan" class="divide-y divide-slate-100">
+              <tbody id="tbody-rekap-bulanan" class="divide-y divide-slate-200">
                 <tr><td colspan="10" class="py-8 text-center text-slate-400">Memuat rekapitulasi bulanan...</td></tr>
               </tbody>
             </table>
@@ -294,76 +308,71 @@
       <!-- =================================================================== -->
       <!-- TAB 4: MONITORING E-JURNAL KBM & REKAP ABSENSI SISWA                -->
       <!-- =================================================================== -->
-      <section id="tab-jurnal" class="hidden space-y-4">
-        <!-- BAR FILTER E-JURNAL -->
-        <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2">
+      <section id="tab-jurnal" class="hidden space-y-3.5">
+        <div class="bg-white p-3.5 rounded-3xl border border-slate-200/80 shadow-sm space-y-2.5">
+          <div class="grid grid-cols-2 gap-2">
             <div>
               <label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">Filter Tanggal</label>
               <input type="date" id="filter-jurnal-tanggal" onchange="muatDataJurnalTU()"
-                class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800">
+                class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800">
             </div>
             <div>
               <label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">Atau Bulan</label>
               <input type="month" id="filter-jurnal-bulan" onchange="document.getElementById('filter-jurnal-tanggal').value=''; muatDataJurnalTU();"
-                class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800">
-            </div>
-            <div>
-              <label class="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">Filter Kelas</label>
-              <input type="text" id="filter-jurnal-kelas" placeholder="Semua Kelas..." onkeyup="if(event.key==='Enter') muatDataJurnalTU()"
-                class="w-32 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 uppercase">
+                class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800">
             </div>
           </div>
 
-          <div class="flex items-center space-x-2">
+          <div class="flex items-center gap-2">
+            <input type="text" id="filter-jurnal-kelas" placeholder="Filter Kelas (mis: X TKJ 1)..." onkeyup="if(event.key==='Enter') muatDataJurnalTU()"
+              class="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 uppercase">
             <button onclick="muatDataJurnalTU()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-              🔄 Tampilkan
+              🔄
             </button>
-            <button onclick="exportJurnalKeExcel()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow transition">
-              📥 Unduh Excel KBM (.xlsx)
+            <button onclick="exportJurnalKeExcel()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow transition">
+              📥 .xlsx
             </button>
           </div>
         </div>
 
         <!-- RINGKASAN E-JURNAL -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm">
-            <p class="text-[10px] font-bold text-slate-400 uppercase">Total Jurnal Masuk</p>
-            <p id="stat-jurnal-total" class="text-2xl font-extrabold text-brand-800 mt-1">0</p>
+        <div class="grid grid-cols-4 gap-2">
+          <div class="bg-white p-2.5 rounded-2xl border border-slate-200/80 shadow-sm text-center">
+            <p class="text-[9px] font-bold text-slate-400 uppercase">Jurnal</p>
+            <p id="stat-jurnal-total" class="text-lg font-extrabold text-brand-800 mt-0.5">0</p>
           </div>
-          <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm">
-            <p class="text-[10px] font-bold text-slate-400 uppercase">Siswa Sakit (S)</p>
-            <p id="stat-jurnal-sakit" class="text-2xl font-extrabold text-sky-600 mt-1">0</p>
+          <div class="bg-white p-2.5 rounded-2xl border border-slate-200/80 shadow-sm text-center">
+            <p class="text-[9px] font-bold text-slate-400 uppercase">Sakit</p>
+            <p id="stat-jurnal-sakit" class="text-lg font-extrabold text-sky-600 mt-0.5">0</p>
           </div>
-          <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm">
-            <p class="text-[10px] font-bold text-slate-400 uppercase">Siswa Izin (I)</p>
-            <p id="stat-jurnal-izin" class="text-2xl font-extrabold text-amber-600 mt-1">0</p>
+          <div class="bg-white p-2.5 rounded-2xl border border-slate-200/80 shadow-sm text-center">
+            <p class="text-[9px] font-bold text-slate-400 uppercase">Izin</p>
+            <p id="stat-jurnal-izin" class="text-lg font-extrabold text-amber-600 mt-0.5">0</p>
           </div>
-          <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm">
-            <p class="text-[10px] font-bold text-slate-400 uppercase">Siswa Alpa (A)</p>
-            <p id="stat-jurnal-alpa" class="text-2xl font-extrabold text-rose-600 mt-1">0</p>
+          <div class="bg-white p-2.5 rounded-2xl border border-slate-200/80 shadow-sm text-center">
+            <p class="text-[9px] font-bold text-slate-400 uppercase">Alpa</p>
+            <p id="stat-jurnal-alpa" class="text-lg font-extrabold text-rose-600 mt-0.5">0</p>
           </div>
         </div>
 
         <!-- TABEL SISWA TIDAK HADIR (S/I/A) -->
         <div class="bg-white rounded-3xl border border-rose-200/80 shadow-sm overflow-hidden">
-          <div class="bg-rose-50/80 px-4 py-3 border-b border-rose-100 flex justify-between items-center">
-            <h2 class="text-xs font-extrabold text-rose-900 uppercase tracking-wider">🚨 Rekap Siswa Tidak Hadir (Sakit / Izin / Alpa)</h2>
-            <span id="badge-siswa-absen" class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold">0 Catatan</span>
+          <div class="bg-rose-50/80 px-3.5 py-2.5 border-b border-rose-100 flex justify-between items-center">
+            <h2 class="text-[11px] font-extrabold text-rose-900 uppercase tracking-wider">🚨 Siswa Tidak Hadir (S/I/A)</h2>
+            <span id="badge-siswa-absen" class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold">0</span>
           </div>
-          <div class="overflow-x-auto max-h-64">
-            <table class="w-full text-left border-collapse text-xs">
+          <div class="overflow-x-auto max-h-56">
+            <table class="w-full text-left border-collapse text-xs whitespace-nowrap">
               <thead>
                 <tr class="bg-slate-50 text-slate-500 border-b border-slate-200 text-[10px] uppercase">
-                  <th class="py-2.5 px-4">Tanggal &amp; Jam</th>
-                  <th class="py-2.5 px-4">Kelas</th>
-                  <th class="py-2.5 px-4">Nama Siswa (NISN)</th>
-                  <th class="py-2.5 px-4">Ket</th>
-                  <th class="py-2.5 px-4">Mapel &amp; Guru Pelapor</th>
+                  <th class="py-2 px-3">Kelas</th>
+                  <th class="py-2 px-3">Nama Siswa</th>
+                  <th class="py-2 px-3">Ket</th>
+                  <th class="py-2 px-3">Mapel &amp; Waktu</th>
                 </tr>
               </thead>
               <tbody id="tbody-siswa-tidak-hadir" class="divide-y divide-slate-100">
-                <tr><td colspan="5" class="py-6 text-center text-slate-400">Belum ada data ketidakhadiran siswa.</td></tr>
+                <tr><td colspan="4" class="py-5 text-center text-slate-400">Belum ada data ketidakhadiran siswa.</td></tr>
               </tbody>
             </table>
           </div>
@@ -371,18 +380,19 @@
 
         <!-- TABEL LOG JURNAL MENGAJAR GURU -->
         <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
-          <div class="px-4 py-3.5 border-b border-slate-100 flex justify-between items-center">
-            <h2 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">📖 Log Jurnal Mengajar Guru</h2>
+          <div class="px-3.5 py-3 border-b border-slate-100 flex justify-between items-center">
+            <h2 class="text-[11px] font-extrabold text-slate-800 uppercase tracking-wider">📖 Log Jurnal Mengajar</h2>
+            <span class="text-[10px] text-slate-400">Geser &rarr;</span>
           </div>
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
+            <table class="w-full text-left border-collapse text-xs whitespace-nowrap">
               <thead>
                 <tr class="bg-brand-900 text-white text-[10px] uppercase tracking-wider">
-                  <th class="py-3 px-4">Tanggal / Jam</th>
-                  <th class="py-3 px-4">Guru Pengajar</th>
-                  <th class="py-3 px-4">Kelas &amp; Mapel</th>
-                  <th class="py-3 px-4">Materi Pokok &amp; Catatan</th>
-                  <th class="py-3 px-4">Kehadiran Siswa</th>
+                  <th class="py-2.5 px-3">Waktu</th>
+                  <th class="py-2.5 px-3">Guru</th>
+                  <th class="py-2.5 px-3">Kelas &amp; Mapel</th>
+                  <th class="py-2.5 px-3">Materi</th>
+                  <th class="py-2.5 px-3">Absensi</th>
                 </tr>
               </thead>
               <tbody id="tbody-log-jurnal" class="divide-y divide-slate-100">
@@ -396,130 +406,130 @@
       <!-- =================================================================== -->
       <!-- TAB 5: MASTER DATA (AGENDA GLOBAL, JADWAL, SISWA, STAF & SISTEM)    -->
       <!-- =================================================================== -->
-      <section id="tab-master" class="hidden space-y-4">
-        <!-- SUB-NAVIGASI MASTER DATA -->
-        <div class="bg-white p-2 rounded-2xl border border-slate-200/80 shadow-sm grid grid-cols-5 gap-1.5">
+      <section id="tab-master" class="hidden space-y-3.5">
+        <!-- SUB-NAVIGASI MASTER DATA (SCROLLABLE MOBILE) -->
+        <div class="bg-white p-1.5 rounded-2xl border border-slate-200/80 shadow-sm flex overflow-x-auto no-scrollbar gap-1">
           <button type="button" id="subnav-agenda" onclick="switchSubTabMaster('agenda')"
-            class="py-2.5 px-2 rounded-xl text-[11px] font-bold transition bg-brand-800 text-white shadow truncate">
-            📢 Agenda Global
+            class="shrink-0 py-2 px-3 rounded-xl text-[11px] font-bold transition bg-brand-800 text-white shadow">
+            📢 Agenda
           </button>
           <button type="button" id="subnav-jadwal" onclick="switchSubTabMaster('jadwal')"
-            class="py-2.5 px-2 rounded-xl text-[11px] font-bold transition text-slate-600 hover:bg-slate-100 truncate">
-            📅 Master Jadwal
+            class="shrink-0 py-2 px-3 rounded-xl text-[11px] font-bold transition text-slate-600 hover:bg-slate-100">
+            📅 Jadwal
           </button>
           <button type="button" id="subnav-siswa" onclick="switchSubTabMaster('siswa')"
-            class="py-2.5 px-2 rounded-xl text-[11px] font-bold transition text-slate-600 hover:bg-slate-100 truncate">
-            🎓 Master Siswa
+            class="shrink-0 py-2 px-3 rounded-xl text-[11px] font-bold transition text-slate-600 hover:bg-slate-100">
+            🎓 Siswa
           </button>
           <button type="button" id="subnav-staff" onclick="switchSubTabMaster('staff')"
-            class="py-2.5 px-2 rounded-xl text-[11px] font-bold transition text-slate-600 hover:bg-slate-100 truncate">
-            👩‍🏫 Master Staf
+            class="shrink-0 py-2 px-3 rounded-xl text-[11px] font-bold transition text-slate-600 hover:bg-slate-100">
+            👩‍🏫 Staf
           </button>
           <button type="button" id="subnav-sistem" onclick="switchSubTabMaster('sistem')"
-            class="py-2.5 px-2 rounded-xl text-[11px] font-bold transition text-slate-600 hover:bg-slate-100 truncate">
-            ⚙️ Sistem &amp; PIN
+            class="shrink-0 py-2 px-3 rounded-xl text-[11px] font-bold transition text-slate-600 hover:bg-slate-100">
+            ⚙️ Sistem
           </button>
         </div>
 
         <!-- =============================================================== -->
         <!-- SUB-PANEL 5A: MODE AGENDA GLOBAL (DENGAN CAKUPAN PESERTA)       -->
         <!-- =============================================================== -->
-        <div id="panel-master-agenda" class="space-y-4">
-          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm">
-            <div class="flex items-start justify-between mb-4">
+        <div id="panel-master-agenda" class="space-y-3.5">
+          <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm">
+            <div class="flex items-start justify-between mb-3">
               <div>
-                <h2 class="text-sm font-extrabold text-slate-900">📢 Tambah / Edit Mode Agenda Global</h2>
-                <p class="text-[11px] text-slate-500 mt-0.5">
-                  Atur kegiatan sekolah, rapat dinas, atau hari libur beserta cakupan peserta wajib hadir secara terpusat.
-                </p>
+                <h2 class="text-sm font-extrabold text-slate-900">📢 Mode Agenda Global</h2>
+                <p class="text-[11px] text-slate-500 mt-0.5">Atur kegiatan, rapat, atau libur &amp; peserta wajib hadir.</p>
               </div>
-              <button type="button" onclick="resetFormAgendaGlobal()" class="text-xs font-bold text-slate-400 hover:text-slate-700">
-                Reset Form
+              <button type="button" onclick="resetFormAgendaGlobal()" class="text-[11px] font-bold text-slate-400 hover:text-slate-700">
+                Reset
               </button>
             </div>
 
-            <form onsubmit="simpanAgendaGlobal(event)" class="grid grid-cols-1 sm:grid-cols-6 gap-3 text-xs">
+            <form onsubmit="simpanAgendaGlobal(event)" class="space-y-3 text-xs">
               <input type="hidden" id="agd-row-number" value="0">
               <input type="hidden" id="agd-id" value="">
 
-              <div class="sm:col-span-4">
+              <div>
                 <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Nama Kegiatan / Judul Agenda</label>
-                <input type="text" id="agd-judul" required placeholder="Contoh: Rapat Kerja Awal Tahun / Ujian Akhir Semester / Libur Nasional"
-                  class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <input type="text" id="agd-judul" required placeholder="Contoh: Rapat Kerja / Ujian / Libur Nasional"
+                  class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
               </div>
 
-              <div class="sm:col-span-2">
-                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Jenis Agenda</label>
-                <select id="agd-jenis" onchange="onUbahJenisAgenda()"
-                  class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
-                  <option value="KEGIATAN">📌 Kegiatan Sekolah / Ujian</option>
-                  <option value="RAPAT">🤝 Rapat Dinas / Workshop</option>
-                  <option value="LIBUR">🗓️ Hari Libur / Non-KBM</option>
-                </select>
-              </div>
-
-              <div class="sm:col-span-2">
-                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Tanggal Mulai</label>
-                <input type="date" id="agd-tgl-mulai" required
-                  class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
-              </div>
-
-              <div class="sm:col-span-2">
-                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Tanggal Selesai</label>
-                <input type="date" id="agd-tgl-selesai" required
-                  class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
-              </div>
-
-              <div class="sm:col-span-2">
-                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Status Publikasi</label>
-                <select id="agd-status"
-                  class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
-                  <option value="Aktif">✅ Aktif (Tampil &amp; Berlaku)</option>
-                  <option value="Nonaktif">⏸️ Nonaktif / Arsip</option>
-                </select>
-              </div>
-
-              <div id="box-jam-agenda" class="sm:col-span-6 grid grid-cols-1 sm:grid-cols-6 gap-3 bg-brand-50/50 p-3.5 rounded-2xl border border-brand-100">
-                <div class="sm:col-span-3">
-                  <label class="block text-[10px] font-bold text-brand-900 uppercase mb-1">Batas Jam Masuk Agenda</label>
-                  <input type="time" id="agd-jam-masuk" value="07:00"
-                    class="w-full px-3.5 py-2 bg-white border border-brand-200 rounded-xl font-bold text-slate-800">
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Jenis Agenda</label>
+                  <select id="agd-jenis" onchange="onUbahJenisAgenda()"
+                    class="w-full px-2.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <option value="KEGIATAN">📌 Kegiatan / Ujian</option>
+                    <option value="RAPAT">🤝 Rapat Dinas</option>
+                    <option value="LIBUR">🗓️ Hari Libur</option>
+                  </select>
                 </div>
-                <div class="sm:col-span-3">
-                  <label class="block text-[10px] font-bold text-brand-900 uppercase mb-1">Minimal Jam Pulang Agenda</label>
-                  <input type="time" id="agd-jam-pulang" value="12:00"
-                    class="w-full px-3.5 py-2 bg-white border border-brand-200 rounded-xl font-bold text-slate-800">
+
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Status</label>
+                  <select id="agd-status"
+                    class="w-full px-2.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                    <option value="Aktif">✅ Aktif</option>
+                    <option value="Nonaktif">⏸️ Nonaktif</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Tanggal Mulai</label>
+                  <input type="date" id="agd-tgl-mulai" required
+                    class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                </div>
+
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Tanggal Selesai</label>
+                  <input type="date" id="agd-tgl-selesai" required
+                    class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                </div>
+              </div>
+
+              <div id="box-jam-agenda" class="space-y-3 bg-brand-50/60 p-3 rounded-2xl border border-brand-100">
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-[10px] font-bold text-brand-900 uppercase mb-1">Jam Masuk Agenda</label>
+                    <input type="time" id="agd-jam-masuk" value="07:00"
+                      class="w-full px-2.5 py-2 bg-white border border-brand-200 rounded-xl font-bold text-slate-800">
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-brand-900 uppercase mb-1">Jam Pulang Agenda</label>
+                    <input type="time" id="agd-jam-pulang" value="12:00"
+                      class="w-full px-2.5 py-2 bg-white border border-brand-200 rounded-xl font-bold text-slate-800">
+                  </div>
                 </div>
 
                 <!-- DROPDOWN CAKUPAN PESERTA WAJIB HADIR -->
-                <div class="sm:col-span-6 pt-1">
+                <div>
                   <label class="block text-[10px] font-bold text-brand-900 uppercase mb-1">Cakupan Peserta Wajib Hadir</label>
                   <select id="agd-cakupan" onchange="onUbahCakupanAgenda()"
-                    class="w-full px-3.5 py-2.5 bg-white border border-brand-200 rounded-xl font-bold text-brand-950 focus:outline-none focus:ring-2 focus:ring-brand-500">
-                    <option value="SEMUA">👥 Semua Guru &amp; Staf (Seluruh master_staff)</option>
-                    <option value="JADWAL_HARI_INI">📅 Hanya Guru yang Punya Jadwal Mengajar Hari Itu (+ Staf Fulltime)</option>
-                    <option value="TERPILIH">☑️ Beberapa Guru / Staf Terpilih (Checklist Manual)</option>
+                    class="w-full px-3 py-2.5 bg-white border border-brand-200 rounded-xl font-bold text-brand-950 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <option value="SEMUA">👥 Semua Guru &amp; Staf (SEMUA)</option>
+                    <option value="JADWAL_HARI_INI">📅 Hanya Guru Punya Jadwal Hari Itu</option>
+                    <option value="TERPILIH">☑️ Beberapa Guru / Staf Terpilih</option>
                   </select>
-                  <p id="agd-cakupan-hint" class="text-[10px] text-brand-700 mt-1 font-medium">
+                  <p id="agd-cakupan-hint" class="text-[10px] text-brand-700 mt-1 font-medium leading-relaxed">
                     Otomatis menjadwalkan seluruh nama di master_staff untuk hadir sesuai jam agenda.
                   </p>
                 </div>
 
                 <!-- KOTAK CHECKLIST BEBERAPA GURU / STAF TERPILIH -->
-                <div id="box-checklist-peserta-agenda" class="hidden sm:col-span-6 bg-white p-3.5 rounded-2xl border border-brand-200 space-y-2.5">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <p class="text-[11px] font-extrabold text-brand-950">Daftar Guru &amp; Staf Peserta Agenda</p>
-                      <p class="text-[10px] text-slate-500">Centang guru/staf yang wajib hadir pada agenda ini.</p>
-                    </div>
-                    <div class="flex items-center space-x-1.5">
-                      <span id="badge-jml-peserta-terpilih" class="px-2.5 py-1 rounded-full bg-brand-100 text-brand-900 font-extrabold text-[10px]">
-                        0 Terpilih
-                      </span>
-                      <button type="button" onclick="pilihSemuaPesertaAgenda(true)" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-[10px] border border-emerald-200 transition">
+                <div id="box-checklist-peserta-agenda" class="hidden bg-white p-3 rounded-2xl border border-brand-200 space-y-2">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <span id="badge-jml-peserta-terpilih" class="px-2.5 py-1 rounded-full bg-brand-100 text-brand-900 font-extrabold text-[10px]">
+                      0 Terpilih
+                    </span>
+                    <div class="flex items-center space-x-1">
+                      <button type="button" onclick="pilihSemuaPesertaAgenda(true)" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-[10px] border border-emerald-200 transition">
                         ✓ Pilih Semua
                       </button>
-                      <button type="button" onclick="pilihSemuaPesertaAgenda(false)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[10px] transition">
+                      <button type="button" onclick="pilihSemuaPesertaAgenda(false)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[10px] transition">
                         ✕ Kosongkan
                       </button>
                     </div>
@@ -528,48 +538,45 @@
                   <input type="text" id="cari-peserta-agenda" oninput="renderChecklistPesertaAgenda()" placeholder="🔍 Cari nama guru, NIP, atau jabatan..."
                     class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
 
-                  <div id="list-checklist-peserta-agenda" class="max-h-56 overflow-y-auto divide-y divide-slate-100 border border-slate-200 rounded-xl">
+                  <div id="list-checklist-peserta-agenda" class="max-h-52 overflow-y-auto divide-y divide-slate-100 border border-slate-200 rounded-xl">
                     <div class="p-4 text-center text-slate-400 text-[11px]">Memuat daftar guru &amp; staf...</div>
                   </div>
                 </div>
               </div>
 
-              <div class="sm:col-span-6">
-                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Instruksi / Pengumuman untuk Guru (Tampil di Portal Guru)</label>
-                <textarea id="agd-instruksi" rows="2" placeholder="Contoh: Seluruh bapak/ibu guru mengenakan seragam batik sekolah dan hadir 15 menit sebelum acara dimulai."
-                  class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-800"></textarea>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Instruksi / Pengumuman untuk Guru</label>
+                <textarea id="agd-instruksi" rows="2" placeholder="Contoh: Mengenakan seragam batik sekolah & hadir 15 menit sebelum acara."
+                  class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-800"></textarea>
               </div>
 
-              <div class="sm:col-span-6 pt-1">
-                <button type="submit" id="btn-simpan-agenda" class="w-full bg-brand-800 hover:bg-brand-900 text-white font-bold py-3 rounded-xl shadow transition">
-                  💾 Simpan &amp; Terbitkan Mode Agenda Global
-                </button>
-              </div>
+              <button type="submit" id="btn-simpan-agenda" class="w-full bg-brand-800 hover:bg-brand-900 text-white font-bold py-3 rounded-xl shadow transition">
+                💾 Simpan &amp; Terbitkan Agenda Global
+              </button>
             </form>
           </div>
 
           <!-- DAFTAR AGENDA GLOBAL TERSIMPAN -->
           <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
-            <div class="px-4 py-3.5 border-b border-slate-100 flex justify-between items-center">
-              <h2 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">🗓️ Daftar Agenda Global Sekolah</h2>
-              <button type="button" onclick="muatAgendaGlobalTU()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
-                🔄 Refresh
+            <div class="px-3.5 py-3 border-b border-slate-100 flex justify-between items-center">
+              <h2 class="text-[11px] font-extrabold text-slate-800 uppercase tracking-wider">🗓️ Daftar Agenda Global</h2>
+              <button type="button" onclick="muatAgendaGlobalTU()" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+                🔄
               </button>
             </div>
             <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs">
+              <table class="w-full text-left border-collapse text-xs whitespace-nowrap">
                 <thead>
                   <tr class="bg-brand-900 text-white text-[10px] uppercase">
-                    <th class="py-3 px-4">Judul &amp; Jenis Agenda</th>
-                    <th class="py-3 px-4">Periode Tanggal</th>
-                    <th class="py-3 px-4">Ketentuan Jam</th>
-                    <th class="py-3 px-4">Cakupan Peserta</th>
-                    <th class="py-3 px-4 text-center">Status</th>
-                    <th class="py-3 px-4 text-right">Aksi</th>
+                    <th class="py-2.5 px-3">Judul Agenda</th>
+                    <th class="py-2.5 px-3">Periode</th>
+                    <th class="py-2.5 px-3">Jam &amp; Cakupan</th>
+                    <th class="py-2.5 px-3 text-center">Status</th>
+                    <th class="py-2.5 px-3 text-right">Aksi</th>
                   </tr>
                 </thead>
                 <tbody id="tbody-master-agenda" class="divide-y divide-slate-100">
-                  <tr><td colspan="6" class="py-8 text-center text-slate-400">Memuat daftar agenda global...</td></tr>
+                  <tr><td colspan="5" class="py-8 text-center text-slate-400">Memuat daftar agenda global...</td></tr>
                 </tbody>
               </table>
             </div>
@@ -579,17 +586,17 @@
         <!-- =============================================================== -->
         <!-- SUB-PANEL 5B: MASTER JADWAL MENGAJAR                            -->
         <!-- =============================================================== -->
-        <div id="panel-master-jadwal" class="hidden space-y-4">
-          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm">
+        <div id="panel-master-jadwal" class="hidden space-y-3.5">
+          <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm">
             <div class="flex items-center justify-between mb-3">
-              <h2 class="text-sm font-extrabold text-slate-800">➕ Tambah / Edit Jadwal Mengajar</h2>
-              <button type="button" onclick="resetFormJadwal()" class="text-xs font-bold text-slate-400 hover:text-slate-700">Reset Form</button>
+              <h2 class="text-sm font-extrabold text-slate-800">➕ Tambah / Edit Jadwal</h2>
+              <button type="button" onclick="resetFormJadwal()" class="text-[11px] font-bold text-slate-400 hover:text-slate-700">Reset</button>
             </div>
 
-            <form onsubmit="simpanJadwalTU(event)" class="grid grid-cols-1 sm:grid-cols-6 gap-3 text-xs">
+            <form onsubmit="simpanJadwalTU(event)" class="space-y-3 text-xs">
               <input type="hidden" id="jdw-row-number" value="0">
 
-              <div class="sm:col-span-2">
+              <div>
                 <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Pilih Guru</label>
                 <select id="jdw-pilih-guru" onchange="isiOtomatisNamaGuruJadwal()" required
                   class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
@@ -597,80 +604,76 @@
                 </select>
               </div>
 
-              <div>
-                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Hari</label>
-                <select id="jdw-hari" required class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
-                  <option value="Senin">Senin</option>
-                  <option value="Selasa">Selasa</option>
-                  <option value="Rabu">Rabu</option>
-                  <option value="Kamis">Kamis</option>
-                  <option value="Jumat">Jumat</option>
-                  <option value="Sabtu">Sabtu</option>
-                </select>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Hari</label>
+                  <select id="jdw-hari" required class="w-full px-2.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                    <option value="Senin">Senin</option>
+                    <option value="Selasa">Selasa</option>
+                    <option value="Rabu">Rabu</option>
+                    <option value="Kamis">Kamis</option>
+                    <option value="Jumat">Jumat</option>
+                    <option value="Sabtu">Sabtu</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Jam Pulang</label>
+                  <input type="time" id="jdw-jam-pulang" value="14:00" required
+                    class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Mulai Jam</label>
+                  <input type="number" id="jdw-jam-mulai" min="1" max="12" required placeholder="1"
+                    class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 text-center">
+                </div>
+
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Sampai Jam</label>
+                  <input type="number" id="jdw-jam-sampai" min="1" max="12" required placeholder="4"
+                    class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 text-center">
+                </div>
+
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Kelas</label>
+                  <input type="text" id="jdw-kelas" required placeholder="XII TKJ 1"
+                    class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 uppercase">
+                </div>
               </div>
 
               <div>
-                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Mulai Jam Ke-</label>
-                <input type="number" id="jdw-jam-mulai" min="1" max="12" required placeholder="1"
-                  class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 text-center">
-              </div>
-
-              <div>
-                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Sampai Jam Ke-</label>
-                <input type="number" id="jdw-jam-sampai" min="1" max="12" required placeholder="4"
-                  class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 text-center">
-              </div>
-
-              <div>
-                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Jam Pulang</label>
-                <input type="time" id="jdw-jam-pulang" value="14:00" required
-                  class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
-              </div>
-
-              <div class="sm:col-span-2">
-                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Kelas</label>
-                <input type="text" id="jdw-kelas" required placeholder="Contoh: XII TKJ 1"
-                  class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 uppercase">
-              </div>
-
-              <div class="sm:col-span-3">
                 <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Mata Pelajaran</label>
                 <input type="text" id="jdw-mapel" required placeholder="Contoh: Administrasi Sistem Jaringan"
                   class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
               </div>
 
-              <div class="flex items-end">
-                <button type="submit" id="btn-simpan-jadwal" class="w-full bg-brand-800 hover:bg-brand-900 text-white font-bold py-2.5 rounded-xl shadow transition">
-                  💾 Simpan
-                </button>
-              </div>
+              <button type="submit" id="btn-simpan-jadwal" class="w-full bg-brand-800 hover:bg-brand-900 text-white font-bold py-2.5 rounded-xl shadow transition">
+                💾 Simpan Jadwal
+              </button>
             </form>
           </div>
 
           <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
-            <div class="px-4 py-3.5 border-b border-slate-100 flex flex-wrap justify-between items-center gap-2">
-              <h2 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">📋 Daftar Jadwal Mengajar</h2>
-              <div class="flex items-center space-x-2">
-                <input type="text" id="cari-master-jadwal" oninput="renderTabelJadwalTU()" placeholder="🔍 Cari nama / hari / kelas..."
-                  class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium">
-                <button onclick="muatJadwalTU()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">🔄</button>
-              </div>
+            <div class="px-3.5 py-3 border-b border-slate-100 flex items-center justify-between gap-2">
+              <input type="text" id="cari-master-jadwal" oninput="renderTabelJadwalTU()" placeholder="🔍 Cari nama / hari / kelas..."
+                class="flex-1 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium">
+              <button onclick="muatJadwalTU()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">🔄</button>
             </div>
-            <div class="overflow-x-auto max-h-[28rem]">
-              <table class="w-full text-left border-collapse text-xs">
+            <div class="overflow-x-auto max-h-96">
+              <table class="w-full text-left border-collapse text-xs whitespace-nowrap">
                 <thead>
                   <tr class="bg-brand-900 text-white text-[10px] uppercase">
-                    <th class="py-3 px-4">Guru (NIP)</th>
-                    <th class="py-3 px-4">Hari</th>
-                    <th class="py-3 px-4 text-center">Jam Ke</th>
-                    <th class="py-3 px-4">Kelas</th>
-                    <th class="py-3 px-4">Mata Pelajaran</th>
-                    <th class="py-3 px-4 text-center">Pulang</th>
-                    <th class="py-3 px-4 text-right">Aksi</th>
+                    <th class="py-2.5 px-3">Guru</th>
+                    <th class="py-2.5 px-3">Hari &amp; Jam</th>
+                    <th class="py-2.5 px-3">Kelas &amp; Mapel</th>
+                    <th class="py-2.5 px-3 text-right">Aksi</th>
                   </tr>
                 </thead>
                 <tbody id="tbody-master-jadwal" class="divide-y divide-slate-100">
-                  <tr><td colspan="7" class="py-8 text-center text-slate-400">Memuat data jadwal...</td></tr>
+                  <tr><td colspan="4" class="py-8 text-center text-slate-400">Memuat data jadwal...</td></tr>
                 </tbody>
               </table>
             </div>
@@ -680,99 +683,93 @@
         <!-- =============================================================== -->
         <!-- SUB-PANEL 5C: MASTER DATA SISWA                                 -->
         <!-- =============================================================== -->
-        <div id="panel-master-siswa" class="hidden space-y-4">
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm">
-              <div class="flex items-center justify-between mb-3">
-                <h2 class="text-sm font-extrabold text-slate-800">🎓 Tambah / Edit 1 Siswa</h2>
-                <button type="button" onclick="resetFormSiswa()" class="text-xs font-bold text-slate-400 hover:text-slate-700">Reset</button>
-              </div>
-              <form onsubmit="simpanSiswaTU(event)" class="grid grid-cols-2 gap-3 text-xs">
-                <input type="hidden" id="ssw-row-number" value="0">
-                <div>
-                  <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">NISN</label>
-                  <input type="text" id="ssw-nisn" required placeholder="0081234567"
-                    class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
-                </div>
-                <div>
-                  <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Kelas</label>
-                  <input type="text" id="ssw-kelas" required placeholder="XII TKJ 1"
-                    class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 uppercase">
-                </div>
-                <div class="col-span-2">
-                  <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Nama Lengkap Siswa</label>
-                  <input type="text" id="ssw-nama" required placeholder="AHMAD FAUZI"
-                    class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 uppercase">
-                </div>
-                <div>
-                  <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">L / P</label>
-                  <select id="ssw-lp" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
-                    <option value="L">Laki-laki (L)</option>
-                    <option value="P">Perempuan (P)</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Status</label>
-                  <select id="ssw-status" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
-                    <option value="Aktif">Aktif</option>
-                    <option value="Lulus">Lulus</option>
-                    <option value="Pindah">Pindah</option>
-                  </select>
-                </div>
-                <div class="col-span-2 pt-1">
-                  <button type="submit" id="btn-simpan-siswa" class="w-full bg-brand-800 hover:bg-brand-900 text-white font-bold py-2.5 rounded-xl shadow transition">
-                    💾 Simpan Data Siswa
-                  </button>
-                </div>
-              </form>
+        <div id="panel-master-siswa" class="hidden space-y-3.5">
+          <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-sm font-extrabold text-slate-800">🎓 Tambah / Edit 1 Siswa</h2>
+              <button type="button" onclick="resetFormSiswa()" class="text-[11px] font-bold text-slate-400 hover:text-slate-700">Reset</button>
             </div>
-
-            <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm flex flex-col justify-between space-y-3">
+            <form onsubmit="simpanSiswaTU(event)" class="grid grid-cols-2 gap-2.5 text-xs">
+              <input type="hidden" id="ssw-row-number" value="0">
               <div>
-                <h2 class="text-sm font-extrabold text-slate-800">📥 Import Massal Siswa (Copy-Paste Excel)</h2>
-                <p class="text-[11px] text-slate-500 mt-1">
-                  Salin 4 kolom dari Excel (<b>NISN [Tab] Nama [Tab] Kelas [Tab] L/P</b>) lalu tempel di kotak bawah:
-                </p>
-                <textarea id="textarea-import-siswa" rows="4" placeholder="0081112223&#9;BUDI SANTOSO&#9;X TKJ 1&#9;L&#10;0081112224&#9;SITI AMINAH&#9;X TKJ 1&#9;P"
-                  class="mt-2 w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-[11px] font-mono focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">NISN</label>
+                <input type="text" id="ssw-nisn" required placeholder="0081234567"
+                  class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
               </div>
-              <button type="button" id="btn-import-siswa" onclick="prosesImportMassalSiswa()"
-                class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-xs shadow transition">
-                🚀 Proses Import Massal ke master_siswa
-              </button>
-            </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Kelas</label>
+                <input type="text" id="ssw-kelas" required placeholder="XII TKJ 1"
+                  class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 uppercase">
+              </div>
+              <div class="col-span-2">
+                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Nama Lengkap Siswa</label>
+                <input type="text" id="ssw-nama" required placeholder="AHMAD FAUZI"
+                  class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 uppercase">
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">L / P</label>
+                <select id="ssw-lp" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                  <option value="L">Laki-laki (L)</option>
+                  <option value="P">Perempuan (P)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Status</label>
+                <select id="ssw-status" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                  <option value="Aktif">Aktif</option>
+                  <option value="Lulus">Lulus</option>
+                  <option value="Pindah">Pindah</option>
+                </select>
+              </div>
+              <div class="col-span-2 pt-1">
+                <button type="submit" id="btn-simpan-siswa" class="w-full bg-brand-800 hover:bg-brand-900 text-white font-bold py-2.5 rounded-xl shadow transition">
+                  💾 Simpan Data Siswa
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm space-y-2.5">
+            <h2 class="text-sm font-extrabold text-slate-800">📥 Import Massal Siswa (Copy-Paste Excel)</h2>
+            <p class="text-[11px] text-slate-500">
+              Salin 4 kolom dari Excel (<b>NISN [Tab] Nama [Tab] Kelas [Tab] L/P</b>):
+            </p>
+            <textarea id="textarea-import-siswa" rows="3" placeholder="0081112223&#9;BUDI SANTOSO&#9;X TKJ 1&#9;L"
+              class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-[11px] font-mono focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+            <button type="button" id="btn-import-siswa" onclick="prosesImportMassalSiswa()"
+              class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-xs shadow transition">
+              🚀 Proses Import Massal
+            </button>
           </div>
 
           <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
-            <div class="px-4 py-3.5 border-b border-slate-100 flex flex-wrap justify-between items-center gap-2">
-              <div class="flex items-center space-x-2">
-                <h2 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">📋 Daftar Siswa Terdaftar</h2>
+            <div class="px-3.5 py-3 border-b border-slate-100 space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="text-[11px] font-extrabold text-slate-800 uppercase">📋 Daftar Siswa</span>
                 <span id="badge-total-siswa" class="px-2 py-0.5 rounded-full bg-brand-100 text-brand-800 text-[10px] font-bold">0 Siswa</span>
               </div>
-              <div class="flex items-center space-x-2">
+              <div class="flex items-center space-x-1.5">
                 <select id="filter-master-siswa-kelas" onchange="renderTabelSiswaTU()"
-                  class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700">
+                  class="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700">
                   <option value="">Semua Kelas</option>
                 </select>
-                <input type="text" id="cari-master-siswa" oninput="renderTabelSiswaTU()" placeholder="🔍 Cari NISN / Nama..."
-                  class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium">
-                <button onclick="muatSiswaTU()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">🔄</button>
+                <input type="text" id="cari-master-siswa" oninput="renderTabelSiswaTU()" placeholder="🔍 Cari..."
+                  class="flex-1 min-w-0 px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium">
+                <button onclick="muatSiswaTU()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">🔄</button>
               </div>
             </div>
-            <div class="overflow-x-auto max-h-[28rem]">
-              <table class="w-full text-left border-collapse text-xs">
+            <div class="overflow-x-auto max-h-96">
+              <table class="w-full text-left border-collapse text-xs whitespace-nowrap">
                 <thead>
                   <tr class="bg-brand-900 text-white text-[10px] uppercase">
-                    <th class="py-3 px-4">NISN</th>
-                    <th class="py-3 px-4">Nama Lengkap</th>
-                    <th class="py-3 px-4">Kelas</th>
-                    <th class="py-3 px-4 text-center">L/P</th>
-                    <th class="py-3 px-4 text-center">Status</th>
-                    <th class="py-3 px-4 text-right">Aksi</th>
+                    <th class="py-2.5 px-3">Siswa</th>
+                    <th class="py-2.5 px-3">Kelas</th>
+                    <th class="py-2.5 px-3 text-center">Status</th>
+                    <th class="py-2.5 px-3 text-right">Aksi</th>
                   </tr>
                 </thead>
                 <tbody id="tbody-master-siswa" class="divide-y divide-slate-100">
-                  <tr><td colspan="6" class="py-8 text-center text-slate-400">Memuat data siswa...</td></tr>
+                  <tr><td colspan="4" class="py-8 text-center text-slate-400">Memuat data siswa...</td></tr>
                 </tbody>
               </table>
             </div>
@@ -782,32 +779,32 @@
         <!-- =============================================================== -->
         <!-- SUB-PANEL 5D: MASTER DATA STAF & GURU                           -->
         <!-- =============================================================== -->
-        <div id="panel-master-staff" class="hidden space-y-4">
-          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm">
+        <div id="panel-master-staff" class="hidden space-y-3.5">
+          <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm">
             <div class="flex items-center justify-between mb-3">
-              <h2 class="text-sm font-extrabold text-slate-800">👩‍🏫 Tambah / Edit Guru &amp; Tenaga Kependidikan</h2>
-              <button type="button" onclick="resetFormStaff()" class="text-xs font-bold text-slate-400 hover:text-slate-700">Reset Form</button>
+              <h2 class="text-sm font-extrabold text-slate-800">👩‍🏫 Tambah / Edit Guru &amp; Staf</h2>
+              <button type="button" onclick="resetFormStaff()" class="text-[11px] font-bold text-slate-400 hover:text-slate-700">Reset</button>
             </div>
 
-            <form onsubmit="simpanStaffTU(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+            <form onsubmit="simpanStaffTU(event)" class="space-y-2.5 text-xs">
               <input type="hidden" id="stf-row-number" value="0">
 
               <div>
                 <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">NIP / Kode Guru</label>
                 <input type="text" id="stf-nip" required placeholder="Contoh: 198501012010011001"
-                  class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                  class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
               </div>
 
-              <div class="sm:col-span-2">
+              <div>
                 <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Nama Lengkap &amp; Gelar</label>
                 <input type="text" id="stf-nama" required placeholder="Contoh: Drs. H. AHMAD FAUZI, M.Pd"
-                  class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 uppercase">
+                  class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 uppercase">
               </div>
 
               <div>
                 <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Jabatan / Otoritas</label>
                 <input type="text" id="stf-jabatan" list="list-jabatan-opsi" required placeholder="Pilih atau ketik..."
-                  class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                  class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
                 <datalist id="list-jabatan-opsi">
                   <option value="Guru Mapel">
                   <option value="Wali Kelas">
@@ -820,41 +817,30 @@
                 </datalist>
               </div>
 
-              <div class="sm:col-span-4 pt-1 flex justify-end">
-                <button type="submit" id="btn-simpan-staff" class="px-6 py-2.5 bg-brand-800 hover:bg-brand-900 text-white font-bold rounded-xl shadow transition">
-                  💾 Simpan Data Guru / Staf
-                </button>
-              </div>
+              <button type="submit" id="btn-simpan-staff" class="w-full py-2.5 bg-brand-800 hover:bg-brand-900 text-white font-bold rounded-xl shadow transition">
+                💾 Simpan Data Guru / Staf
+              </button>
             </form>
-            <p class="text-[11px] text-slate-400 mt-2">
-              💡 <b>Info Otoritas:</b> Jabatan yang mengandung kata <i>TU, Operator, Staf, Admin, Waka, Kepala,</i> atau <i>Piket</i> otomatis dapat masuk ke Dashboard TU.
-            </p>
           </div>
 
           <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
-            <div class="px-4 py-3.5 border-b border-slate-100 flex flex-wrap justify-between items-center gap-2">
-              <div class="flex items-center space-x-2">
-                <h2 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">📋 Daftar Guru &amp; Staf (master_staff)</h2>
-                <span id="badge-total-staff" class="px-2 py-0.5 rounded-full bg-brand-100 text-brand-800 text-[10px] font-bold">0 Orang</span>
-              </div>
-              <div class="flex items-center space-x-2">
-                <input type="text" id="cari-master-staff" oninput="renderTabelStaffTU()" placeholder="🔍 Cari NIP / Nama / Jabatan..."
-                  class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium">
-                <button onclick="muatStaffTU()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">🔄</button>
-              </div>
+            <div class="px-3.5 py-3 border-b border-slate-100 flex items-center justify-between gap-2">
+              <span id="badge-total-staff" class="shrink-0 px-2 py-0.5 rounded-full bg-brand-100 text-brand-800 text-[10px] font-bold">0 Orang</span>
+              <input type="text" id="cari-master-staff" oninput="renderTabelStaffTU()" placeholder="🔍 Cari NIP / Nama..."
+                class="flex-1 min-w-0 px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium">
+              <button onclick="muatStaffTU()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">🔄</button>
             </div>
-            <div class="overflow-x-auto max-h-[28rem]">
-              <table class="w-full text-left border-collapse text-xs">
+            <div class="overflow-x-auto max-h-96">
+              <table class="w-full text-left border-collapse text-xs whitespace-nowrap">
                 <thead>
                   <tr class="bg-brand-900 text-white text-[10px] uppercase">
-                    <th class="py-3 px-4">NIP / Kode</th>
-                    <th class="py-3 px-4">Nama Lengkap</th>
-                    <th class="py-3 px-4">Jabatan</th>
-                    <th class="py-3 px-4 text-right">Aksi</th>
+                    <th class="py-2.5 px-3">Nama &amp; NIP</th>
+                    <th class="py-2.5 px-3">Jabatan</th>
+                    <th class="py-2.5 px-3 text-right">Aksi</th>
                   </tr>
                 </thead>
                 <tbody id="tbody-master-staff" class="divide-y divide-slate-100">
-                  <tr><td colspan="4" class="py-8 text-center text-slate-400">Memuat data staf...</td></tr>
+                  <tr><td colspan="3" class="py-8 text-center text-slate-400">Memuat data staf...</td></tr>
                 </tbody>
               </table>
             </div>
@@ -864,116 +850,110 @@
         <!-- =============================================================== -->
         <!-- SUB-PANEL 5E: PENGATURAN SISTEM & KEAMANAN PIN OPERATOR         -->
         <!-- =============================================================== -->
-        <div id="panel-master-sistem" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm">
-            <h2 class="text-sm font-extrabold text-slate-800 mb-1">⚙️ Parameter Sistem Presensi (system_config)</h2>
-            <p class="text-[11px] text-slate-400 mb-4">Perubahan langsung diterapkan ke validasi absensi dan GPS aplikasi guru.</p>
+        <div id="panel-master-sistem" class="hidden space-y-3.5">
+          <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm">
+            <h2 class="text-sm font-extrabold text-slate-800 mb-1">⚙️ Parameter Sistem Presensi</h2>
+            <p class="text-[11px] text-slate-400 mb-3">Langsung diterapkan ke validasi absensi &amp; GPS aplikasi guru.</p>
 
-            <form onsubmit="simpanConfigTU(event)" class="grid grid-cols-2 gap-3 text-xs">
+            <form onsubmit="simpanConfigTU(event)" class="grid grid-cols-2 gap-2.5 text-xs">
               <div>
-                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Jam Masuk (Jam Ke-1)</label>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Jam Masuk (Jam 1)</label>
                 <input type="time" id="cfg-jam-ke-1" required
-                  class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                  class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
               </div>
 
               <div>
-                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Jam Pulang Staf Fulltime</label>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Jam Pulang Staf</label>
                 <input type="time" id="cfg-jam-pulang-staf" required
-                  class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                  class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
               </div>
 
               <div class="col-span-2">
                 <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Kode Bypass QR Darurat</label>
                 <input type="text" id="cfg-kode-bypass" placeholder="Contoh: DARURAT2026"
-                  class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                  class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
               </div>
 
               <div>
                 <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Latitude Sekolah</label>
                 <input type="text" id="cfg-lat-sekolah" required placeholder="-7.0554952"
-                  class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-mono font-bold text-slate-800">
+                  class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl font-mono font-bold text-slate-800">
               </div>
 
               <div>
                 <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Longitude Sekolah</label>
                 <input type="text" id="cfg-lng-sekolah" required placeholder="111.7952576"
-                  class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-mono font-bold text-slate-800">
+                  class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl font-mono font-bold text-slate-800">
               </div>
 
               <div class="col-span-2">
                 <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Radius Toleransi GPS (Meter)</label>
                 <input type="number" id="cfg-radius-meter" min="10" max="5000" required placeholder="50"
-                  class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                  class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
               </div>
 
-              <div class="col-span-2 pt-2">
-                <button type="submit" id="btn-simpan-config" class="w-full bg-brand-800 hover:bg-brand-900 text-white font-bold py-3 rounded-xl shadow transition">
+              <div class="col-span-2 pt-1">
+                <button type="submit" id="btn-simpan-config" class="w-full bg-brand-800 hover:bg-brand-900 text-white font-bold py-2.5 rounded-xl shadow transition">
                   💾 Simpan Pengaturan Sistem
                 </button>
               </div>
             </form>
           </div>
 
-          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+          <div class="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-sm space-y-3">
             <div>
-              <h2 class="text-sm font-extrabold text-slate-800 mb-1">🔐 Ganti PIN Akses Operator TU</h2>
-              <p class="text-[11px] text-slate-400 mb-4">PIN baru berlaku untuk seluruh operator yang memiliki hak akses masuk ke Dashboard TU.</p>
-
-              <form onsubmit="simpanPinBaruTU(event)" class="space-y-3 text-xs">
-                <div>
-                  <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">PIN Baru (Minimal 4 Karakter)</label>
-                  <input type="password" id="cfg-pin-baru" minlength="4" required placeholder="Masukkan PIN baru..."
-                    class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold tracking-widest text-slate-800">
-                </div>
-
-                <div>
-                  <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Konfirmasi PIN Baru</label>
-                  <input type="password" id="cfg-pin-konfirmasi" minlength="4" required placeholder="Ulangi PIN baru..."
-                    class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold tracking-widest text-slate-800">
-                </div>
-
-                <div class="pt-2">
-                  <button type="submit" id="btn-ganti-pin" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 rounded-xl shadow transition">
-                    🔑 Perbarui PIN Operator TU
-                  </button>
-                </div>
-              </form>
+              <h2 class="text-sm font-extrabold text-slate-800 mb-0.5">🔐 Ganti PIN Operator TU</h2>
+              <p class="text-[11px] text-slate-400">Berlaku untuk seluruh operator dengan hak akses Dashboard TU.</p>
             </div>
 
-            <div class="mt-4 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
-              ⚠️ <b>Catatan Keamanan:</b> Simpan PIN baru Anda dengan baik. Sesi browser Anda saat ini akan otomatis diperbarui setelah penggantian PIN berhasil.
-            </div>
+            <form onsubmit="simpanPinBaruTU(event)" class="space-y-2.5 text-xs">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">PIN Baru (Min. 4 Karakter)</label>
+                <input type="password" id="cfg-pin-baru" minlength="4" required placeholder="Masukkan PIN baru..."
+                  class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold tracking-widest text-slate-800">
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Konfirmasi PIN Baru</label>
+                <input type="password" id="cfg-pin-konfirmasi" minlength="4" required placeholder="Ulangi PIN baru..."
+                  class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold tracking-widest text-slate-800">
+              </div>
+
+              <button type="submit" id="btn-ganti-pin" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl shadow transition">
+                🔑 Perbarui PIN Operator TU
+              </button>
+            </form>
           </div>
         </div>
       </section>
 
     </main>
 
-    <!-- NAVIGASI TAB BAWAH (5 MENU UTAMA) -->
-    <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-30">
-      <div class="max-w-5xl mx-auto grid grid-cols-5">
+    <!-- NAVIGASI TAB BAWAH (5 MENU UTAMA - MOBILE COMPACT max-w-md) -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white border-t border-slate-200 z-30">
+      <div class="grid grid-cols-5">
         <button onclick="switchTabTU('monitoring')" id="nav-monitoring"
-          class="py-2.5 flex flex-col items-center justify-center space-y-1 text-brand-800 font-extrabold border-t-2 border-brand-800 text-[10px]">
+          class="py-2.5 flex flex-col items-center justify-center space-y-0.5 text-brand-800 font-extrabold border-t-2 border-brand-800 text-[10px]">
           <span class="text-sm">📊</span>
           <span>Monitoring</span>
         </button>
         <button onclick="switchTabTU('input')" id="nav-input"
-          class="py-2.5 flex flex-col items-center justify-center space-y-1 text-slate-400 hover:text-slate-700 font-bold border-t-2 border-transparent text-[10px]">
+          class="py-2.5 flex flex-col items-center justify-center space-y-0.5 text-slate-400 hover:text-slate-700 font-bold border-t-2 border-transparent text-[10px]">
           <span class="text-sm">📝</span>
           <span>Input Izin</span>
         </button>
         <button onclick="switchTabTU('rekap')" id="nav-rekap"
-          class="py-2.5 flex flex-col items-center justify-center space-y-1 text-slate-400 hover:text-slate-700 font-bold border-t-2 border-transparent text-[10px]">
+          class="py-2.5 flex flex-col items-center justify-center space-y-0.5 text-slate-400 hover:text-slate-700 font-bold border-t-2 border-transparent text-[10px]">
           <span class="text-sm">📑</span>
           <span>Rekap</span>
         </button>
         <button onclick="switchTabTU('jurnal')" id="nav-jurnal"
-          class="py-2.5 flex flex-col items-center justify-center space-y-1 text-slate-400 hover:text-slate-700 font-bold border-t-2 border-transparent text-[10px]">
+          class="py-2.5 flex flex-col items-center justify-center space-y-0.5 text-slate-400 hover:text-slate-700 font-bold border-t-2 border-transparent text-[10px]">
           <span class="text-sm">📖</span>
           <span>E-Jurnal</span>
         </button>
         <button onclick="switchTabTU('master')" id="nav-master"
-          class="py-2.5 flex flex-col items-center justify-center space-y-1 text-slate-400 hover:text-slate-700 font-bold border-t-2 border-transparent text-[10px]">
+          class="py-2.5 flex flex-col items-center justify-center space-y-0.5 text-slate-400 hover:text-slate-700 font-bold border-t-2 border-transparent text-[10px]">
           <span class="text-sm">🗂️</span>
           <span>Master Data</span>
         </button>
@@ -983,9 +963,9 @@
 
   <!-- MODAL PREVIEW FOTO BUKTI -->
   <div id="foto-modal" onclick="tutupModalFoto()" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-    <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl">
-      <div class="p-4 bg-brand-900 text-white flex justify-between items-center">
-        <span id="foto-modal-title" class="text-xs font-bold">Bukti Foto Presensi</span>
+    <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl">
+      <div class="p-3.5 bg-brand-900 text-white flex justify-between items-center">
+        <span id="foto-modal-title" class="text-xs font-bold truncate pr-2">Bukti Foto Presensi</span>
         <button onclick="tutupModalFoto()" class="text-brand-200 hover:text-white text-sm font-bold">✕</button>
       </div>
       <div class="p-4 bg-slate-100 flex flex-col items-center space-y-3">
@@ -1168,12 +1148,12 @@
       tabs.forEach(t => {
         document.getElementById(`tab-${t}`).classList.add('hidden');
         const nav = document.getElementById(`nav-${t}`);
-        nav.className = "py-2.5 flex flex-col items-center justify-center space-y-1 text-slate-400 hover:text-slate-700 font-bold border-t-2 border-transparent text-[10px]";
+        nav.className = "py-2.5 flex flex-col items-center justify-center space-y-0.5 text-slate-400 hover:text-slate-700 font-bold border-t-2 border-transparent text-[10px]";
       });
 
       document.getElementById(`tab-${tabName}`).classList.remove('hidden');
       const activeNav = document.getElementById(`nav-${tabName}`);
-      activeNav.className = "py-2.5 flex flex-col items-center justify-center space-y-1 text-brand-800 font-extrabold border-t-2 border-brand-800 text-[10px]";
+      activeNav.className = "py-2.5 flex flex-col items-center justify-center space-y-0.5 text-brand-800 font-extrabold border-t-2 border-brand-800 text-[10px]";
 
       if (tabName === 'monitoring') muatDataHarian();
       if (tabName === 'rekap') muatRekapBulanan();
@@ -1190,11 +1170,11 @@
       const subs = ['agenda', 'jadwal', 'siswa', 'staff', 'sistem'];
       subs.forEach(s => {
         document.getElementById(`panel-master-${s}`).classList.add('hidden');
-        document.getElementById(`subnav-${s}`).className = "py-2.5 px-2 rounded-xl text-[11px] font-bold transition text-slate-600 hover:bg-slate-100 truncate";
+        document.getElementById(`subnav-${s}`).className = "shrink-0 py-2 px-3 rounded-xl text-[11px] font-bold transition text-slate-600 hover:bg-slate-100";
       });
 
       document.getElementById(`panel-master-${subName}`).classList.remove('hidden');
-      document.getElementById(`subnav-${subName}`).className = "py-2.5 px-2 rounded-xl text-[11px] font-bold transition bg-brand-800 text-white shadow truncate";
+      document.getElementById(`subnav-${subName}`).className = "shrink-0 py-2 px-3 rounded-xl text-[11px] font-bold transition bg-brand-800 text-white shadow";
 
       if (subName === 'agenda') {
         muatAgendaGlobalTU();
@@ -1234,13 +1214,13 @@
           bannerAgenda.classList.remove('hidden');
           const isLibur = agd.mode_operasional === "LIBUR";
           bannerAgenda.className = isLibur
-            ? "rounded-2xl p-3.5 border border-rose-200 bg-rose-50 text-rose-950 text-xs flex flex-wrap items-center justify-between gap-2"
-            : "rounded-2xl p-3.5 border border-amber-200 bg-amber-50 text-amber-950 text-xs flex flex-wrap items-center justify-between gap-2";
+            ? "rounded-2xl p-3 border border-rose-200 bg-rose-50 text-rose-950 text-xs space-y-1.5"
+            : "rounded-2xl p-3 border border-amber-200 bg-amber-50 text-amber-950 text-xs space-y-1.5";
           document.getElementById('monitoring-agenda-icon').innerText = isLibur ? "🗓️" : "📢";
-          document.getElementById('monitoring-agenda-title').innerText = `Mode Agenda Aktif: ${agd.nama_agenda}`;
+          document.getElementById('monitoring-agenda-title').innerText = `Agenda: ${agd.nama_agenda}`;
           document.getElementById('monitoring-agenda-desc').innerText = isLibur
             ? "Presensi harian diliburkan."
-            : `Jam Masuk: ${agd.jam_masuk} WIB • Jam Pulang: ${agd.jam_pulang} WIB`;
+            : `Masuk: ${agd.jam_masuk} WIB • Pulang: ${agd.jam_pulang} WIB`;
 
           const mapCakupan = {
             "SEMUA": "👥 Semua Guru & Staf",
@@ -1259,10 +1239,10 @@
         badgeBelum.innerText = `${data.belumAbsen.length} Orang`;
 
         if (data.belumAbsen.length === 0) {
-          boxBelum.innerHTML = `<span class="text-emerald-700 font-bold">✅ Seluruh guru/peserta wajib hadir pada tanggal ini sudah tercatat!</span>`;
+          boxBelum.innerHTML = `<span class="text-emerald-700 font-bold">✅ Seluruh peserta wajib hadir sudah tercatat!</span>`;
         } else {
           boxBelum.innerHTML = data.belumAbsen.map(g => `
-            <span class="px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 font-bold">
+            <span class="px-2.5 py-1 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 font-bold">
               ${g.nama} <span class="font-normal text-rose-500">(${g.jamKe})</span>
             </span>
           `).join('');
@@ -1281,28 +1261,25 @@
 
           const isTelat = row.status.toLowerCase().includes("terlambat") || row.status.toLowerCase().includes("mendahului");
           const isNonTugas = row.status.toLowerCase().includes("non-tugas");
-          const durasiText = row.durasi > 0 ? ` (${row.durasi} mnt)` : "";
+          const durasiText = row.durasi > 0 ? ` (${row.durasi}m)` : "";
           const statusClass = isTelat ? "text-rose-700 font-bold" : (isNonTugas ? "text-sky-700 font-semibold" : "text-slate-700 font-medium");
 
           const btnFoto = (row.foto && row.foto.startsWith("http"))
-            ? `<button onclick="bukaModalFoto('${row.foto}', '${row.nama.replace(/'/g, "\\'")}', '${row.kategori}')" class="text-brand-700 font-bold hover:underline">🖼️ Lihat Foto</button>`
+            ? `<button onclick="bukaModalFoto('${row.foto}', '${row.nama.replace(/'/g, "\\'")}', '${row.kategori}')" class="text-brand-700 font-bold hover:underline">🖼️ Foto</button>`
             : `<span class="text-slate-400">-</span>`;
 
           return `
             <tr class="hover:bg-slate-50/80">
-              <td class="py-3 px-4 font-bold text-slate-800">${row.jam} WIB</td>
-              <td class="py-3 px-4">
+              <td class="py-2.5 px-3 font-bold text-slate-800">${row.jam}</td>
+              <td class="py-2.5 px-3">
                 <p class="font-bold text-slate-900">${row.nama}</p>
-                <p class="text-[10px] text-slate-400">NIP: ${row.nip}</p>
+                <p class="text-[10px] text-slate-400">${row.nip}</p>
               </td>
-              <td class="py-3 px-4">
-                <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold ${badgeKat}">${row.kategori}</span>
+              <td class="py-2.5 px-3">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${badgeKat}">${row.kategori}</span>
               </td>
-              <td class="py-3 px-4 ${statusClass}">${row.status}${durasiText}</td>
-              <td class="py-3 px-4">
-                <p class="text-[10px] text-slate-500 truncate max-w-[160px]" title="${row.koordinat}">${row.koordinat}</p>
-                ${btnFoto}
-              </td>
+              <td class="py-2.5 px-3 ${statusClass}">${row.status}${durasiText}</td>
+              <td class="py-2.5 px-3">${btnFoto}</td>
             </tr>
           `;
         }).join('');
@@ -1360,7 +1337,7 @@
     }
 
     // =========================================================================
-    // TAB 3: REKAP BULANAN & EXPORT XLSX
+    // TAB 3: REKAP BULANAN & EXPORT XLSX BERFORMAT LENGKAP
     // =========================================================================
     function muatRekapBulanan() {
       const bulan = document.getElementById('filter-bulan-rekap').value;
@@ -1383,17 +1360,17 @@
         }
 
         tbody.innerHTML = cacheRekapBulanan.map((r, idx) => `
-          <tr class="hover:bg-slate-50">
-            <td class="py-2.5 px-3 text-center text-slate-400 font-bold">${idx + 1}</td>
-            <td class="py-2.5 px-3 font-mono text-[11px] text-slate-600">${r.nip}</td>
-            <td class="py-2.5 px-3 font-bold text-slate-900">${r.nama}</td>
-            <td class="py-2.5 px-3 text-center font-extrabold text-emerald-700">${r.totalHadir}</td>
-            <td class="py-2.5 px-3 text-center text-slate-700">${r.tepatWaktu}</td>
-            <td class="py-2.5 px-3 text-center font-bold ${r.jmlTerlambat > 0 ? 'text-amber-600' : 'text-slate-400'}">${r.jmlTerlambat}</td>
-            <td class="py-2.5 px-3 text-center text-slate-600">${r.menitTerlambat}</td>
-            <td class="py-2.5 px-3 text-center text-slate-600">${r.jmlPulangCepat}</td>
-            <td class="py-2.5 px-3 text-center font-bold text-sky-700">${r.jmlIzin}</td>
-            <td class="py-2.5 px-3 text-center font-bold text-rose-700">${r.jmlSakit}</td>
+          <tr class="hover:bg-emerald-50/40 ${idx % 2 === 1 ? 'bg-slate-50/70' : 'bg-white'}">
+            <td class="py-2 px-2.5 border-r border-slate-200 text-center text-slate-500 font-bold bg-slate-100/60">${idx + 1}</td>
+            <td class="py-2 px-2.5 border-r border-slate-200 font-bold text-slate-900 sticky left-0 ${idx % 2 === 1 ? 'bg-slate-50' : 'bg-white'} z-10">${r.nama}</td>
+            <td class="py-2 px-2.5 border-r border-slate-200 font-mono text-[10px] text-slate-600">${r.nip}</td>
+            <td class="py-2 px-2.5 border-r border-slate-200 text-center font-extrabold text-emerald-700 bg-emerald-50/40">${r.totalHadir}</td>
+            <td class="py-2 px-2.5 border-r border-slate-200 text-center text-slate-700">${r.tepatWaktu}</td>
+            <td class="py-2 px-2.5 border-r border-slate-200 text-center font-bold bg-amber-50/40 ${r.jmlTerlambat > 0 ? 'text-amber-700' : 'text-slate-400'}">${r.jmlTerlambat}</td>
+            <td class="py-2 px-2.5 border-r border-slate-200 text-center text-slate-600">${r.menitTerlambat}</td>
+            <td class="py-2 px-2.5 border-r border-slate-200 text-center text-slate-600">${r.jmlPulangCepat}</td>
+            <td class="py-2 px-2.5 border-r border-slate-200 text-center font-bold text-sky-700 bg-sky-50/40">${r.jmlIzin}</td>
+            <td class="py-2 px-2.5 text-center font-bold text-rose-700 bg-rose-50/40">${r.jmlSakit}</td>
           </tr>
         `).join('');
       })
@@ -1408,38 +1385,138 @@
       const periode = document.getElementById('filter-bulan-rekap').value || getBulanWIBStr();
       const wb = XLSX.utils.book_new();
 
-      const rowsRingkasan = cacheRekapBulanan.map((r, idx) => ({
-        "No": idx + 1,
-        "NIP": r.nip,
-        "Nama Guru / Staf": r.nama,
-        "Jabatan": r.jabatan,
-        "Total Hadir (Hari)": r.totalHadir,
-        "Tepat Waktu": r.tepatWaktu,
-        "Terlambat (Kali)": r.jmlTerlambat,
-        "Akumulasi Telat (Menit)": r.menitTerlambat,
-        "Pulang Cepat (Kali)": r.jmlPulangCepat,
-        "Akumulasi Pulang Cepat (Menit)": r.menitPulangCepat,
-        "Izin (Hari)": r.jmlIzin,
-        "Sakit (Hari)": r.jmlSakit
-      }));
-      const ws1 = XLSX.utils.json_to_sheet(rowsRingkasan);
+      // 1. SHEET REKAPITULASI BULANAN DENGAN HEADER SEKOLAH & TOTAL
+      const aoaRekap = [
+        ["REKAPITULASI PRESENSI GURU & TENAGA KEPENDIDIKAN"],
+        ["SMK MIFTAHUL HIKMAH"],
+        [`Periode Bulan: ${periode}`],
+        [],
+        [
+          "No", "NIP", "Nama Guru / Staf", "Jabatan",
+          "Total Hadir (Hari)", "Tepat Waktu", "Terlambat (Kali)",
+          "Akumulasi Telat (Menit)", "Pulang Cepat (Kali)",
+          "Akumulasi Plg Cepat (Menit)", "Izin (Hari)", "Sakit (Hari)"
+        ]
+      ];
+
+      let totHadir = 0, totTepat = 0, totTelat = 0, totMntTelat = 0, totPlgCepat = 0, totMntPlg = 0, totIzin = 0, totSakit = 0;
+
+      cacheRekapBulanan.forEach((r, idx) => {
+        totHadir += Number(r.totalHadir || 0);
+        totTepat += Number(r.tepatWaktu || 0);
+        totTelat += Number(r.jmlTerlambat || 0);
+        totMntTelat += Number(r.menitTerlambat || 0);
+        totPlgCepat += Number(r.jmlPulangCepat || 0);
+        totMntPlg += Number(r.menitPulangCepat || 0);
+        totIzin += Number(r.jmlIzin || 0);
+        totSakit += Number(r.jmlSakit || 0);
+
+        aoaRekap.push([
+          idx + 1,
+          String(r.nip),
+          r.nama,
+          r.jabatan || "-",
+          Number(r.totalHadir || 0),
+          Number(r.tepatWaktu || 0),
+          Number(r.jmlTerlambat || 0),
+          Number(r.menitTerlambat || 0),
+          Number(r.jmlPulangCepat || 0),
+          Number(r.menitPulangCepat || 0),
+          Number(r.jmlIzin || 0),
+          Number(r.jmlSakit || 0)
+        ]);
+      });
+
+      aoaRekap.push([
+        "", "", "TOTAL KESELURUHAN", "",
+        totHadir, totTepat, totTelat, totMntTelat, totPlgCepat, totMntPlg, totIzin, totSakit
+      ]);
+
+      const ws1 = XLSX.utils.aoa_to_sheet(aoaRekap);
+      ws1['!merges'] = [
+        { s: { r: 0, c: 0 }, e: { r: 0, c: 11 } },
+        { s: { r: 1, c: 0 }, e: { r: 1, c: 11 } },
+        { s: { r: 2, c: 0 }, e: { r: 2, c: 11 } }
+      ];
+      ws1['!cols'] = [
+        { wch: 5 }, { wch: 20 }, { wch: 32 }, { wch: 20 },
+        { wch: 16 }, { wch: 13 }, { wch: 15 }, { wch: 20 },
+        { wch: 17 }, { wch: 22 }, { wch: 12 }, { wch: 12 }
+      ];
       XLSX.utils.book_append_sheet(wb, ws1, "Rekap_Bulanan");
 
+      // 2. SHEET MATRIKS KEHADIRAN HARIAN (TANGGAL 1 - 31)
+      const [thnStr, blnStr] = periode.split("-");
+      const jmlHariBulan = new Date(Number(thnStr), Number(blnStr), 0).getDate();
+      const mapLogHarian = {};
+      cacheLogsBulanan.forEach(l => {
+        const key = `${l.nip}_${l.tanggal}`;
+        if (l.kategori === "Masuk") {
+          mapLogHarian[key] = l.status.toLowerCase().includes("terlambat") ? "T" : "H";
+        } else if (l.kategori === "Izin" && !mapLogHarian[key]) {
+          mapLogHarian[key] = "I";
+        } else if (l.kategori === "Sakit" && !mapLogHarian[key]) {
+          mapLogHarian[key] = "S";
+        }
+      });
+
+      const headerMatriks = ["No", "NIP", "Nama Guru / Staf"];
+      for (let d = 1; d <= jmlHariBulan; d++) headerMatriks.push(String(d).padStart(2, '0'));
+      headerMatriks.push("H", "T", "I", "S");
+
+      const aoaMatriks = [
+        [`MATRIKS KEHADIRAN HARIAN GURU & STAF - PERIODE ${periode}`],
+        ["Keterangan: H = Hadir Tepat Waktu | T = Terlambat | I = Izin / Dinas Luar | S = Sakit"],
+        [],
+        headerMatriks
+      ];
+
+      cacheRekapBulanan.forEach((r, idx) => {
+        const rowM = [idx + 1, String(r.nip), r.nama];
+        for (let d = 1; d <= jmlHariBulan; d++) {
+          const tglKey = `${periode}-${String(d).padStart(2, '0')}`;
+          rowM.push(mapLogHarian[`${r.nip}_${tglKey}`] || "-");
+        }
+        rowM.push(
+          Number(r.tepatWaktu || 0),
+          Number(r.jmlTerlambat || 0),
+          Number(r.jmlIzin || 0),
+          Number(r.jmlSakit || 0)
+        );
+        aoaMatriks.push(rowM);
+      });
+
+      const wsMatriks = XLSX.utils.aoa_to_sheet(aoaMatriks);
+      wsMatriks['!merges'] = [
+        { s: { r: 0, c: 0 }, e: { r: 0, c: headerMatriks.length - 1 } },
+        { s: { r: 1, c: 0 }, e: { r: 1, c: headerMatriks.length - 1 } }
+      ];
+      const colsMatriks = [{ wch: 5 }, { wch: 20 }, { wch: 30 }];
+      for (let d = 1; d <= jmlHariBulan; d++) colsMatriks.push({ wch: 4 });
+      colsMatriks.push({ wch: 5 }, { wch: 5 }, { wch: 5 }, { wch: 5 });
+      wsMatriks['!cols'] = colsMatriks;
+      XLSX.utils.book_append_sheet(wb, wsMatriks, "Matriks_Harian");
+
+      // 3. SHEET RINCIAN LOG PRESENSI MENTAH
       const rowsLog = cacheLogsBulanan.map((l, idx) => ({
         "No": idx + 1,
         "Tanggal": l.tanggal,
         "Jam": l.jam,
-        "NIP": l.nip,
+        "NIP": String(l.nip),
         "Nama": l.nama,
         "Kategori": l.kategori,
         "Status": l.status,
-        "Menit Telat": l.menitTelat
+        "Menit Telat": Number(l.menitTelat || 0)
       }));
-      const ws2 = XLSX.utils.json_to_sheet(rowsLog);
-      XLSX.utils.book_append_sheet(wb, ws2, "Rincian_Log_Harian");
+      const wsLog = XLSX.utils.json_to_sheet(rowsLog);
+      wsLog['!cols'] = [
+        { wch: 5 }, { wch: 13 }, { wch: 10 }, { wch: 20 },
+        { wch: 30 }, { wch: 12 }, { wch: 28 }, { wch: 13 }
+      ];
+      XLSX.utils.book_append_sheet(wb, wsLog, "Rincian_Log_Harian");
 
-      XLSX.writeFile(wb, `Rekap_Presensi_SMK_${periode}.xlsx`);
-      showToast("File Excel rekap presensi berhasil diunduh!", "success");
+      XLSX.writeFile(wb, `Rekap_Presensi_SMK_Miftahul_Hikmah_${periode}.xlsx`);
+      showToast("File Excel format lengkap (.xlsx) berhasil diunduh!", "success");
     }
 
     // =========================================================================
@@ -1480,10 +1557,10 @@
         document.getElementById('stat-jurnal-sakit').innerText = jmlS;
         document.getElementById('stat-jurnal-izin').innerText = jmlI;
         document.getElementById('stat-jurnal-alpa').innerText = jmlA;
-        document.getElementById('badge-siswa-absen').innerText = `${cacheSiswaTidakHadir.length} Catatan`;
+        document.getElementById('badge-siswa-absen').innerText = `${cacheSiswaTidakHadir.length}`;
 
         if (cacheSiswaTidakHadir.length === 0) {
-          tbodySiswa.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-emerald-700 font-semibold">✅ Tidak ada siswa berhalangan (S/I/A) pada filter ini.</td></tr>`;
+          tbodySiswa.innerHTML = `<tr><td colspan="4" class="py-5 text-center text-emerald-700 font-semibold">✅ Tidak ada siswa berhalangan (S/I/A).</td></tr>`;
         } else {
           tbodySiswa.innerHTML = cacheSiswaTidakHadir.map(s => {
             const badgeWarna = s.keterangan === 'A'
@@ -1491,11 +1568,10 @@
               : (s.keterangan === 'S' ? 'bg-sky-100 text-sky-800' : 'bg-amber-100 text-amber-800');
             return `
               <tr class="hover:bg-slate-50">
-                <td class="py-2.5 px-4 font-medium text-slate-600">${s.tanggal} • Jam ${s.jamKe}</td>
-                <td class="py-2.5 px-4 font-bold text-slate-900">${s.kelas}</td>
-                <td class="py-2.5 px-4 font-bold text-slate-800">${s.namaSiswa} <span class="font-normal text-slate-400">(${s.nisn})</span></td>
-                <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded-full font-extrabold text-[10px] ${badgeWarna}">${s.keterangan}</span></td>
-                <td class="py-2.5 px-4 text-slate-600">${s.mapel} <span class="text-slate-400">(${s.namaGuru})</span></td>
+                <td class="py-2 px-3 font-bold text-slate-900">${s.kelas}</td>
+                <td class="py-2 px-3 font-bold text-slate-800">${s.namaSiswa}</td>
+                <td class="py-2 px-3"><span class="px-2 py-0.5 rounded-full font-extrabold text-[10px] ${badgeWarna}">${s.keterangan}</span></td>
+                <td class="py-2 px-3 text-slate-600">${s.mapel} (${s.tanggal})</td>
               </tr>
             `;
           }).join('');
@@ -1508,23 +1584,17 @@
 
         tbodyJurnal.innerHTML = cacheJurnalKBM.map(j => `
           <tr class="hover:bg-slate-50">
-            <td class="py-3 px-4">
+            <td class="py-2.5 px-3">
               <p class="font-bold text-slate-800">${j.tanggal}</p>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-brand-50 text-brand-700">Jam ke-${j.jamKe}</span>
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-50 text-brand-700">Jam ${j.jamKe}</span>
             </td>
-            <td class="py-3 px-4">
-              <p class="font-bold text-slate-900">${j.namaGuru}</p>
-              <p class="text-[10px] text-slate-400">NIP: ${j.nip}</p>
+            <td class="py-2.5 px-3 font-bold text-slate-900">${j.namaGuru}</td>
+            <td class="py-2.5 px-3">
+              <span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-800 font-extrabold text-[10px]">${j.kelas}</span>
+              <p class="font-semibold text-slate-700 mt-0.5">${j.mapel}</p>
             </td>
-            <td class="py-3 px-4">
-              <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 font-extrabold text-[11px]">${j.kelas}</span>
-              <p class="font-semibold text-slate-700 mt-1">${j.mapel}</p>
-            </td>
-            <td class="py-3 px-4 max-w-xs">
-              <p class="font-semibold text-slate-800">${j.materi}</p>
-              <p class="text-[10px] text-slate-400 mt-0.5">Catatan: ${j.catatan}</p>
-            </td>
-            <td class="py-3 px-4">
+            <td class="py-2.5 px-3 max-w-[180px] truncate" title="${j.materi}">${j.materi}</td>
+            <td class="py-2.5 px-3">
               <p class="font-bold text-emerald-700">${j.jmlHadir} Hadir</p>
               <p class="text-[10px] ${j.jmlTidakHadir > 0 ? 'text-rose-600 font-semibold' : 'text-slate-400'}">${j.rincianTidakHadir}</p>
             </td>
@@ -1544,7 +1614,7 @@
         "No": i + 1,
         "Tanggal": j.tanggal,
         "Jam Ke": j.jamKe,
-        "NIP Guru": j.nip,
+        "NIP Guru": String(j.nip),
         "Nama Guru": j.namaGuru,
         "Kelas": j.kelas,
         "Mata Pelajaran": j.mapel,
@@ -1560,7 +1630,7 @@
         "Tanggal": s.tanggal,
         "Jam Ke": s.jamKe,
         "Kelas": s.kelas,
-        "NISN": s.nisn,
+        "NISN": String(s.nisn),
         "Nama Siswa": s.namaSiswa,
         "Keterangan": s.keterangan,
         "Mapel": s.mapel,
@@ -1650,17 +1720,17 @@
       boxList.innerHTML = filtered.map(s => {
         const isChecked = selectedPesertaAgendaSet.has(s.nip);
         return `
-          <label class="flex items-center justify-between px-3 py-2.5 cursor-pointer hover:bg-brand-50/50 transition ${isChecked ? 'bg-brand-50/70' : 'bg-white'}">
-            <div class="flex items-center space-x-2.5 min-w-0 pr-2">
+          <label class="flex items-center justify-between px-3 py-2 cursor-pointer hover:bg-brand-50/50 transition ${isChecked ? 'bg-brand-50/70' : 'bg-white'}">
+            <div class="flex items-center space-x-2 min-w-0 pr-2">
               <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="togglePesertaAgenda('${s.nip}')"
-                class="w-4 h-4 rounded text-brand-800 focus:ring-brand-500 border-slate-300">
+                class="w-4 h-4 rounded text-brand-800 focus:ring-brand-500 border-slate-300 shrink-0">
               <div class="min-w-0">
-                <p class="font-bold text-slate-800 text-xs truncate">${s.nama}</p>
-                <p class="text-[10px] text-slate-400 truncate">NIP: ${s.nip} • ${s.jabatan}</p>
+                <p class="font-bold text-slate-800 text-[11px] truncate">${s.nama}</p>
+                <p class="text-[10px] text-slate-400 truncate">${s.nip} • ${s.jabatan}</p>
               </div>
             </div>
-            <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full ${isChecked ? 'bg-brand-800 text-white' : 'bg-slate-100 text-slate-400'}">
-              ${isChecked ? 'Wajib Hadir' : 'Non-Peserta'}
+            <span class="shrink-0 text-[9px] font-bold px-2 py-0.5 rounded-full ${isChecked ? 'bg-brand-800 text-white' : 'bg-slate-100 text-slate-400'}">
+              ${isChecked ? 'Wajib' : '-'}
             </span>
           </label>
         `;
@@ -1688,7 +1758,7 @@
 
     function muatAgendaGlobalTU() {
       const tbody = document.getElementById('tbody-master-agenda');
-      tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400 animate-pulse">Memuat agenda global...</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400 animate-pulse">Memuat agenda global...</td></tr>`;
 
       callBackendTU({ action: "tu_agenda_list" })
       .then(res => {
@@ -1705,7 +1775,7 @@
     function renderTabelAgendaGlobalTU() {
       const tbody = document.getElementById('tbody-master-agenda');
       if (!cacheMasterAgenda || cacheMasterAgenda.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">Belum ada Mode Agenda Global yang dibuat.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">Belum ada Mode Agenda Global.</td></tr>`;
         return;
       }
 
@@ -1717,39 +1787,36 @@
 
         let badgeCakupan = `<span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800 font-bold text-[10px]">👥 Semua Staf</span>`;
         if (isLibur) {
-          badgeCakupan = `<span class="text-slate-400 text-[10px]">-</span>`;
+          badgeCakupan = `<span class="text-rose-600 font-bold text-[10px]">Presensi Diliburkan</span>`;
         } else if (cakupan === "JADWAL_HARI_INI") {
           badgeCakupan = `<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 font-bold text-[10px]">📅 Jadwal Hari Itu</span>`;
         } else if (cakupan === "TERPILIH") {
-          badgeCakupan = `<span class="px-2 py-0.5 rounded-full bg-brand-100 text-brand-900 font-extrabold text-[10px]">☑️ ${jmlPeserta} Guru Terpilih</span>`;
+          badgeCakupan = `<span class="px-2 py-0.5 rounded-full bg-brand-100 text-brand-900 font-extrabold text-[10px]">☑️ ${jmlPeserta} Terpilih</span>`;
         }
 
         const rentangTgl = (item.tanggalMulai === item.tanggalSelesai || !item.tanggalSelesai)
           ? item.tanggalMulai
           : `${item.tanggalMulai} s/d ${item.tanggalSelesai}`;
 
-        const ketentuanJam = isLibur
-          ? `<span class="text-rose-600 font-bold">Presensi Diliburkan</span>`
-          : `<span class="font-bold text-slate-700">${item.jamMasuk} - ${item.jamPulang} WIB</span>`;
-
         return `
           <tr class="hover:bg-slate-50">
-            <td class="py-3 px-4">
+            <td class="py-2.5 px-3">
               <p class="font-extrabold text-slate-900">${item.judul}</p>
-              <span class="inline-block mt-0.5 px-2 py-0.5 rounded text-[9px] font-extrabold uppercase ${isLibur ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'}">
+              <span class="inline-block mt-0.5 px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase ${isLibur ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'}">
                 ${item.jenis}
               </span>
-              ${item.instruksi ? `<p class="text-[10px] text-slate-500 mt-1 line-clamp-1">${item.instruksi}</p>` : ''}
             </td>
-            <td class="py-3 px-4 font-bold text-slate-700">${rentangTgl}</td>
-            <td class="py-3 px-4">${ketentuanJam}</td>
-            <td class="py-3 px-4">${badgeCakupan}</td>
-            <td class="py-3 px-4 text-center">
-              <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold ${isAktif ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500'}">
+            <td class="py-2.5 px-3 font-bold text-slate-700">${rentangTgl}</td>
+            <td class="py-2.5 px-3 space-y-1">
+              ${!isLibur ? `<p class="font-bold text-slate-700">${item.jamMasuk} - ${item.jamPulang}</p>` : ''}
+              <div>${badgeCakupan}</div>
+            </td>
+            <td class="py-2.5 px-3 text-center">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${isAktif ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500'}">
                 ${item.status}
               </span>
             </td>
-            <td class="py-3 px-4 text-right space-x-2">
+            <td class="py-2.5 px-3 text-right space-x-1.5">
               <button type="button" onclick="editAgendaGlobal(${idx})" class="text-brand-700 font-bold hover:underline">Edit</button>
               <button type="button" onclick="hapusAgendaGlobal(${item.rowNumber}, '${item.id}', '${item.judul.replace(/'/g, "\\'")}')" class="text-rose-600 font-bold hover:underline">Hapus</button>
             </td>
@@ -1814,7 +1881,7 @@
       })
       .then(res => {
         btn.disabled = false;
-        btn.innerText = "💾 Simpan & Terbitkan Mode Agenda Global";
+        btn.innerText = "💾 Simpan & Terbitkan Agenda Global";
 
         if (res.status === 'success') {
           showToast(res.message, "success");
@@ -1826,7 +1893,7 @@
       })
       .catch(() => {
         btn.disabled = false;
-        btn.innerText = "💾 Simpan & Terbitkan Mode Agenda Global";
+        btn.innerText = "💾 Simpan & Terbitkan Agenda Global";
         showToast("Gagal terhubung ke server.", "error");
       });
     }
@@ -1865,7 +1932,7 @@
 
     function muatJadwalTU() {
       const tbody = document.getElementById('tbody-master-jadwal');
-      tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400 animate-pulse">Memuat master jadwal...</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-slate-400 animate-pulse">Memuat master jadwal...</td></tr>`;
 
       callBackendTU({ action: "tu_jadwal_list" })
       .then(res => {
@@ -1893,22 +1960,25 @@
       );
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">Tidak ada jadwal yang sesuai.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-slate-400">Tidak ada jadwal yang sesuai.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = filtered.map(j => `
         <tr class="hover:bg-slate-50">
-          <td class="py-2.5 px-4">
+          <td class="py-2.5 px-3">
             <p class="font-bold text-slate-900">${j.nama}</p>
-            <p class="text-[10px] text-slate-400">NIP: ${j.nip}</p>
+            <p class="text-[10px] text-slate-400">${j.nip}</p>
           </td>
-          <td class="py-2.5 px-4 font-bold text-brand-800">${j.hari}</td>
-          <td class="py-2.5 px-4 text-center font-bold">${j.jamKe} - ${j.sampaiJamKe || j.jamKe}</td>
-          <td class="py-2.5 px-4 font-extrabold text-slate-800">${j.kelas || '-'}</td>
-          <td class="py-2.5 px-4 text-slate-700">${j.mapel || '-'}</td>
-          <td class="py-2.5 px-4 text-center font-mono text-slate-600">${j.jamPulang}</td>
-          <td class="py-2.5 px-4 text-right space-x-2">
+          <td class="py-2.5 px-3">
+            <p class="font-bold text-brand-800">${j.hari} (Jam ${j.jamKe}-${j.sampaiJamKe || j.jamKe})</p>
+            <p class="text-[10px] text-slate-500">Pulang: ${j.jamPulang}</p>
+          </td>
+          <td class="py-2.5 px-3">
+            <p class="font-extrabold text-slate-800">${j.kelas || '-'}</p>
+            <p class="text-[10px] text-slate-600">${j.mapel || '-'}</p>
+          </td>
+          <td class="py-2.5 px-3 text-right space-x-1.5">
             <button onclick="editJadwalTU(${j.rowNumber})" class="text-brand-700 font-bold hover:underline">Edit</button>
             <button onclick="hapusJadwalTU(${j.rowNumber}, '${j.nama.replace(/'/g, "\\'")}')" class="text-rose-600 font-bold hover:underline">Hapus</button>
           </td>
@@ -1954,7 +2024,7 @@
       })
       .then(res => {
         btn.disabled = false;
-        btn.innerText = "💾 Simpan";
+        btn.innerText = "💾 Simpan Jadwal";
         if (res.status === 'success') {
           showToast(res.message, "success");
           resetFormJadwal();
@@ -1965,7 +2035,7 @@
       })
       .catch(() => {
         btn.disabled = false;
-        btn.innerText = "💾 Simpan";
+        btn.innerText = "💾 Simpan Jadwal";
         showToast("Gagal terhubung ke server.", "error");
       });
     }
@@ -1993,7 +2063,7 @@
 
     function muatSiswaTU() {
       const tbody = document.getElementById('tbody-master-siswa');
-      tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400 animate-pulse">Memuat data siswa...</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-slate-400 animate-pulse">Memuat data siswa...</td></tr>`;
 
       callBackendTU({ action: "tu_siswa_list" })
       .then(res => {
@@ -2026,20 +2096,21 @@
       );
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">Tidak ada data siswa yang cocok.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-slate-400">Tidak ada data siswa yang cocok.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = filtered.map(s => `
         <tr class="hover:bg-slate-50">
-          <td class="py-2.5 px-4 font-mono text-[11px] font-bold text-slate-700">${s.nisn}</td>
-          <td class="py-2.5 px-4 font-bold text-slate-900">${s.nama}</td>
-          <td class="py-2.5 px-4 font-extrabold text-brand-800">${s.kelas}</td>
-          <td class="py-2.5 px-4 text-center font-bold">${s.lp}</td>
-          <td class="py-2.5 px-4 text-center">
+          <td class="py-2.5 px-3">
+            <p class="font-bold text-slate-900">${s.nama}</p>
+            <p class="text-[10px] font-mono text-slate-400">${s.nisn} (${s.lp})</p>
+          </td>
+          <td class="py-2.5 px-3 font-extrabold text-brand-800">${s.kelas}</td>
+          <td class="py-2.5 px-3 text-center">
             <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${s.status === 'Aktif' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">${s.status}</span>
           </td>
-          <td class="py-2.5 px-4 text-right space-x-2">
+          <td class="py-2.5 px-3 text-right space-x-1.5">
             <button onclick="editSiswaTU(${s.rowNumber})" class="text-brand-700 font-bold hover:underline">Edit</button>
             <button onclick="hapusSiswaTU(${s.rowNumber}, '${s.nama.replace(/'/g, "\\'")}')" class="text-rose-600 font-bold hover:underline">Hapus</button>
           </td>
@@ -2136,7 +2207,7 @@
       callBackendTU({ action: "tu_siswa_import_massal", items: items })
       .then(res => {
         btn.disabled = false;
-        btn.innerText = "🚀 Proses Import Massal ke master_siswa";
+        btn.innerText = "🚀 Proses Import Massal";
         showToast(res.message, res.status === 'success' ? "success" : "error");
         if (res.status === 'success') {
           document.getElementById('textarea-import-siswa').value = "";
@@ -2145,7 +2216,7 @@
       })
       .catch(() => {
         btn.disabled = false;
-        btn.innerText = "🚀 Proses Import Massal ke master_siswa";
+        btn.innerText = "🚀 Proses Import Massal";
         showToast("Gagal terhubung ke server.", "error");
       });
     }
@@ -2162,7 +2233,7 @@
 
     function muatStaffTU() {
       const tbody = document.getElementById('tbody-master-staff');
-      tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-slate-400 animate-pulse">Memuat master staf...</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="3" class="py-8 text-center text-slate-400 animate-pulse">Memuat master staf...</td></tr>`;
 
       callBackendTU({ action: "tu_staff_list" })
       .then(res => {
@@ -2192,18 +2263,20 @@
       );
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-slate-400">Tidak ada data guru/staf yang sesuai.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="3" class="py-8 text-center text-slate-400">Tidak ada data guru/staf yang sesuai.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = filtered.map(s => `
         <tr class="hover:bg-slate-50">
-          <td class="py-2.5 px-4 font-mono text-[11px] font-bold text-slate-700">${s.nip}</td>
-          <td class="py-2.5 px-4 font-bold text-slate-900">${s.nama}</td>
-          <td class="py-2.5 px-4">
-            <span class="px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-800 font-bold text-[10px]">${s.jabatan}</span>
+          <td class="py-2.5 px-3">
+            <p class="font-bold text-slate-900">${s.nama}</p>
+            <p class="text-[10px] font-mono text-slate-400">${s.nip}</p>
           </td>
-          <td class="py-2.5 px-4 text-right space-x-2">
+          <td class="py-2.5 px-3">
+            <span class="px-2 py-0.5 rounded-full bg-brand-50 text-brand-800 font-bold text-[10px]">${s.jabatan}</span>
+          </td>
+          <td class="py-2.5 px-3 text-right space-x-1.5">
             <button onclick="editStaffTU(${s.rowNumber})" class="text-brand-700 font-bold hover:underline">Edit</button>
             <button onclick="hapusStaffTU(${s.rowNumber}, '${s.nama.replace(/'/g, "\\'")}')" class="text-rose-600 font-bold hover:underline">Hapus</button>
           </td>
